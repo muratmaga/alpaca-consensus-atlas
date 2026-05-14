@@ -1,0 +1,2894 @@
+==========================================
+PCD Extraction  Task: 40
+MODELS_DIR : /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes/Models_ds
+EXP_ROOT   : /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing
+Node       : cpu-24
+Date       : Wed May 13 10:43:33 PM PDT 2026
+==========================================
+[22:43:33] ============================================================
+[22:43:33] PCD extraction  —  atlas: exp_040 (great apes)
+[22:43:33] host            : cpu-24
+[22:43:33] task            : 40
+[22:43:33] atlas           : /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/exp_040/consensus_atlas.ply
+[22:43:33] output          : /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/exp_040/pcd
+[22:43:33] ============================================================
+[22:43:35] loading ALPACALogic from /data/hps/home/amaga/magalab/user/amaga/ALPACA/SlicerMorph/ALPACA/ALPACA.py
+[22:43:35] atlas_mock_extension patched
+[22:43:35] loading atlas and downsampling template ...
+[22:43:36] sparse template: 549 control points
+[22:43:36] running matchingPCD ...
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 380.02992421174497
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7659035854754485
+------------------------------------------------------------
+movingMeshPoints.shape  (5384, 3)
+movingMeshPointNormals.shape  (5384, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 899 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9231054977711739  RMSE is  4.926812478065817
+Best Fitness without Scaling  0.9231054977711739  RMSE is  4.926812478065817
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9637815750371471  RMSE =  4.987680780596959
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9353640416047548  RMSE =  4.923549851176055
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9656389301634473  RMSE =  4.899273218162931
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9671248142644874  RMSE =  5.042625475905472
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9492942050520059  RMSE =  4.961045326608998
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9268202080237742  RMSE =  4.845184965949083
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9104754829123328  RMSE =  4.781113831327537
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.924034175334324  RMSE =  4.9728428048911635
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9578380386329867  RMSE =  4.994331233101372
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9567236255572066  RMSE =  5.123826161305248
+RANSAC Duraction  12.983603954315186
+Best Fitness after scaling  0.9671248142644874
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7784175334323923  RMSE =  3.593485577624074
+Refinement took  26  iterations
+After Inlier =  0.812407132243685  RMSE =  3.5487826240509217
+549
+780940
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 302.70447010728884
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9615526372589561
+------------------------------------------------------------
+movingMeshPoints.shape  (6647, 3)
+movingMeshPointNormals.shape  (6647, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 924 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9978937866706785  RMSE is  3.8022353295285662
+Best Fitness without Scaling  0.9978937866706785  RMSE is  3.8022353295285662
+RANSAC Duraction  1.0716524124145508
+Best Fitness after scaling  0.9978937866706785
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9369640439295923  RMSE =  3.407062085861736
+Refinement took  14  iterations
+After Inlier =  0.9474951105761998  RMSE =  3.4471421378067055
+549
+696543
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 228.67766277256234
+Voxel Size is  5.29211420984979
+Scaling factor is  1.2728234057177084
+------------------------------------------------------------
+movingMeshPoints.shape  (6772, 3)
+movingMeshPointNormals.shape  (6772, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 765 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9676609568812758  RMSE is  5.51509890268505
+Best Fitness without Scaling  0.9676609568812758  RMSE is  5.51509890268505
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9911399881866509  RMSE =  5.2193426003659384
+RANSAC Duraction  2.0728583335876465
+Best Fitness after scaling  0.9911399881866509
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7914943886591849  RMSE =  3.841491359445135
+Refinement took  29  iterations
+After Inlier =  0.9235085646780863  RMSE =  3.5151672621071115
+549
+445856
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 280.4795121406963
+Voxel Size is  5.29211420984979
+Scaling factor is  1.03774525034018
+------------------------------------------------------------
+movingMeshPoints.shape  (6209, 3)
+movingMeshPointNormals.shape  (6209, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 798 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9906587212111451  RMSE is  4.213836243172795
+Best Fitness without Scaling  0.9906587212111451  RMSE is  4.213836243172795
+RANSAC Duraction  0.9390842914581299
+Best Fitness after scaling  0.9906587212111451
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8893541633113222  RMSE =  3.4925090102779794
+Refinement took  29  iterations
+After Inlier =  0.9447576099210823  RMSE =  3.4262968585810443
+549
+678948
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 292.10272346804635
+Voxel Size is  5.29211420984979
+Scaling factor is  0.996451789582779
+------------------------------------------------------------
+movingMeshPoints.shape  (5668, 3)
+movingMeshPointNormals.shape  (5668, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 795 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9805928016937191  RMSE is  5.060529730081613
+Best Fitness without Scaling  0.9805928016937191  RMSE is  5.060529730081613
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9726534932956952  RMSE =  5.046043761024545
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.908256880733945  RMSE =  5.551812898317342
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9910021171489062  RMSE =  4.788650442695208
+RANSAC Duraction  3.7640764713287354
+Best Fitness after scaling  0.9910021171489062
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8329216654904729  RMSE =  3.6824052651316523
+Refinement took  22  iterations
+After Inlier =  0.9431898376852506  RMSE =  3.434535494717125
+549
+619061
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 383.1785870722838
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7596099869923862
+------------------------------------------------------------
+movingMeshPoints.shape  (6180, 3)
+movingMeshPointNormals.shape  (6180, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 827 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9855987055016181  RMSE is  4.993267677692028
+Best Fitness without Scaling  0.9855987055016181  RMSE is  4.993267677692028
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9713592233009709  RMSE =  5.098162383866058
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9656957928802589  RMSE =  5.107567564195044
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9864077669902913  RMSE =  5.00653246513184
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9944983818770227  RMSE =  4.909545917829846
+RANSAC Duraction  4.643848896026611
+Best Fitness after scaling  0.9944983818770227
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8187702265372169  RMSE =  3.689010205757179
+Refinement took  29  iterations
+After Inlier =  0.8292880258899676  RMSE =  3.7217116146099
+549
+1055479
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 299.4420375788837
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9720287902631614
+------------------------------------------------------------
+movingMeshPoints.shape  (6670, 3)
+movingMeshPointNormals.shape  (6670, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 907 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  1.0  RMSE is  3.878070128617872
+Best Fitness without Scaling  1.0  RMSE is  3.878070128617872
+RANSAC Duraction  1.117994785308838
+Best Fitness after scaling  1.0
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9232383808095952  RMSE =  3.393582742055121
+Refinement took  29  iterations
+After Inlier =  0.9343328335832084  RMSE =  3.428717650676843
+549
+662678
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 225.51770881656412
+Voxel Size is  5.29211420984979
+Scaling factor is  1.2906582062630454
+------------------------------------------------------------
+movingMeshPoints.shape  (7135, 3)
+movingMeshPointNormals.shape  (7135, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 815 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9917309039943938  RMSE is  5.373188469742655
+Best Fitness without Scaling  0.9917309039943938  RMSE is  5.373188469742655
+RANSAC Duraction  1.0595121383666992
+Best Fitness after scaling  0.9917309039943938
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7672039243167484  RMSE =  3.875254042569977
+Refinement took  29  iterations
+After Inlier =  0.7994393833216539  RMSE =  3.7140939712244534
+549
+457090
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 301.6963850411553
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9647655589311527
+------------------------------------------------------------
+movingMeshPoints.shape  (6129, 3)
+movingMeshPointNormals.shape  (6129, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 901 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9983684124653288  RMSE is  3.905816981915908
+Best Fitness without Scaling  0.9983684124653288  RMSE is  3.905816981915908
+RANSAC Duraction  1.3448431491851807
+Best Fitness after scaling  0.9983684124653288
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9262522434328602  RMSE =  3.4391423722671823
+Refinement took  23  iterations
+After Inlier =  0.931310164790341  RMSE =  3.4190847661826664
+549
+536653
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 312.6511030968856
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9309619529841915
+------------------------------------------------------------
+movingMeshPoints.shape  (5987, 3)
+movingMeshPointNormals.shape  (5987, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 886 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  1.0  RMSE is  4.1833444130357265
+Best Fitness without Scaling  1.0  RMSE is  4.1833444130357265
+RANSAC Duraction  1.177095890045166
+Best Fitness after scaling  1.0
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8956071488224486  RMSE =  3.515829781303765
+Refinement took  29  iterations
+After Inlier =  0.9209954902288291  RMSE =  3.6673967282469286
+549
+659442
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 267.9296789355037
+Voxel Size is  5.29211420984979
+Scaling factor is  1.086353265148368
+------------------------------------------------------------
+movingMeshPoints.shape  (6187, 3)
+movingMeshPointNormals.shape  (6187, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 776 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8917084208824956  RMSE is  5.346728880828959
+Best Fitness without Scaling  0.8917084208824956  RMSE is  5.346728880828959
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9576531436883788  RMSE =  5.063891818825945
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9699369646032002  RMSE =  5.6967483848158755
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9542589300145466  RMSE =  4.797952692122011
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.8734443187328269  RMSE =  5.3248440214463475
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9494100533376435  RMSE =  5.407782241645693
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9038306125747535  RMSE =  5.408913129125672
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9801196056246969  RMSE =  5.304210737691686
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9337320187489898  RMSE =  5.5048813335763676
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9461774688863747  RMSE =  5.513223082682466
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9343785356392436  RMSE =  5.6654277998507885
+RANSAC Duraction  9.937990188598633
+Best Fitness after scaling  0.9801196056246969
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7733958299660578  RMSE =  3.8824049802894645
+Refinement took  27  iterations
+After Inlier =  0.9342169064166801  RMSE =  3.577913407372525
+549
+511615
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 390.4744270941905
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7454170141378483
+------------------------------------------------------------
+movingMeshPoints.shape  (5976, 3)
+movingMeshPointNormals.shape  (5976, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 910 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9200133868808568  RMSE is  4.937546396509802
+Best Fitness without Scaling  0.9200133868808568  RMSE is  4.937546396509802
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9772423025435074  RMSE =  4.944452434489801
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9725568942436412  RMSE =  5.125567379687204
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9775769745649264  RMSE =  4.912950503269307
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9715528781793842  RMSE =  5.170899773345886
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9718875502008032  RMSE =  5.072271037456676
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9712182061579652  RMSE =  5.207828662593922
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9792503346720214  RMSE =  5.01730745827041
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9703815261044176  RMSE =  5.258476968729261
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9690428380187416  RMSE =  5.114577986712316
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9404283801874164  RMSE =  5.0221957629163745
+RANSAC Duraction  10.16065263748169
+Best Fitness after scaling  0.9792503346720214
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7941767068273092  RMSE =  3.685206938105967
+Refinement took  29  iterations
+After Inlier =  0.8025435073627845  RMSE =  3.5371665844592193
+549
+1056286
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 251.88497098560327
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1555523952176352
+------------------------------------------------------------
+movingMeshPoints.shape  (7169, 3)
+movingMeshPointNormals.shape  (7169, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 782 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9727995536337006  RMSE is  5.215558157719605
+Best Fitness without Scaling  0.9727995536337006  RMSE is  5.215558157719605
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9893988003905705  RMSE =  5.218260123361965
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9970707211605524  RMSE =  4.885015120315284
+RANSAC Duraction  2.7434070110321045
+Best Fitness after scaling  0.9970707211605524
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.832473148277305  RMSE =  3.7797685927909805
+Refinement took  29  iterations
+After Inlier =  0.9118426558794811  RMSE =  3.591429335240266
+549
+540164
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 358.8735585423632
+Voxel Size is  5.29211420984979
+Scaling factor is  0.811055243869073
+------------------------------------------------------------
+movingMeshPoints.shape  (5652, 3)
+movingMeshPointNormals.shape  (5652, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 952 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.970276008492569  RMSE is  4.824680316798388
+Best Fitness without Scaling  0.970276008492569  RMSE is  4.824680316798388
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9502830856334041  RMSE =  4.603281378307089
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9290516631280963  RMSE =  4.562574903874738
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9835456475583864  RMSE =  4.724426800300461
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9861995753715499  RMSE =  4.7449710243342365
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9957537154989384  RMSE =  4.692723816748171
+RANSAC Duraction  6.8763041496276855
+Best Fitness after scaling  0.9957537154989384
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8294409058740269  RMSE =  3.5030239802223155
+Refinement took  29  iterations
+After Inlier =  0.8266100495399858  RMSE =  3.421494749739285
+549
+772573
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 291.8773988340078
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9972210342578437
+------------------------------------------------------------
+movingMeshPoints.shape  (6514, 3)
+movingMeshPointNormals.shape  (6514, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 765 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9399754375191894  RMSE is  5.525400096096245
+Best Fitness without Scaling  0.9399754375191894  RMSE is  5.525400096096245
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.8601473748848634  RMSE =  5.842654363413234
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9124961621123734  RMSE =  5.918385132808899
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9590113601473749  RMSE =  5.490836071978374
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9375191894381333  RMSE =  5.750296216704376
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9296898986797667  RMSE =  5.756790735248904
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9161805342339576  RMSE =  6.234604631822798
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.8722750997850783  RMSE =  5.913790937685808
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.8797973595333128  RMSE =  5.580364295873987
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9361375498925392  RMSE =  5.951800403343696
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9183297513048818  RMSE =  5.757134852415399
+RANSAC Duraction  9.947609901428223
+Best Fitness after scaling  0.9590113601473749
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7448572305802886  RMSE =  3.946564704474779
+Refinement took  29  iterations
+After Inlier =  0.8497083205403746  RMSE =  3.818427103651576
+549
+528469
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 265.22341954602445
+Voxel Size is  5.29211420984979
+Scaling factor is  1.0974380846154101
+------------------------------------------------------------
+movingMeshPoints.shape  (6428, 3)
+movingMeshPointNormals.shape  (6428, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 787 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9898879900435594  RMSE is  4.7738358288235725
+Best Fitness without Scaling  0.9898879900435594  RMSE is  4.7738358288235725
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.8665214685749845  RMSE =  5.5710155486768995
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9178593652769135  RMSE =  5.8579869482715
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.94803982576229  RMSE =  5.490442591306868
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.930460485376478  RMSE =  6.160865144779986
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.926571250777847  RMSE =  5.801646334032145
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.931860609831985  RMSE =  5.311281687517132
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9383945239576851  RMSE =  5.682274561612836
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9481953951462352  RMSE =  5.186086557191214
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9075917859365277  RMSE =  6.1683746110219175
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9531736154324829  RMSE =  5.58063924830086
+RANSAC Duraction  10.240600824356079
+Best Fitness after scaling  0.9898879900435594
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8369632856253889  RMSE =  3.7372549826657884
+Refinement took  29  iterations
+After Inlier =  0.8764779091474798  RMSE =  3.5306590682161056
+549
+573188
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 256.60341813464055
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1343039919640319
+------------------------------------------------------------
+movingMeshPoints.shape  (6225, 3)
+movingMeshPointNormals.shape  (6225, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 767 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9044176706827309  RMSE is  5.041218378050462
+Best Fitness without Scaling  0.9044176706827309  RMSE is  5.041218378050462
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9685140562248996  RMSE =  5.242512719883665
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9704417670682731  RMSE =  5.076271661379229
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.896867469879518  RMSE =  5.378272743985008
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9193574297188755  RMSE =  5.269863452616988
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9914859437751004  RMSE =  5.223903124926348
+RANSAC Duraction  5.541645765304565
+Best Fitness after scaling  0.9914859437751004
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7889156626506024  RMSE =  3.7773580864896
+Refinement took  23  iterations
+After Inlier =  0.9566265060240964  RMSE =  3.3172404481052067
+549
+518264
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 322.6302970201639
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9021666106067753
+------------------------------------------------------------
+movingMeshPoints.shape  (6333, 3)
+movingMeshPointNormals.shape  (6333, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 924 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  1.0  RMSE is  4.125763774286894
+Best Fitness without Scaling  1.0  RMSE is  4.125763774286894
+RANSAC Duraction  1.116567850112915
+Best Fitness after scaling  1.0
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8983104373914417  RMSE =  3.448395652599269
+Refinement took  29  iterations
+After Inlier =  0.9306805621348492  RMSE =  3.5323478508299333
+549
+702605
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 267.84873708301825
+Voxel Size is  5.29211420984979
+Scaling factor is  1.086681552847957
+------------------------------------------------------------
+movingMeshPoints.shape  (6347, 3)
+movingMeshPointNormals.shape  (6347, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 829 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8963289743185757  RMSE is  5.948928269414279
+Best Fitness without Scaling  0.8963289743185757  RMSE is  5.948928269414279
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9850322987238065  RMSE =  5.195906888695448
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.892232550811407  RMSE =  5.895245967556068
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9620293051835512  RMSE =  5.642755702495687
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.8725382070269418  RMSE =  5.636617857884472
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9535213486686623  RMSE =  5.303154105051712
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9487947061603907  RMSE =  5.787831262766155
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9620293051835512  RMSE =  5.446964609894664
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9114542303450449  RMSE =  5.23577080218893
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9878682842287695  RMSE =  4.885293211497997
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9929100362375926  RMSE =  5.200358030284037
+RANSAC Duraction  9.999563455581665
+Best Fitness after scaling  0.9929100362375926
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7877737513786041  RMSE =  3.8187323801098136
+Refinement took  20  iterations
+After Inlier =  0.9406018591460532  RMSE =  3.409461183211165
+549
+605241
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 292.26797058791834
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9958883998004892
+------------------------------------------------------------
+movingMeshPoints.shape  (6533, 3)
+movingMeshPointNormals.shape  (6533, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 740 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.978264197152916  RMSE is  5.342138137727415
+Best Fitness without Scaling  0.978264197152916  RMSE is  5.342138137727415
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9384662482779733  RMSE =  5.460182826478284
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9562222562375632  RMSE =  4.99203942411909
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9787234042553191  RMSE =  4.8126521192363585
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.970916883514465  RMSE =  5.230190669869413
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9632634318077453  RMSE =  4.963813398423912
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9605081891933261  RMSE =  5.52947281221502
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9314250727077912  RMSE =  5.366304428376127
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9399969386193173  RMSE =  5.227030032909697
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.964334915046686  RMSE =  4.835835870348389
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9280575539568345  RMSE =  5.273203455740761
+RANSAC Duraction  9.750690937042236
+Best Fitness after scaling  0.9787234042553191
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8239706107454462  RMSE =  3.732453884747823
+Refinement took  29  iterations
+After Inlier =  0.9196387570794429  RMSE =  3.4790536831909034
+549
+721932
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 247.64261813572577
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1753481033794166
+------------------------------------------------------------
+movingMeshPoints.shape  (6720, 3)
+movingMeshPointNormals.shape  (6720, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 748 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9709821428571429  RMSE is  5.561048400027042
+Best Fitness without Scaling  0.9709821428571429  RMSE is  5.561048400027042
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9900297619047619  RMSE =  5.022458329240129
+RANSAC Duraction  1.949064016342163
+Best Fitness after scaling  0.9900297619047619
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8172619047619047  RMSE =  3.928284439295094
+Refinement took  29  iterations
+After Inlier =  0.9105654761904762  RMSE =  3.5106901793873475
+549
+539870
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 255.36236952784458
+Voxel Size is  5.29211420984979
+Scaling factor is  1.13981665380028
+------------------------------------------------------------
+movingMeshPoints.shape  (6778, 3)
+movingMeshPointNormals.shape  (6778, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 817 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9988197108291531  RMSE is  4.348244553073938
+Best Fitness without Scaling  0.9988197108291531  RMSE is  4.348244553073938
+RANSAC Duraction  1.0395684242248535
+Best Fitness after scaling  0.9988197108291531
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8875774564768368  RMSE =  3.629483965248685
+Refinement took  29  iterations
+After Inlier =  0.9362643847742697  RMSE =  3.6128963021567353
+549
+582742
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 327.9811354590866
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8874482403822489
+------------------------------------------------------------
+movingMeshPoints.shape  (6458, 3)
+movingMeshPointNormals.shape  (6458, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 895 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9955094456488077  RMSE is  4.319214479620959
+Best Fitness without Scaling  0.9955094456488077  RMSE is  4.319214479620959
+RANSAC Duraction  1.0995163917541504
+Best Fitness after scaling  0.9955094456488077
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8689996903065965  RMSE =  3.464630738492257
+Refinement took  23  iterations
+After Inlier =  0.8773614122019201  RMSE =  3.5390187355980425
+549
+690935
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 365.7238691614938
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7958635081956092
+------------------------------------------------------------
+movingMeshPoints.shape  (5968, 3)
+movingMeshPointNormals.shape  (5968, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 905 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9839142091152815  RMSE is  4.549790191048228
+Best Fitness without Scaling  0.9839142091152815  RMSE is  4.549790191048228
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9973190348525469  RMSE =  3.8459846622022695
+RANSAC Duraction  2.1391873359680176
+Best Fitness after scaling  0.9973190348525469
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9309651474530831  RMSE =  3.4125096665838357
+Refinement took  22  iterations
+After Inlier =  0.9314678284182306  RMSE =  3.36419098973134
+549
+833115
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 255.89133240869717
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1374604946636548
+------------------------------------------------------------
+movingMeshPoints.shape  (6765, 3)
+movingMeshPointNormals.shape  (6765, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 880 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  1.0  RMSE is  4.32937525046864
+Best Fitness without Scaling  1.0  RMSE is  4.32937525046864
+RANSAC Duraction  1.007967233657837
+Best Fitness after scaling  1.0
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8904656319290466  RMSE =  3.6228848919906245
+Refinement took  29  iterations
+After Inlier =  0.9311160384331116  RMSE =  3.6497231155752585
+549
+593834
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 375.0244321100979
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7761261843769383
+------------------------------------------------------------
+movingMeshPoints.shape  (6001, 3)
+movingMeshPointNormals.shape  (6001, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 904 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9738376937177137  RMSE is  5.10651766118418
+Best Fitness without Scaling  0.9738376937177137  RMSE is  5.10651766118418
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9726712214630895  RMSE =  4.466313441085816
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9685052491251458  RMSE =  4.633056661500636
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9676720546575571  RMSE =  4.700455321448639
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9685052491251458  RMSE =  4.656968148841488
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9808365272454591  RMSE =  4.5788771341766745
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9858356940509915  RMSE =  4.99479491105535
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9765039160139977  RMSE =  4.745289560220389
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9648391934677554  RMSE =  4.704274191209557
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9831694717547076  RMSE =  4.749249055764394
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9740043326112314  RMSE =  4.497021179137671
+RANSAC Duraction  11.199856519699097
+Best Fitness after scaling  0.9858356940509915
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7950341609731711  RMSE =  3.550449657904558
+Refinement took  29  iterations
+After Inlier =  0.8548575237460423  RMSE =  3.6353876689096567
+549
+1078073
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 367.48062270813654
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7920588557751288
+------------------------------------------------------------
+movingMeshPoints.shape  (6189, 3)
+movingMeshPointNormals.shape  (6189, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 905 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9689772176442074  RMSE is  4.97297490960465
+Best Fitness without Scaling  0.9689772176442074  RMSE is  4.97297490960465
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9970916141541445  RMSE =  4.6930951373057725
+RANSAC Duraction  1.910386562347412
+Best Fitness after scaling  0.9970916141541445
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8427855873323639  RMSE =  3.6225023982215894
+Refinement took  27  iterations
+After Inlier =  0.8414929714008725  RMSE =  3.602150187952718
+549
+862253
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 251.25467915488704
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1584511879371184
+------------------------------------------------------------
+movingMeshPoints.shape  (5920, 3)
+movingMeshPointNormals.shape  (5920, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 834 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9981418918918918  RMSE is  4.3043602770307015
+Best Fitness without Scaling  0.9981418918918918  RMSE is  4.3043602770307015
+RANSAC Duraction  0.9746747016906738
+Best Fitness after scaling  0.9981418918918918
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8947635135135135  RMSE =  3.6240374073424007
+Refinement took  29  iterations
+After Inlier =  0.9552364864864865  RMSE =  3.3444982910323495
+549
+434938
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 337.908410101147
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8613762571183499
+------------------------------------------------------------
+movingMeshPoints.shape  (6500, 3)
+movingMeshPointNormals.shape  (6500, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 850 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9816923076923076  RMSE is  5.151376266246991
+Best Fitness without Scaling  0.9816923076923076  RMSE is  5.151376266246991
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9564615384615385  RMSE =  4.922940018533897
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9783076923076923  RMSE =  4.956574880539777
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9750769230769231  RMSE =  5.137507141257499
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9750769230769231  RMSE =  4.962274000923736
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9321538461538461  RMSE =  5.0156012214258165
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.946923076923077  RMSE =  4.97928979723106
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.982  RMSE =  5.199358611457069
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9763076923076923  RMSE =  5.1030961144532405
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9567692307692308  RMSE =  5.309155166511288
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9584615384615385  RMSE =  5.29029447336413
+RANSAC Duraction  10.500634670257568
+Best Fitness after scaling  0.982
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7887692307692308  RMSE =  3.828791665998295
+Refinement took  29  iterations
+After Inlier =  0.8043076923076923  RMSE =  3.574528341816234
+549
+717434
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 290.9521873845114
+Voxel Size is  5.29211420984979
+Scaling factor is  1.0003921405721423
+------------------------------------------------------------
+movingMeshPoints.shape  (7115, 3)
+movingMeshPointNormals.shape  (7115, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 910 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9956430077301476  RMSE is  4.0953337480246725
+Best Fitness without Scaling  0.9956430077301476  RMSE is  4.0953337480246725
+RANSAC Duraction  1.032726764678955
+Best Fitness after scaling  0.9956430077301476
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9128601546029516  RMSE =  3.5575630162012377
+Refinement took  21  iterations
+After Inlier =  0.9252283907238229  RMSE =  3.425950768414054
+549
+612944
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 333.17083760705117
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8736247254780091
+------------------------------------------------------------
+movingMeshPoints.shape  (6016, 3)
+movingMeshPointNormals.shape  (6016, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 933 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9970079787234043  RMSE is  4.442944378965428
+Best Fitness without Scaling  0.9970079787234043  RMSE is  4.442944378965428
+RANSAC Duraction  1.0597059726715088
+Best Fitness after scaling  0.9970079787234043
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8678523936170213  RMSE =  3.5719191348197614
+Refinement took  27  iterations
+After Inlier =  0.8946143617021277  RMSE =  3.621159699568516
+549
+703783
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 256.7659567530038
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1335859520572262
+------------------------------------------------------------
+movingMeshPoints.shape  (6658, 3)
+movingMeshPointNormals.shape  (6658, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 813 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9980474617002103  RMSE is  4.404777220833166
+Best Fitness without Scaling  0.9980474617002103  RMSE is  4.404777220833166
+RANSAC Duraction  1.0266013145446777
+Best Fitness after scaling  0.9980474617002103
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8947131270651847  RMSE =  3.7902610395311362
+Refinement took  29  iterations
+After Inlier =  0.9130369480324422  RMSE =  3.6516633991688265
+549
+548514
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 258.00277604257684
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1281517431956054
+------------------------------------------------------------
+movingMeshPoints.shape  (6681, 3)
+movingMeshPointNormals.shape  (6681, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 769 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8992665768597515  RMSE is  5.623177728770622
+Best Fitness without Scaling  0.8992665768597515  RMSE is  5.623177728770622
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9518036222122437  RMSE =  5.007399819597279
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.8688819039066008  RMSE =  5.65981657447395
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.8989672204759767  RMSE =  5.910881060876439
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.8880407124681934  RMSE =  5.857599365174455
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9223170184104176  RMSE =  5.724732007055495
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9113905104026343  RMSE =  5.967848732872753
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9748540637629097  RMSE =  5.172442282707255
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9235144439455172  RMSE =  5.434029967102616
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9615327046849274  RMSE =  5.682198468038508
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9378835503667116  RMSE =  5.712702318537984
+RANSAC Duraction  10.204752922058105
+Best Fitness after scaling  0.9748540637629097
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.785660829217183  RMSE =  3.843227750130001
+Refinement took  29  iterations
+After Inlier =  0.9227660529860799  RMSE =  3.51151914789498
+549
+522589
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 313.07208765807803
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9297100987796355
+------------------------------------------------------------
+movingMeshPoints.shape  (5894, 3)
+movingMeshPointNormals.shape  (5894, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 810 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8987105531048524  RMSE is  5.617073805227805
+Best Fitness without Scaling  0.8987105531048524  RMSE is  5.617073805227805
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9178825924669155  RMSE =  5.769895799000668
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9083814048184594  RMSE =  5.388315192236497
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9300984051577876  RMSE =  5.915810057618225
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.8854767560230743  RMSE =  6.196429994112217
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.8868340685442824  RMSE =  6.0902461858634025
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.8766542246352222  RMSE =  6.143337313399763
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.8495079742110621  RMSE =  5.850391964164729
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.8610451306413301  RMSE =  5.941789990474926
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.8574821852731591  RMSE =  6.035369915211783
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.8781812012215813  RMSE =  5.4596944754649055
+RANSAC Duraction  9.626263856887817
+Best Fitness after scaling  0.9300984051577876
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.673566338649474  RMSE =  3.9459290187944145
+Refinement took  29  iterations
+After Inlier =  0.8610451306413301  RMSE =  3.542679127696694
+549
+749239
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 255.41092751825335
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1395999551387124
+------------------------------------------------------------
+movingMeshPoints.shape  (6455, 3)
+movingMeshPointNormals.shape  (6455, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 751 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9547637490317583  RMSE is  4.780273550933223
+Best Fitness without Scaling  0.9547637490317583  RMSE is  4.780273550933223
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9608055770720372  RMSE =  4.778914813852091
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9893106119287374  RMSE =  4.62562873891168
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9981409759876065  RMSE =  4.8526336644300505
+RANSAC Duraction  3.658811330795288
+Best Fitness after scaling  0.9981409759876065
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8464756003098374  RMSE =  3.8992671634359484
+Refinement took  25  iterations
+After Inlier =  0.9199070487993803  RMSE =  3.499098482306532
+549
+551187
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 319.35468424068205
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9114201103196469
+------------------------------------------------------------
+movingMeshPoints.shape  (6387, 3)
+movingMeshPointNormals.shape  (6387, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 923 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9992171598559574  RMSE is  3.4590350468192637
+Best Fitness without Scaling  0.9992171598559574  RMSE is  3.4590350468192637
+RANSAC Duraction  1.180166244506836
+Best Fitness after scaling  0.9992171598559574
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9592923125097855  RMSE =  3.214439127491678
+Refinement took  29  iterations
+After Inlier =  0.9632065132299984  RMSE =  3.184925836720566
+549
+739049
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 385.6536452856196
+Voxel Size is  5.29211420984979
+Scaling factor is  0.754734941831475
+------------------------------------------------------------
+movingMeshPoints.shape  (6190, 3)
+movingMeshPointNormals.shape  (6190, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 856 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9421647819063005  RMSE is  5.3678019075035595
+Best Fitness without Scaling  0.9421647819063005  RMSE is  5.3678019075035595
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9392568659127625  RMSE =  5.505510338174701
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9521809369951535  RMSE =  5.318711897767635
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.925848142164782  RMSE =  5.251557556236387
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.925848142164782  RMSE =  5.251557556236387
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9434571890145396  RMSE =  5.4955817773457545
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9660743134087237  RMSE =  5.21162868725076
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9659127625201939  RMSE =  5.1065237911291295
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9424878836833602  RMSE =  5.317304560478031
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.962843295638126  RMSE =  5.275051545901897
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9604200323101777  RMSE =  5.307238546947711
+RANSAC Duraction  10.076579809188843
+Best Fitness after scaling  0.9660743134087237
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7712439418416801  RMSE =  3.8280312346054193
+Refinement took  29  iterations
+After Inlier =  0.7828756058158319  RMSE =  3.732689878704741
+549
+984198
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 380.6515758956994
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7646527690233237
+------------------------------------------------------------
+movingMeshPoints.shape  (6012, 3)
+movingMeshPointNormals.shape  (6012, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 861 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9545908183632734  RMSE is  5.04206568895098
+Best Fitness without Scaling  0.9545908183632734  RMSE is  5.04206568895098
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9524284763805722  RMSE =  4.899765794228676
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9782102461743181  RMSE =  4.848047128534017
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9961743180306054  RMSE =  4.7815573464096355
+RANSAC Duraction  3.7589662075042725
+Best Fitness after scaling  0.9961743180306054
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8401530272787758  RMSE =  3.740548444068856
+Refinement took  29  iterations
+After Inlier =  0.8699268130405855  RMSE =  3.705652009187862
+549
+894972
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 385.32501515403754
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7553786286763182
+------------------------------------------------------------
+movingMeshPoints.shape  (5582, 3)
+movingMeshPointNormals.shape  (5582, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 886 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.940702257255464  RMSE is  5.117076273838204
+Best Fitness without Scaling  0.940702257255464  RMSE is  5.117076273838204
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9742027946972411  RMSE =  4.921874180327751
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9333572196345395  RMSE =  4.84516203768959
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9702615549982085  RMSE =  4.8548564896331605
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9458975277678251  RMSE =  4.94674221469843
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9754568255105697  RMSE =  4.653978950251728
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9747402364743819  RMSE =  4.621548164871023
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9620207810820495  RMSE =  4.856873547398578
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9697241132210677  RMSE =  4.9229797552955326
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9607667502687209  RMSE =  5.01790338200805
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9664994625582228  RMSE =  5.062083928225013
+RANSAC Duraction  10.004056930541992
+Best Fitness after scaling  0.9754568255105697
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8380508778215693  RMSE =  3.6885619263359843
+Refinement took  29  iterations
+After Inlier =  0.8480831243281978  RMSE =  3.6201304752701597
+549
+812149
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 346.7126040123935
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8395030298100556
+------------------------------------------------------------
+movingMeshPoints.shape  (5624, 3)
+movingMeshPointNormals.shape  (5624, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 887 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.971728307254623  RMSE is  4.993595999563415
+Best Fitness without Scaling  0.971728307254623  RMSE is  4.993595999563415
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.980796586059744  RMSE =  4.570713520735675
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9788406827880513  RMSE =  4.702163160915656
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9724395448079659  RMSE =  4.679530944089368
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9761735419630156  RMSE =  4.315579692510822
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9786628733997155  RMSE =  4.677366791108256
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.968705547652916  RMSE =  4.516832721756219
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9815078236130867  RMSE =  4.60249877528612
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9681721194879089  RMSE =  4.86560890130159
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9745732574679943  RMSE =  4.383594175511149
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9738620199146515  RMSE =  4.297410985293996
+RANSAC Duraction  10.455103397369385
+Best Fitness after scaling  0.9815078236130867
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8358819345661451  RMSE =  3.5804364445576837
+Refinement took  29  iterations
+After Inlier =  0.8618421052631579  RMSE =  3.518834760924665
+549
+643371
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 371.2183277046169
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7840838121908235
+------------------------------------------------------------
+movingMeshPoints.shape  (5192, 3)
+movingMeshPointNormals.shape  (5192, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 868 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.926617873651772  RMSE is  5.006955820826791
+Best Fitness without Scaling  0.926617873651772  RMSE is  5.006955820826791
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.935477657935285  RMSE =  5.017002821940468
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.8958012326656395  RMSE =  5.126008189433512
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9296995377503852  RMSE =  5.195071504657731
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9300847457627118  RMSE =  4.960645826010083
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9528120184899846  RMSE =  5.530032927876495
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9275808936825886  RMSE =  5.252787550310775
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9443374422187981  RMSE =  5.102706843054272
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9333590138674884  RMSE =  5.248203463534741
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9036979969183359  RMSE =  5.058956482628245
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9256548536209553  RMSE =  5.131974281133147
+RANSAC Duraction  10.044356346130371
+Best Fitness after scaling  0.9528120184899846
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7239984591679507  RMSE =  3.5964213348749374
+Refinement took  29  iterations
+After Inlier =  0.7598228043143297  RMSE =  3.5516645462025234
+549
+760895
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 262.9201323852439
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1070520880282129
+------------------------------------------------------------
+movingMeshPoints.shape  (6349, 3)
+movingMeshPointNormals.shape  (6349, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 753 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9988974641675854  RMSE is  4.27435219352235
+Best Fitness without Scaling  0.9988974641675854  RMSE is  4.27435219352235
+RANSAC Duraction  0.9331777095794678
+Best Fitness after scaling  0.9988974641675854
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9028193416286029  RMSE =  3.6910039550215576
+Refinement took  29  iterations
+After Inlier =  0.9335328398172941  RMSE =  3.7042529560761865
+549
+626170
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 273.6365962823586
+Voxel Size is  5.29211420984979
+Scaling factor is  1.0636964700488913
+------------------------------------------------------------
+movingMeshPoints.shape  (5962, 3)
+movingMeshPointNormals.shape  (5962, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 798 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9869171418986917  RMSE is  5.022866218597473
+Best Fitness without Scaling  0.9869171418986917  RMSE is  5.022866218597473
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9444817175444482  RMSE =  5.427706414257971
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9595773230459578  RMSE =  5.510745230010632
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9475008386447501  RMSE =  5.182857406918766
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9475008386447501  RMSE =  5.182857406918766
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9672928547467293  RMSE =  5.099330180865304
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9191546460919154  RMSE =  5.3554220590375445
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.899530358939953  RMSE =  5.572256735471002
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9847366655484737  RMSE =  4.669685778381771
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9308956725930896  RMSE =  5.672668561851785
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9869171418986917  RMSE =  5.205861095847796
+RANSAC Duraction  10.14884638786316
+Best Fitness after scaling  0.9869171418986917
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8084535390808454  RMSE =  3.80017854136805
+Refinement took  29  iterations
+After Inlier =  0.9169741697416974  RMSE =  3.4663747035895582
+549
+591437
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 262.8635709570954
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1072902969474088
+------------------------------------------------------------
+movingMeshPoints.shape  (6314, 3)
+movingMeshPointNormals.shape  (6314, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 793 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9143173899271461  RMSE is  4.937200577701769
+Best Fitness without Scaling  0.9143173899271461  RMSE is  4.937200577701769
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.994298384542287  RMSE =  4.914432611965532
+RANSAC Duraction  1.8218035697937012
+Best Fitness after scaling  0.994298384542287
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8191320874247704  RMSE =  3.723043235857858
+Refinement took  29  iterations
+After Inlier =  0.9515362686094393  RMSE =  3.313266213652558
+549
+521045
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 244.68400340254877
+Voxel Size is  5.29211420984979
+Scaling factor is  1.189559911944397
+------------------------------------------------------------
+movingMeshPoints.shape  (6266, 3)
+movingMeshPointNormals.shape  (6266, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 739 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9966485796361315  RMSE is  4.4509463751340075
+Best Fitness without Scaling  0.9966485796361315  RMSE is  4.4509463751340075
+RANSAC Duraction  0.9506969451904297
+Best Fitness after scaling  0.9966485796361315
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8828598787105011  RMSE =  3.699104383899907
+Refinement took  29  iterations
+After Inlier =  0.9286626236833706  RMSE =  3.516533400692581
+549
+473918
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 246.4573177417744
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1810007680384766
+------------------------------------------------------------
+movingMeshPoints.shape  (6644, 3)
+movingMeshPointNormals.shape  (6644, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 814 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9990969295605057  RMSE is  4.611260974840668
+Best Fitness without Scaling  0.9990969295605057  RMSE is  4.611260974840668
+RANSAC Duraction  1.0147111415863037
+Best Fitness after scaling  0.9990969295605057
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8573148705599036  RMSE =  3.6964705797864696
+Refinement took  29  iterations
+After Inlier =  0.9352799518362432  RMSE =  3.6069220100593666
+549
+485795
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 216.4865806761811
+Voxel Size is  5.29211420984979
+Scaling factor is  1.3445003410031824
+------------------------------------------------------------
+movingMeshPoints.shape  (7422, 3)
+movingMeshPointNormals.shape  (7422, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 768 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8852061438965239  RMSE is  5.964031239883934
+Best Fitness without Scaling  0.8852061438965239  RMSE is  5.964031239883934
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9492050660199407  RMSE =  5.7256052516338
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9318243061169497  RMSE =  6.157162066359728
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9272433306386418  RMSE =  5.855997262520405
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9079762867151712  RMSE =  5.848642285575733
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9601185664241444  RMSE =  5.885419196291333
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9056857989760172  RMSE =  5.5513661567237325
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.8527351118296955  RMSE =  5.569629104686001
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9082457558609539  RMSE =  5.254404260854409
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.8946375639989221  RMSE =  5.689954845833829
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9527081649151172  RMSE =  5.549869225776762
+RANSAC Duraction  11.009742021560669
+Best Fitness after scaling  0.9601185664241444
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.705470223659391  RMSE =  4.00435623337896
+Refinement took  29  iterations
+After Inlier =  0.7530315278900566  RMSE =  3.8122104928057072
+549
+441893
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 258.54591158313
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1257817992923558
+------------------------------------------------------------
+movingMeshPoints.shape  (6234, 3)
+movingMeshPointNormals.shape  (6234, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 793 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9531600898299647  RMSE is  4.797537172007506
+Best Fitness without Scaling  0.9531600898299647  RMSE is  4.797537172007506
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9531600898299647  RMSE =  4.796468669469422
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9502726981071543  RMSE =  4.792448014417895
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9571703561116458  RMSE =  4.465684061810382
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9818735964068014  RMSE =  4.549749477594401
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9409688803336541  RMSE =  5.045842152648875
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9250882258581969  RMSE =  5.009655556321881
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9286172601860764  RMSE =  5.025188496086649
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9820340070580686  RMSE =  4.487743389668972
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9939043952518447  RMSE =  4.772103731733723
+RANSAC Duraction  8.998880863189697
+Best Fitness after scaling  0.9939043952518447
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8302855309592557  RMSE =  3.656504736159539
+Refinement took  26  iterations
+After Inlier =  0.9361565607956368  RMSE =  3.390338692593698
+549
+508855
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 385.1901687294919
+Voxel Size is  5.29211420984979
+Scaling factor is  0.755643069764187
+------------------------------------------------------------
+movingMeshPoints.shape  (5458, 3)
+movingMeshPointNormals.shape  (5458, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 877 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9052766581165262  RMSE is  5.05376656453752
+Best Fitness without Scaling  0.9052766581165262  RMSE is  5.05376656453752
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9164529131550019  RMSE =  5.156707223342223
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9530963722975448  RMSE =  5.286175980658875
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9245144741663613  RMSE =  4.860592451412103
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.92982777574203  RMSE =  4.926162925709955
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9268962990106266  RMSE =  5.113630132228227
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9397215097105167  RMSE =  5.047098434028895
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9428362037376329  RMSE =  5.24261426637666
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9388054232319532  RMSE =  5.062711600962716
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9796628801758887  RMSE =  5.024358457204555
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9551117625503848  RMSE =  5.2399559912259015
+RANSAC Duraction  10.14661955833435
+Best Fitness after scaling  0.9796628801758887
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7905826310003664  RMSE =  3.665805760379161
+Refinement took  29  iterations
+After Inlier =  0.797911322828875  RMSE =  3.6006220427048024
+549
+977856
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 301.1233199095117
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9666015957488931
+------------------------------------------------------------
+movingMeshPoints.shape  (7033, 3)
+movingMeshPointNormals.shape  (7033, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 821 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  1.0  RMSE is  4.108112323658636
+Best Fitness without Scaling  1.0  RMSE is  4.108112323658636
+RANSAC Duraction  1.1046967506408691
+Best Fitness after scaling  1.0
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9219394284089293  RMSE =  3.6490461316576135
+Refinement took  27  iterations
+After Inlier =  0.9318925067538746  RMSE =  3.6264779283758344
+549
+584961
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 243.7420740742676
+Voxel Size is  5.29211420984979
+Scaling factor is  1.194156908064429
+------------------------------------------------------------
+movingMeshPoints.shape  (6869, 3)
+movingMeshPointNormals.shape  (6869, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 788 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9522492356966079  RMSE is  5.0984754150266545
+Best Fitness without Scaling  0.9522492356966079  RMSE is  5.0984754150266545
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9868976561362643  RMSE =  4.782765357284321
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9933032464696462  RMSE =  4.882926361785984
+RANSAC Duraction  3.026318073272705
+Best Fitness after scaling  0.9933032464696462
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8273402241956617  RMSE =  3.7007385911463078
+Refinement took  29  iterations
+After Inlier =  0.9097394089387102  RMSE =  3.523678862883633
+549
+531206
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 315.3914376425526
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9228731246395376
+------------------------------------------------------------
+movingMeshPoints.shape  (6576, 3)
+movingMeshPointNormals.shape  (6576, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 842 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.909823600973236  RMSE is  5.574954543226002
+Best Fitness without Scaling  0.909823600973236  RMSE is  5.574954543226002
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9486009732360098  RMSE =  5.6571486043172206
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9510340632603407  RMSE =  5.652066006973902
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9539233576642335  RMSE =  5.23714169828056
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9209245742092458  RMSE =  5.504711293241646
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.8754562043795621  RMSE =  5.717559293209599
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9464720194647201  RMSE =  5.489232911705579
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9476885644768857  RMSE =  5.82764901663757
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9933090024330901  RMSE =  4.706119487045677
+RANSAC Duraction  7.89948582649231
+Best Fitness after scaling  0.9933090024330901
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8456508515815085  RMSE =  3.7045332747843602
+Refinement took  27  iterations
+After Inlier =  0.8996350364963503  RMSE =  3.5846118224552126
+549
+942125
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 303.90818653010876
+Voxel Size is  5.29211420984979
+Scaling factor is  0.957744129452406
+------------------------------------------------------------
+movingMeshPoints.shape  (6424, 3)
+movingMeshPointNormals.shape  (6424, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 876 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9925280199252802  RMSE is  4.354054138314773
+Best Fitness without Scaling  0.9925280199252802  RMSE is  4.354054138314773
+RANSAC Duraction  1.0812952518463135
+Best Fitness after scaling  0.9925280199252802
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8711083437110835  RMSE =  3.533588202172115
+Refinement took  29  iterations
+After Inlier =  0.8988169364881694  RMSE =  3.459249432142321
+549
+676437
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 257.25361394360056
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1314370946234824
+------------------------------------------------------------
+movingMeshPoints.shape  (6244, 3)
+movingMeshPointNormals.shape  (6244, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 769 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9029468289557976  RMSE is  5.068037428721116
+Best Fitness without Scaling  0.9029468289557976  RMSE is  5.068037428721116
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9598014093529789  RMSE =  5.20105930981728
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9793401665598975  RMSE =  4.919378566430551
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.891736066623959  RMSE =  5.8563172943932855
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9988789237668162  RMSE =  4.390623072011628
+RANSAC Duraction  4.518397569656372
+Best Fitness after scaling  0.9988789237668162
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8813260730301089  RMSE =  3.67218729665025
+Refinement took  21  iterations
+After Inlier =  0.9532351057014734  RMSE =  3.462793067688056
+549
+529906
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 246.82153013373238
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1792580711416603
+------------------------------------------------------------
+movingMeshPoints.shape  (6861, 3)
+movingMeshPointNormals.shape  (6861, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 805 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9982509838216004  RMSE is  4.774452121514999
+Best Fitness without Scaling  0.9982509838216004  RMSE is  4.774452121514999
+RANSAC Duraction  1.0263035297393799
+Best Fitness after scaling  0.9982509838216004
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8345722197930331  RMSE =  3.640967938520525
+Refinement took  18  iterations
+After Inlier =  0.9014720886168197  RMSE =  3.5664935371321564
+549
+563759
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 360.1143586973119
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8082606941712905
+------------------------------------------------------------
+movingMeshPoints.shape  (6015, 3)
+movingMeshPointNormals.shape  (6015, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 845 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9674147963424772  RMSE is  4.826500248787752
+Best Fitness without Scaling  0.9674147963424772  RMSE is  4.826500248787752
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9654197838736492  RMSE =  4.842987170466523
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9847049044056525  RMSE =  4.805364789452555
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9597672485453034  RMSE =  4.837944199271887
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9620947630922694  RMSE =  4.764620831121536
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9552784704904406  RMSE =  4.811752708923308
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.970074812967581  RMSE =  4.976476231220761
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9750623441396509  RMSE =  4.788195844412752
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9655860349127182  RMSE =  4.947109623989412
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9855361596009975  RMSE =  4.684051673239524
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9591022443890275  RMSE =  4.944995811769441
+RANSAC Duraction  10.042929410934448
+Best Fitness after scaling  0.9855361596009975
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8339152119700748  RMSE =  3.5974595551764565
+Refinement took  29  iterations
+After Inlier =  0.8638403990024938  RMSE =  3.5564454048490113
+549
+816110
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 296.98892863730623
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9800576838916417
+------------------------------------------------------------
+movingMeshPoints.shape  (6388, 3)
+movingMeshPointNormals.shape  (6388, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 745 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8772698810269255  RMSE is  5.684878455798532
+Best Fitness without Scaling  0.8772698810269255  RMSE is  5.684878455798532
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9214151534126487  RMSE =  5.7911608835130695
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.8852536005009393  RMSE =  5.585051603979238
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.8852536005009393  RMSE =  5.585051603979238
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.8955854727614276  RMSE =  6.167948059349559
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.8733562930494677  RMSE =  6.292271734479621
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.8562930494677521  RMSE =  6.132425372660728
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.8395428929242329  RMSE =  5.590800162540927
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.8551972448340639  RMSE =  5.361818876443861
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.8861928616155291  RMSE =  5.629289688530889
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9505322479649343  RMSE =  5.282853264333923
+RANSAC Duraction  9.869640111923218
+Best Fitness after scaling  0.9505322479649343
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7562617407639324  RMSE =  3.787383634010108
+Refinement took  29  iterations
+After Inlier =  0.9228240450845335  RMSE =  3.528893427687871
+549
+648634
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 360.5301158072853
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8073286218822355
+------------------------------------------------------------
+movingMeshPoints.shape  (6000, 3)
+movingMeshPointNormals.shape  (6000, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 881 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9495  RMSE is  4.864404897091683
+Best Fitness without Scaling  0.9495  RMSE is  4.864404897091683
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9235  RMSE =  5.034837306263918
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9813333333333333  RMSE =  5.032872825985828
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9808333333333333  RMSE =  4.939184511164118
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.964  RMSE =  4.996664756977873
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9746666666666667  RMSE =  4.957937881735368
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9866666666666667  RMSE =  4.92676736186571
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.987  RMSE =  4.849325621285609
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9496666666666667  RMSE =  5.021266289949828
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9745  RMSE =  4.9702650588932205
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9825  RMSE =  4.928722665696373
+RANSAC Duraction  10.094616413116455
+Best Fitness after scaling  0.987
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8083333333333333  RMSE =  3.6228390206784358
+Refinement took  19  iterations
+After Inlier =  0.8395  RMSE =  3.617901266993876
+549
+737478
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 256.7837475093141
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1335074137866956
+------------------------------------------------------------
+movingMeshPoints.shape  (6926, 3)
+movingMeshPointNormals.shape  (6926, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 801 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8732313023390125  RMSE is  6.226949212707698
+Best Fitness without Scaling  0.8732313023390125  RMSE is  6.226949212707698
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.8814611608431996  RMSE =  5.923095823143636
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.8886803349696795  RMSE =  6.052091888957684
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9376263355472134  RMSE =  5.910247414051348
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.848541726826451  RMSE =  6.072364650284545
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.8956107421311003  RMSE =  5.843198080019763
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9008085475021658  RMSE =  6.263896899512487
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.8431995379728559  RMSE =  6.0118655704881645
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9305515449032631  RMSE =  5.748890762487648
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9045625180479353  RMSE =  5.651452199051399
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.868322263933006  RMSE =  6.170794125738868
+RANSAC Duraction  10.102210760116577
+Best Fitness after scaling  0.9376263355472134
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.6810568870921166  RMSE =  3.9270445819259208
+Refinement took  29  iterations
+After Inlier =  0.9015304649148137  RMSE =  3.5319215230757353
+549
+566999
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 292.56794423656794
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9948673027089554
+------------------------------------------------------------
+movingMeshPoints.shape  (6186, 3)
+movingMeshPointNormals.shape  (6186, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 762 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.981086323957323  RMSE is  5.371611242525898
+Best Fitness without Scaling  0.981086323957323  RMSE is  5.371611242525898
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9560297445845457  RMSE =  4.71725447014562
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9476236663433559  RMSE =  5.193233026616545
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9662140316844487  RMSE =  5.135658227307334
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9662140316844487  RMSE =  5.135658227307334
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9532816036210798  RMSE =  4.566987133433809
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9203039120594891  RMSE =  5.078357609653851
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9822179114128677  RMSE =  5.012597354866281
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9991917232460394  RMSE =  4.645930909803686
+RANSAC Duraction  8.016090869903564
+Best Fitness after scaling  0.9991917232460394
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8601681215648238  RMSE =  3.7448436677919177
+Refinement took  18  iterations
+After Inlier =  0.9371160685418687  RMSE =  3.392671732172145
+549
+736910
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 298.19063317252454
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9761080636404023
+------------------------------------------------------------
+movingMeshPoints.shape  (5908, 3)
+movingMeshPointNormals.shape  (5908, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 792 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.970886932972241  RMSE is  4.927898689590442
+Best Fitness without Scaling  0.970886932972241  RMSE is  4.927898689590442
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9666553825321598  RMSE =  5.080067533942435
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.97968855788761  RMSE =  4.867212228738911
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9883209207853758  RMSE =  4.925865016372663
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9874746106973595  RMSE =  4.941086001090877
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9928909952606635  RMSE =  4.678019910537251
+RANSAC Duraction  5.536688804626465
+Best Fitness after scaling  0.9928909952606635
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8525727826675694  RMSE =  3.694693396417582
+Refinement took  22  iterations
+After Inlier =  0.8708530805687204  RMSE =  3.547713026118437
+549
+537750
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 243.55721096469208
+Voxel Size is  5.29211420984979
+Scaling factor is  1.195063288780777
+------------------------------------------------------------
+movingMeshPoints.shape  (7114, 3)
+movingMeshPointNormals.shape  (7114, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 809 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9845375316277762  RMSE is  5.399796010791944
+Best Fitness without Scaling  0.9845375316277762  RMSE is  5.399796010791944
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9710430137756536  RMSE =  5.12156580951628
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9939555805454034  RMSE =  4.79556512571321
+RANSAC Duraction  2.977599859237671
+Best Fitness after scaling  0.9939555805454034
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8376440820916503  RMSE =  3.669649007985907
+Refinement took  29  iterations
+After Inlier =  0.902727017149283  RMSE =  3.5934598911854896
+549
+541966
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 416.7540215967229
+Voxel Size is  5.29211420984979
+Scaling factor is  0.6984126522080505
+------------------------------------------------------------
+movingMeshPoints.shape  (5362, 3)
+movingMeshPointNormals.shape  (5362, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 862 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9212980231256994  RMSE is  5.287541386139726
+Best Fitness without Scaling  0.9212980231256994  RMSE is  5.287541386139726
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9268929503916449  RMSE =  5.455543512485545
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9186870570682582  RMSE =  5.230571270410949
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9248414770607982  RMSE =  5.219038816454275
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9242819843342036  RMSE =  5.273312886123334
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9065647146587095  RMSE =  5.335112208922998
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.943864229765013  RMSE =  5.430425363482519
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9281984334203656  RMSE =  5.1928800110708275
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9289444237224916  RMSE =  5.222325814661684
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9037672510257366  RMSE =  5.352616786402659
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9289444237224916  RMSE =  5.237226193687003
+RANSAC Duraction  10.239495754241943
+Best Fitness after scaling  0.943864229765013
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7292055203282357  RMSE =  3.713237728498944
+Refinement took  29  iterations
+After Inlier =  0.762775083923909  RMSE =  3.6364557742490202
+549
+973269
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 316.01263990143076
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9210589855916096
+------------------------------------------------------------
+movingMeshPoints.shape  (5955, 3)
+movingMeshPointNormals.shape  (5955, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 793 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.8853064651553316  RMSE is  5.734871456707847
+Best Fitness without Scaling  0.8853064651553316  RMSE is  5.734871456707847
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.8690176322418136  RMSE =  5.827635847186487
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9047858942065491  RMSE =  6.021506530967627
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.8819479429051218  RMSE =  5.908053396457832
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9066330814441645  RMSE =  5.605287042458314
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.8898404701931151  RMSE =  5.4817330650195135
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9205709487825356  RMSE =  5.83537729207541
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9205709487825356  RMSE =  5.83537729207541
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.893870696893367  RMSE =  6.03339864316698
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.928127623845508  RMSE =  5.743990478923941
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.8821158690176323  RMSE =  6.076855544590637
+RANSAC Duraction  9.445754051208496
+Best Fitness after scaling  0.928127623845508
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.6938706968933669  RMSE =  3.9160450971568377
+Refinement took  29  iterations
+After Inlier =  0.8597816960537363  RMSE =  3.744533543980652
+549
+845253
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 383.03118072185936
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7599023165508244
+------------------------------------------------------------
+movingMeshPoints.shape  (5849, 3)
+movingMeshPointNormals.shape  (5849, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 854 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.937938109078475  RMSE is  5.064226660845055
+Best Fitness without Scaling  0.937938109078475  RMSE is  5.064226660845055
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9748674987177295  RMSE =  4.865966698376077
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9331509659770901  RMSE =  4.918339301836535
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9239186185672764  RMSE =  4.791565008611728
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9531543853650196  RMSE =  5.00125256589286
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9651222431184818  RMSE =  5.048511153603247
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9492220892460249  RMSE =  5.0664846494915645
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9387929560608651  RMSE =  4.93053574012002
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9418704051974697  RMSE =  4.938239630900683
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9564028038981023  RMSE =  4.987223865420298
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9348606599418704  RMSE =  4.962984947959806
+RANSAC Duraction  11.626404047012329
+Best Fitness after scaling  0.9748674987177295
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8081723371516498  RMSE =  3.659326223183954
+Refinement took  29  iterations
+After Inlier =  0.836895195759959  RMSE =  3.6710341443629986
+549
+918052
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 302.95195143513314
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9607671452945249
+------------------------------------------------------------
+movingMeshPoints.shape  (6673, 3)
+movingMeshPointNormals.shape  (6673, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 898 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9707777611269294  RMSE is  4.648295501189666
+Best Fitness without Scaling  0.9707777611269294  RMSE is  4.648295501189666
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9733253409261202  RMSE =  4.562457021977624
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9773714970777762  RMSE =  4.671519858831789
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9748239172785853  RMSE =  4.590737096543415
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.975573205454818  RMSE =  4.248711385178118
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9752734901843249  RMSE =  4.52732015291725
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9697287576802038  RMSE =  4.639868882012513
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9742244867375993  RMSE =  4.373499735892443
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9641840251760827  RMSE =  4.51103098527145
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9655327438933013  RMSE =  4.613887717283443
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9674808931515061  RMSE =  4.5447358632355455
+RANSAC Duraction  10.40829849243164
+Best Fitness after scaling  0.9773714970777762
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8309605874419301  RMSE =  3.5973442868532786
+Refinement took  28  iterations
+After Inlier =  0.861981117937959  RMSE =  3.397652640985794
+549
+708024
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 362.05784561333905
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8039220391665913
+------------------------------------------------------------
+movingMeshPoints.shape  (6009, 3)
+movingMeshPointNormals.shape  (6009, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 883 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9730404393409885  RMSE is  4.879856506512772
+Best Fitness without Scaling  0.9730404393409885  RMSE is  4.879856506512772
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9830254618072891  RMSE =  4.838579894288297
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9858545515060743  RMSE =  4.81688936611207
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9903478116159095  RMSE =  4.51922119202481
+RANSAC Duraction  3.716226577758789
+Best Fitness after scaling  0.9903478116159095
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8653686137460476  RMSE =  3.692936438583588
+Refinement took  27  iterations
+After Inlier =  0.8855050757197537  RMSE =  3.6798556039704917
+549
+815337
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 306.880751534449
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9484670514079625
+------------------------------------------------------------
+movingMeshPoints.shape  (6017, 3)
+movingMeshPointNormals.shape  (6017, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 769 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9948479308625561  RMSE is  4.713916306213325
+Best Fitness without Scaling  0.9948479308625561  RMSE is  4.713916306213325
+RANSAC Duraction  0.9602863788604736
+Best Fitness after scaling  0.9948479308625561
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8431111849759017  RMSE =  3.728136592208665
+Refinement took  29  iterations
+After Inlier =  0.9072627555260097  RMSE =  3.4930518419471417
+549
+775131
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 393.6054464581593
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7394874338271614
+------------------------------------------------------------
+movingMeshPoints.shape  (5023, 3)
+movingMeshPointNormals.shape  (5023, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 827 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9323113677085407  RMSE is  4.874343583611758
+Best Fitness without Scaling  0.9323113677085407  RMSE is  4.874343583611758
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9126020306589687  RMSE =  4.982002582559323
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9179773043997611  RMSE =  5.023394489929672
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9335058729842723  RMSE =  4.92497161045163
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9209635675890901  RMSE =  4.933241569684394
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9253434202667729  RMSE =  5.162929931527384
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9253434202667729  RMSE =  5.120118377973513
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9197690623133585  RMSE =  4.926461461227898
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9233525781405535  RMSE =  4.9937905983893
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9337049571968943  RMSE =  4.913556953361525
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9233525781405535  RMSE =  4.9937905983893
+RANSAC Duraction  10.19154405593872
+Best Fitness after scaling  0.9337049571968943
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7716504081226359  RMSE =  3.6570740428499846
+Refinement took  29  iterations
+After Inlier =  0.7889707346207446  RMSE =  3.649611658950613
+549
+939652
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 314.2722849449655
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9261595612629638
+------------------------------------------------------------
+movingMeshPoints.shape  (6384, 3)
+movingMeshPointNormals.shape  (6384, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 789 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9417293233082706  RMSE is  5.340467864303807
+Best Fitness without Scaling  0.9417293233082706  RMSE is  5.340467864303807
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9282581453634086  RMSE =  5.601562714052688
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9470551378446115  RMSE =  5.232769537768613
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.8267543859649122  RMSE =  5.548348121447665
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.8591791979949874  RMSE =  6.059030159855702
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9616228070175439  RMSE =  5.2689094243132955
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9415726817042607  RMSE =  5.511329124233347
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9157268170426065  RMSE =  5.5825044811711635
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.918233082706767  RMSE =  5.498524166181091
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.8901942355889725  RMSE =  5.7023037236534595
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.919016290726817  RMSE =  5.860670694335939
+RANSAC Duraction  10.021602630615234
+Best Fitness after scaling  0.9616228070175439
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7625313283208021  RMSE =  3.8002231981638106
+Refinement took  29  iterations
+After Inlier =  0.9030388471177945  RMSE =  3.5825827047425522
+549
+908599
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 408.7914029476947
+Voxel Size is  5.29211420984979
+Scaling factor is  0.7120166408660523
+------------------------------------------------------------
+movingMeshPoints.shape  (5390, 3)
+movingMeshPointNormals.shape  (5390, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 882 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9343228200371058  RMSE is  4.730478048371791
+Best Fitness without Scaling  0.9343228200371058  RMSE is  4.730478048371791
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9371057513914657  RMSE =  4.667995196152748
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9458256029684601  RMSE =  4.73776976914783
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9376623376623376  RMSE =  4.748608681856704
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9326530612244898  RMSE =  4.556893835622853
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9487940630797773  RMSE =  4.904312516989721
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9500927643784787  RMSE =  5.10662298929348
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9454545454545454  RMSE =  4.964026722549703
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.9263450834879406  RMSE =  4.816624511848221
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9261595547309833  RMSE =  4.734395097718806
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.9382189239332096  RMSE =  4.726826182419116
+RANSAC Duraction  10.208401679992676
+Best Fitness after scaling  0.9500927643784787
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.7710575139146568  RMSE =  3.621398801739439
+Refinement took  29  iterations
+After Inlier =  0.8148423005565862  RMSE =  3.5304983963749135
+549
+1042226
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 241.93341715387282
+Voxel Size is  5.29211420984979
+Scaling factor is  1.2030842409695575
+------------------------------------------------------------
+movingMeshPoints.shape  (6781, 3)
+movingMeshPointNormals.shape  (6781, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 770 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9124023005456422  RMSE is  5.081617130107759
+Best Fitness without Scaling  0.9124023005456422  RMSE is  5.081617130107759
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9389470579560537  RMSE =  5.208271064513623
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9926264562748857  RMSE =  4.047231296958032
+RANSAC Duraction  2.853789806365967
+Best Fitness after scaling  0.9926264562748857
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9115174752986285  RMSE =  3.510498109638347
+Refinement took  29  iterations
+After Inlier =  0.9542840289042914  RMSE =  3.3319339987463974
+549
+515575
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 261.61121651605026
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1125909868007553
+------------------------------------------------------------
+movingMeshPoints.shape  (5902, 3)
+movingMeshPointNormals.shape  (5902, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 756 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9871230091494408  RMSE is  4.67775474986222
+Best Fitness without Scaling  0.9871230091494408  RMSE is  4.67775474986222
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.981362250084717  RMSE =  4.8814001135097955
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9847509318874957  RMSE =  4.981521815369601
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9986445272788885  RMSE =  4.764353093614804
+RANSAC Duraction  3.6289546489715576
+Best Fitness after scaling  0.9986445272788885
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8522534733988478  RMSE =  3.8259706996200635
+Refinement took  26  iterations
+After Inlier =  0.9327346662148425  RMSE =  3.517050522459254
+549
+504378
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 294.5565512259356
+Voxel Size is  5.29211420984979
+Scaling factor is  0.988150765380465
+------------------------------------------------------------
+movingMeshPoints.shape  (6822, 3)
+movingMeshPointNormals.shape  (6822, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 854 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  1.0  RMSE is  3.5011012643097223
+Best Fitness without Scaling  1.0  RMSE is  3.5011012643097223
+RANSAC Duraction  1.1014459133148193
+Best Fitness after scaling  1.0
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.9708296687188508  RMSE =  3.335320781124879
+Refinement took  16  iterations
+After Inlier =  0.9771328056288479  RMSE =  3.4753601015020807
+549
+603554
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 263.63973237790384
+Voxel Size is  5.29211420984979
+Scaling factor is  1.104030408908628
+------------------------------------------------------------
+movingMeshPoints.shape  (6461, 3)
+movingMeshPointNormals.shape  (6461, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 722 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9996904503946757  RMSE is  4.380176467477933
+Best Fitness without Scaling  0.9996904503946757  RMSE is  4.380176467477933
+RANSAC Duraction  0.956974983215332
+Best Fitness after scaling  0.9996904503946757
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8772635814889336  RMSE =  3.5975244982306886
+Refinement took  29  iterations
+After Inlier =  0.8959913326110509  RMSE =  3.4852231675807377
+549
+528905
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 268.2328129798891
+Voxel Size is  5.29211420984979
+Scaling factor is  1.0851255605463948
+------------------------------------------------------------
+movingMeshPoints.shape  (6476, 3)
+movingMeshPointNormals.shape  (6476, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 730 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9910438542310068  RMSE is  4.726603525086438
+Best Fitness without Scaling  0.9910438542310068  RMSE is  4.726603525086438
+RANSAC Duraction  0.9571998119354248
+Best Fitness after scaling  0.9910438542310068
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8480543545398395  RMSE =  3.7779001156554486
+Refinement took  22  iterations
+After Inlier =  0.9200123533045089  RMSE =  3.5526118316094264
+549
+579212
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 355.13304104178917
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8195978630653185
+------------------------------------------------------------
+movingMeshPoints.shape  (5767, 3)
+movingMeshPointNormals.shape  (5767, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 904 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9505808912779609  RMSE is  5.0418205965284635
+Best Fitness without Scaling  0.9505808912779609  RMSE is  5.0418205965284635
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9658401248482746  RMSE =  4.906953226083903
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9573435061557135  RMSE =  4.996397580835314
+NonRigid Reg, with scaling
+Scaling Attempt =  2  Fitness =  0.9758973469741633  RMSE =  4.801500721033697
+NonRigid Reg, with scaling
+Scaling Attempt =  3  Fitness =  0.9765909485000867  RMSE =  4.777332501979986
+NonRigid Reg, with scaling
+Scaling Attempt =  4  Fitness =  0.9736431420149124  RMSE =  4.6550478916578415
+NonRigid Reg, with scaling
+Scaling Attempt =  5  Fitness =  0.9887289752037455  RMSE =  4.581516626241435
+NonRigid Reg, with scaling
+Scaling Attempt =  6  Fitness =  0.9797121553667418  RMSE =  4.860812688130287
+NonRigid Reg, with scaling
+Scaling Attempt =  7  Fitness =  0.969828333622334  RMSE =  4.7742187582463735
+NonRigid Reg, with scaling
+Scaling Attempt =  8  Fitness =  0.9800589561297035  RMSE =  4.667191032898684
+NonRigid Reg, with scaling
+Scaling Attempt =  9  Fitness =  0.969828333622334  RMSE =  4.810021181092266
+RANSAC Duraction  10.285024642944336
+Best Fitness after scaling  0.9887289752037455
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8472342639153806  RMSE =  3.583453177452432
+Refinement took  29  iterations
+After Inlier =  0.8623200971042136  RMSE =  3.598065050341898
+549
+759939
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 355.2144114033303
+Voxel Size is  5.29211420984979
+Scaling factor is  0.8194101145610488
+------------------------------------------------------------
+movingMeshPoints.shape  (6170, 3)
+movingMeshPointNormals.shape  (6170, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 949 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9795786061588331  RMSE is  4.6276843626724204
+Best Fitness without Scaling  0.9795786061588331  RMSE is  4.6276843626724204
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.9927066450567261  RMSE =  4.222342159905771
+RANSAC Duraction  1.994490385055542
+Best Fitness after scaling  0.9927066450567261
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8954619124797407  RMSE =  3.5662377360691297
+Refinement took  19  iterations
+After Inlier =  0.9024311183144247  RMSE =  3.486966244899344
+549
+813596
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 268.784943186872
+Voxel Size is  5.29211420984979
+Scaling factor is  1.0828965272038151
+------------------------------------------------------------
+movingMeshPoints.shape  (6438, 3)
+movingMeshPointNormals.shape  (6438, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 795 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9990680335507922  RMSE is  4.428546890768899
+Best Fitness without Scaling  0.9990680335507922  RMSE is  4.428546890768899
+RANSAC Duraction  0.9717199802398682
+Best Fitness after scaling  0.9990680335507922
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8662628145386766  RMSE =  3.5628206050157636
+Refinement took  20  iterations
+After Inlier =  0.9636533084808947  RMSE =  3.3978561684204385
+549
+586808
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 312.68952261937426
+Voxel Size is  5.29211420984979
+Scaling factor is  0.9308475675919687
+------------------------------------------------------------
+movingMeshPoints.shape  (6248, 3)
+movingMeshPointNormals.shape  (6248, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 902 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9881562099871959  RMSE is  4.502519465613081
+Best Fitness without Scaling  0.9881562099871959  RMSE is  4.502519465613081
+NonRigid Reg, with scaling
+Scaling Attempt =  0  Fitness =  0.987516005121639  RMSE =  4.073875670948777
+NonRigid Reg, with scaling
+Scaling Attempt =  1  Fitness =  0.9923175416133163  RMSE =  4.045767908351318
+RANSAC Duraction  3.373643398284912
+Best Fitness after scaling  0.9923175416133163
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8988476312419974  RMSE =  3.392754846507782
+Refinement took  18  iterations
+After Inlier =  0.9130921895006402  RMSE =  3.3011597007027182
+549
+627896
+parameters are  {'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+:: Loading point clouds and downsampling
+Scale length are   291.0662815417384 263.11874093445766
+Voxel Size is  5.29211420984979
+Scaling factor is  1.1062164576648017
+------------------------------------------------------------
+movingMeshPoints.shape  (6156, 3)
+movingMeshPointNormals.shape  (6156, 3)
+fixedMeshPoints.shape  (4994, 3)
+fixedMeshPointNormals.shape  (4994, 3)
+------------------------------------------------------------
+FPFH generates 784 putative correspondences.
+Rigid Reg, no scaling
+Non-Scaling Attempt =  0  Fitness =  0.9935022742040286  RMSE is  4.611413587615709
+Best Fitness without Scaling  0.9935022742040286  RMSE is  4.611413587615709
+RANSAC Duraction  0.994638204574585
+Best Fitness after scaling  0.9935022742040286
+-----------------------------------------------------------
+{'projectionFactor': 0.02, 'pointDensity': 1.0, 'normalSearchRadius': 2.0, 'FPFHNeighbors': 100, 'FPFHSearchRadius': 5.0, 'distanceThreshold': 3.0, 'maxRANSAC': 100000, 'ICPDistanceThreshold': 1.5, 'alpha': 2.0, 'beta': 2.0, 'CPDIterations': 100, 'CPDTolerance': 0.001, 'Acceleration': False, 'BCPDFolder': ''}
+Starting Rigid Refinement
+Before Inlier =  0.8721572449642625  RMSE =  3.794087410684243
+Refinement took  29  iterations
+After Inlier =  0.9411955815464588  RMSE =  3.5275816581922204
+549
+540492
+[matchingPCD] 81 specimens in 1093.1s
+  USNM176216.ply                     34.48s
+  USNM590942.ply                      8.22s
+  USNM176236.ply                     10.53s
+  USNM145307.ply                      9.09s
+  USNM145308.ply                     10.80s
+  USNM176210.ply                     13.06s
+  USNM590951.ply                      9.65s
+  USNM174706.ply                      9.74s
+  USNM599167.ply                      8.80s
+  USNM599165.ply                      9.09s
+  USNM142190.ply                     17.78s
+  USNM176206.ply                     18.26s
+  USNM142201.ply                     11.66s
+  USNM174714.ply                     14.47s
+  USNM588109.ply                     18.29s
+  USNM153805.ply                     18.43s
+  USNM142186.ply                     12.99s
+  USNM252580.ply                      9.40s
+  USNM142187.ply                     17.36s
+  USNM142195.ply                     18.16s
+  USNM153821.ply                     10.41s
+  USNM220065.ply                      9.63s
+  USNM154553.ply                      8.97s
+  USNM176211.ply                      9.49s
+  USNM174710.ply                      9.53s
+  USNM590953.ply                     19.35s
+  USNM174712.ply                      9.92s
+  USNM153822.ply                      8.62s
+  USNM582726.ply                     18.86s
+  USNM252575.ply                      9.24s
+  USNM174720.ply                      8.87s
+  USNM084655.ply                      9.35s
+  USNM142185.ply                     18.72s
+  USNM153806.ply                     17.54s
+  USNM142202.ply                     11.51s
+  USNM599166.ply                      9.50s
+  USNM176224.ply                     18.29s
+  USNM176209.ply                     11.83s
+  USNM174715.ply                     17.60s
+  USNM154554.ply                     17.97s
+  USNM174713.ply                     17.31s
+  USNM145303.ply                      9.10s
+  USNM145302.ply                     18.00s
+  USNM197664.ply                      9.94s
+  USNM013965.ply                      8.91s
+  USNM174699.ply                      9.29s
+  USNM174708.ply                     19.79s
+  USNM145300.ply                     16.74s
+  USNM297857.ply                     17.71s
+  USNM252578.ply                      9.70s
+  USNM174703.ply                     11.58s
+  USNM142194.ply                     16.32s
+  USNM590947.ply                      9.38s
+  USNM142193.ply                     11.87s
+  USNM220063.ply                      8.52s
+  USNM174719.ply                     18.07s
+  USNM142188.ply                     18.25s
+  USNM174722.ply                     17.23s
+  USNM153830.ply                     18.79s
+  USNM142200.ply                     15.21s
+  USNM220060.ply                     12.69s
+  USNM174701.ply                     11.81s
+  USNM176225.ply                     17.77s
+  USNM142189.ply                     17.45s
+  USNM220324.ply                     19.53s
+  USNM590954.ply                     18.87s
+  USNM176207.ply                     11.53s
+  USNM142196.ply                      9.04s
+  USNM176205.ply                     17.39s
+  USNM142197.ply                     18.48s
+  USNM176217.ply                     17.75s
+  USNM220062.ply                     11.46s
+  USNM153824.ply                     11.01s
+  USNM176219.ply                      8.48s
+  USNM399047.ply                      9.14s
+  USNM145309.ply                      8.56s
+  USNM174716.ply                     17.99s
+  USNM174718.ply                      9.24s
+  USNM174704.ply                      8.36s
+  USNM252577.ply                     10.44s
+  USNM176228.ply                      8.91s
+[matchingPCD] stage totals:
+  load           20.49s  (1.9%)
+  subsample      19.87s  (1.8%)
+  estimate     1031.40s  (94.4%)
+  corresp        20.09s  (1.8%)
+  save            1.21s  (0.1%)
+[23:01:49] done in 18.2 min — 81 point clouds written
+[23:01:49] Flag written: /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/flags/exp_040.pcd_done
+[23:01:49] SUCCESS
+Finished: Wed May 13 11:01:49 PM PDT 2026

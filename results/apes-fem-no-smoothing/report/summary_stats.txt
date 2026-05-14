@@ -1,0 +1,70 @@
+======================================================================
+GREAT APE ATLAS ANALYSIS — SUMMARY STATISTICS
+======================================================================
+
+N experiments: 21
+
+--- Convergence ---
+Step                                 mean (mm)       SD      min      max
+------------------------------------------------------------------------
+reference_smoothed                      0.1654   0.0235   0.1472   0.2077
+iter00                                  4.6283   2.6931   1.3966  13.3579
+iter01                                  1.6532   0.3253   1.1687   2.3848
+iter02                                  1.2845   0.1924   0.9016   1.6340
+iter03                                  1.0880   0.1924   0.6805   1.5549
+iter04                                  1.0831   0.1943   0.5779   1.3749
+consensus_atlas                         1.0368   0.1749   0.7107   1.3029
+
+Final step RMS by species:
+  Gorilla     mean=1.0509  SD=0.1763  min=0.7705  max=1.2845  n=7
+  Pan         mean=1.0321  SD=0.1683  min=0.7472  max=1.2209  n=7
+  Pongo       mean=1.0274  SD=0.1790  min=0.7107  max=1.3029  n=7
+
+--- Inter-atlas pairwise distances ---
+  Range:  1.0631 – 2.1764 mm
+  Mean:   1.9382 mm
+  SD:     0.2222 mm
+
+  Most central (lowest mean dist to others):
+    exp_006      Pongo        1.8207 mm
+    exp_008      Pongo        1.8508 mm
+    exp_002      Pongo        1.8579 mm
+    exp_005      Pongo        1.8658 mm
+    exp_004      Pongo        1.8713 mm
+
+  Most peripheral (highest mean dist to others):
+    exp_011      Pan          2.0488 mm
+    exp_019      Gorilla      2.0255 mm
+    exp_003      Pongo        2.0101 mm
+    exp_018      Gorilla      2.0071 mm
+    exp_016      Gorilla      2.0045 mm
+
+  Kruskal-Wallis (uniform centrality): H=37.01, p=0.01167
+  Reference choice significantly affects inter-atlas distance
+
+--- Specimen fit to final atlas ---
+  Grand mean:  5.3440 mm
+  Grand SD:    1.4764 mm
+  Range:       3.0860 – 7.6631 mm
+
+  Best-fitting atlases:
+    exp_018      Gorilla      3.0860 mm
+    exp_019      Gorilla      3.1412 mm
+    exp_021      Gorilla      3.1868 mm
+    exp_020      Gorilla      3.3387 mm
+    exp_013      Gorilla      4.1189 mm
+
+  Worst-fitting atlases:
+    exp_014      Pan          7.6631 mm
+    exp_011      Pan          7.3749 mm
+    exp_003      Pongo        7.1478 mm
+    exp_010      Pan          6.9181 mm
+    exp_009      Pan          6.8845 mm
+
+  Kruskal-Wallis (specimen fit uniform): H=52.10, p=0.0001102
+  Reference choice significantly affects specimen fit
+
+  CV of mean fit distances: 27.6%
+  Moderate variation — some references produce better-fitting atlases
+
+======================================================================

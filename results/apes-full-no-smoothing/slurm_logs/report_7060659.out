@@ -1,0 +1,237 @@
+Node: cpu-1  Date: Thu May 14 07:31:12 AM PDT 2026
+EXP_ROOT: /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing
+--- Running apes_report.py ---
+Loading data...
+  81 experiments loaded
+  using pairwise matrix: atlas_pairwise_downsampled.json
+Figure 1: convergence curves
+  saved convergence.png
+Figure 2: atlas shape-space PCA
+  saved atlas_pca.png  (PC1=12.0%, PC2=7.7%)
+  saved atlas_pca_no_outliers.png  (PC1=13.0%, PC2=7.6%)
+Figure 3: per-reference centrality
+  saved pairwise_rowmeans.png
+Figure 4: specimen→atlas fit distributions
+  saved specimen_fit.png
+Computing statistics...
+======================================================================
+GREAT APE ATLAS ANALYSIS — SUMMARY STATISTICS
+======================================================================
+
+N experiments: 81
+
+--- Convergence ---
+Step                                 mean (mm)       SD      min      max
+------------------------------------------------------------------------
+reference_smoothed                      0.1711   0.0229   0.1462   0.2077
+iter00                                  8.5212   4.7083   1.5279  20.7250
+iter01                                  2.5045   0.4129   1.8298   3.7537
+iter02                                  1.8343   0.1990   1.4578   2.4734
+iter03                                  1.6415   0.1448   1.3554   2.0548
+iter04                                  1.5853   0.1538   1.3386   1.9014
+consensus_atlas                         1.5520   0.1740   1.2432   2.2623
+
+Final step RMS by species:
+  Gorilla     mean=1.4418  SD=0.1206  min=1.2432  max=1.7184  n=38
+  Pan         mean=1.6589  SD=0.0734  min=1.5787  max=1.8567  n=13
+  Pongo       mean=1.6453  SD=0.1787  min=1.4093  max=2.2623  n=30
+
+--- Inter-atlas pairwise distances ---
+  Range:  1.0953 – 2.6363 mm
+  Mean:   2.1644 mm
+  SD:     0.2216 mm
+
+  Most central (lowest mean dist to others):
+    exp_041      Gorilla      2.0363 mm
+    exp_040      Gorilla      2.0560 mm
+    exp_052      Gorilla      2.0595 mm
+    exp_068      Gorilla      2.0614 mm
+    exp_054      Gorilla      2.0659 mm
+
+  Most peripheral (highest mean dist to others):
+    exp_014      Pongo        2.4380 mm
+    exp_036      Pan          2.3960 mm
+    exp_051      Gorilla      2.3371 mm
+    exp_035      Pan          2.3350 mm
+    exp_037      Pan          2.2882 mm
+
+  Kruskal-Wallis (uniform centrality): H=1097.23, p=1.963e-178
+  Reference choice significantly affects inter-atlas distance
+
+--- Specimen fit to final atlas ---
+  Grand mean:  6.2004 mm
+  Grand SD:    1.7806 mm
+  Range:       4.0211 – 11.1497 mm
+
+  Best-fitting atlases:
+    exp_077      Gorilla      4.0211 mm
+    exp_072      Gorilla      4.1239 mm
+    exp_065      Gorilla      4.3522 mm
+    exp_068      Gorilla      4.4209 mm
+    exp_078      Gorilla      4.4500 mm
+
+  Worst-fitting atlases:
+    exp_037      Pan          11.1497 mm
+    exp_063      Pan          10.8479 mm
+    exp_036      Pan          10.6056 mm
+    exp_032      Pan          10.4082 mm
+    exp_002      Pan          10.0339 mm
+
+  Kruskal-Wallis (specimen fit uniform): H=883.19, p=1.27e-135
+  Reference choice significantly affects specimen fit
+
+  CV of mean fit distances: 28.7%
+  Moderate variation — some references produce better-fitting atlases
+
+======================================================================
+
+All outputs in /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/report/
+  convergence.png
+  atlas_pca.png
+  atlas_pca_no_outliers.png
+  pairwise_rowmeans.png
+  specimen_fit.png
+  summary_stats.txt
+--- Running apes_cs_pd_analysis.py ---
+Processing 81 refs  (81 specimens, 3240 pairs)...
+  10/81  (15s)
+  20/81  (32s)
+  30/81  (48s)
+  40/81  (63s)
+  50/81  (79s)
+  60/81  (95s)
+  70/81  (111s)
+  80/81  (127s)
+Done in 128.2s
+Figure 1: CS spread
+  saved cs_spread.png
+Figure 2: PD spread
+  saved pd_spread.png
+Figure 3: cross-ref correlation heatmaps
+  saved cs_corr_heatmap.png
+  saved pd_corr_heatmap.png
+Figure 4: CS vs PD mean correlation per ref
+  saved cs_pd_mean_corr.png
+======================================================================
+CENTROID SIZE AND PROCRUSTES DISTANCE — SPREAD AND CORRELATION
+Great apes: 81 refs, 81 specimens, 3240 pairs
+======================================================================
+
+--- Centroid Size ---
+  Per-specimen CV across 81 refs:
+    min    : 1.0801%
+    mean   : 1.8687%
+    median : 1.8564%
+    max    : 3.0319%
+
+  Most variable specimens (highest CV):
+    USNM176225.mrk             CV=3.0319%  mean CS=2105.832
+    USNM174713.mrk             CV=2.9312%  mean CS=1880.600
+    USNM176205.mrk             CV=2.7280%  mean CS=1992.257
+    USNM176217.mrk             CV=2.4435%  mean CS=2060.193
+    USNM588109.mrk             CV=2.4177%  mean CS=1575.482
+
+  Cross-ref Pearson r (CS vectors):
+    min=0.975225  mean=0.985645  max=0.995103
+
+  Lowest mean CS correlation (most idiosyncratic):
+    exp_059                    mean r=0.980371
+    exp_002                    mean r=0.982118
+    exp_015                    mean r=0.982332
+    exp_014                    mean r=0.982539
+    exp_022                    mean r=0.982695
+
+--- Pairwise Procrustes Distances ---
+  Per-pair CV across 81 refs:
+    min    : 3.3751%
+    mean   : 17.2920%
+    median : 17.0220%
+    max    : 40.6089%
+
+  Most variable pairs (highest CV):
+    USNM176207.mrk — USNM176209.mrk        CV=40.6089%
+    USNM176209.mrk — USNM590953.mrk        CV=39.1538%
+    USNM176205.mrk — USNM176225.mrk        CV=38.4958%
+    USNM154554.mrk — USNM176209.mrk        CV=37.9333%
+    USNM176209.mrk — USNM590951.mrk        CV=37.4015%
+
+  Cross-ref Pearson r (PD vectors):
+    min=0.513502  mean=0.751480  max=0.917324
+
+  Lowest mean PD correlation (most idiosyncratic):
+    exp_041                    mean r=0.616803
+    exp_052                    mean r=0.661838
+    exp_057                    mean r=0.667216
+    exp_076                    mean r=0.703425
+    exp_059                    mean r=0.703871
+======================================================================
+
+All outputs in /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/report/
+Total time: 134.8s
+--- Running apes_rv_analysis.py ---
+Processing 81 references...
+  10/81  (15s)
+  20/81  (29s)
+  30/81  (44s)
+  40/81  (59s)
+  50/81  (73s)
+  60/81  (87s)
+  70/81  (101s)
+  80/81  (115s)
+GPA done in 116.2s
+Computing RV matrix...
+Figure 1: RV heatmap
+  saved rv_heatmap.png
+Figure 2: PCA of RV distance matrix
+  saved rv_pca.png  (PC1=9.1%, PC2=4.4%)
+  saved rv_pca_no_outliers.png  (PC1=8.6%, PC2=4.6%)
+Figure 3: RV centrality
+  saved rv_centrality.png
+======================================================================
+RV COEFFICIENT ANALYSIS — MORPHOSPACE SIMILARITY (GREAT APES)
+======================================================================
+
+RV coefficient (all pairs, n=3240):
+  min    : 0.504474
+  median : 0.721379
+  mean   : 0.728823
+  max    : 0.928179
+  SD     : 0.073044
+  CV     : 10.02%
+
+Most central morphospaces (highest mean RV):
+  USNM220324           (Gorilla)  mean RV = 0.794206
+  USNM176219           (Gorilla)  mean RV = 0.792583
+  USNM599167           (Gorilla)  mean RV = 0.789366
+  USNM590953           (Gorilla)  mean RV = 0.787146
+  USNM252577           (Gorilla)  mean RV = 0.785553
+  USNM582726           (Gorilla)  mean RV = 0.784816
+  USNM220060           (Gorilla)  mean RV = 0.784722
+  USNM297857           (Gorilla)  mean RV = 0.784502
+  USNM174720           (Gorilla)  mean RV = 0.784211
+  USNM154554           (Gorilla)  mean RV = 0.782474
+
+Most idiosyncratic morphospaces (lowest mean RV):
+  USNM153821           (Pongo)  mean RV = 0.622534
+  USNM153824           (Pongo)  mean RV = 0.632212
+  USNM142201           (Pongo)  mean RV = 0.632920
+  USNM176236           (Pan)  mean RV = 0.638644
+  USNM174708           (Pan)  mean RV = 0.643233
+  USNM142202           (Pongo)  mean RV = 0.653380
+  USNM153830           (Pongo)  mean RV = 0.655438
+  USNM145309           (Pongo)  mean RV = 0.656741
+  USNM145307           (Pongo)  mean RV = 0.660017
+  USNM145303           (Pongo)  mean RV = 0.673083
+
+PC1 variance explained: 9.1%  (full 81-ref PCA)
+PC2 variance explained: 4.4%
+
+Outliers excluded in second PCA: USNM145303, USNM145307, USNM145309, USNM153830, USNM142202, USNM174708, USNM176236, USNM142201, USNM153824, USNM153821
+PC1 variance explained: 8.6%  (71-ref PCA)
+PC2 variance explained: 4.6%
+======================================================================
+
+All outputs in /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/report/
+Total time: 121.0s
+All reports done: Thu May 14 07:35:49 AM PDT 2026
+Output in /data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/report/

@@ -1,0 +1,23 @@
+# Mesh data — too large for GitHub. Regenerable from raw inputs.
+*.ply
+
+# Per-specimen sparse correspondences (PCD .mrk.json files).
+# Derived data — regenerable by re-running apes_run_pcd.py against the PLYs.
+pcd/
+pcd_raw/
+
+# Symlink farms created on HPC during LOO atlas builds.
+models_loo/
+
+# Backups left by ad-hoc fixes
+*.bak
+
+# Python transients
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+Paired comparison: consensus PD variance (B) vs raw PD variance (A)
+======================================================================
+N references used: 81
+N specimens      : 81
+N pairs          : 3240
+
+Wilcoxon (alt='less' = consensus reduces variance):
+  ALL pairs             n=3240  med σ_A=0.0165  med σ_B=0.0117  med ratio B/A=0.611  W=61490  p_less=0
+
+By species pair:
+  Gorilla               n=703   med σ_A=0.0216  med σ_B=0.0162  med ratio B/A=0.686  W=2784  p_less=5.95e-112
+  Pan_troglodytes       n=78    med σ_A=0.0156  med σ_B=0.0038  med ratio B/A=0.292  W=0  p_less=8.41e-15
+  Pongo_pygmaeus        n=435   med σ_A=0.0138  med σ_B=0.0067  med ratio B/A=0.457  W=1495  p_less=6.81e-69
+  x_Gorilla_Pan_troglodytes  n=494   med σ_A=0.0158  med σ_B=0.0119  med ratio B/A=0.661  W=2746  p_less=7.47e-76
+  x_Gorilla_Pongo_pygmaeus  n=1140  med σ_A=0.0170  med σ_B=0.0130  med ratio B/A=0.637  W=7856  p_less=1.86e-179
+  x_Pan_troglodytes_Pongo_pygmaeus  n=390   med σ_A=0.0138  med σ_B=0.0052  med ratio B/A=0.375  W=120  p_less=1.48e-65
+
+Interpretation:
+  med ratio < 1 → consensus atlas gives more stable PD across reference choices
+  p_less < 0.05 → effect is statistically significant for that group

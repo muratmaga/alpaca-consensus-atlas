@@ -1,0 +1,233 @@
+Node: cpu-8  Date: Thu May 14 08:44:21 AM PDT 2026
+EXP_ROOT: /data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-redo-no-smoothing
+--- Running apes_report.py ---
+Loading data...
+  62 experiments loaded
+  using pairwise matrix: atlas_pairwise_downsampled.json
+Figure 1: convergence curves
+  saved convergence.png
+Figure 2: atlas shape-space PCA
+  saved atlas_pca.png  (PC1=17.5%, PC2=12.7%)
+  saved atlas_pca_no_outliers.png  (PC1=19.8%, PC2=14.7%)
+Figure 3: per-reference centrality
+  saved pairwise_rowmeans.png
+Figure 4: specimen→atlas fit distributions
+  saved specimen_fit.png
+Computing statistics...
+======================================================================
+GREAT APE ATLAS ANALYSIS — SUMMARY STATISTICS
+======================================================================
+
+N experiments: 62
+
+--- Convergence ---
+Step                                 mean (mm)       SD      min      max
+------------------------------------------------------------------------
+reference_smoothed                      0.0449   0.0002   0.0444   0.0453
+iter00                                  0.2781   0.1840   0.0497   0.7171
+iter01                                  0.0633   0.0175   0.0413   0.1235
+iter02                                  0.0458   0.0099   0.0342   0.0738
+iter03                                  0.0412   0.0079   0.0305   0.0650
+iter04                                  0.0383   0.0070   0.0271   0.0613
+consensus_atlas                         0.0377   0.0067   0.0294   0.0601
+
+Final step RMS by species:
+  Gorilla     (no references)
+  Pan         (no references)
+  Pongo       (no references)
+
+--- Inter-atlas pairwise distances ---
+  Range:  0.0792 – 0.2278 mm
+  Mean:   0.1585 mm
+  SD:     0.0311 mm
+
+  Most central (lowest mean dist to others):
+    exp_008      unknown      0.1396 mm
+    exp_019      unknown      0.1403 mm
+    exp_017      unknown      0.1405 mm
+    exp_015      unknown      0.1408 mm
+    exp_029      unknown      0.1416 mm
+
+  Most peripheral (highest mean dist to others):
+    exp_027      unknown      0.1953 mm
+    exp_025      unknown      0.1934 mm
+    exp_050      unknown      0.1908 mm
+    exp_038      unknown      0.1877 mm
+    exp_022      unknown      0.1818 mm
+
+  Kruskal-Wallis (uniform centrality): H=929.98, p=1.238e-155
+  Reference choice significantly affects inter-atlas distance
+
+--- Specimen fit to final atlas ---
+  Grand mean:  0.1423 mm
+  Grand SD:    0.0036 mm
+  Range:       0.1375 – 0.1549 mm
+
+  Best-fitting atlases:
+    exp_026      unknown      0.1375 mm
+    exp_025      unknown      0.1378 mm
+    exp_011      unknown      0.1382 mm
+    exp_007      unknown      0.1382 mm
+    exp_049      unknown      0.1383 mm
+
+  Worst-fitting atlases:
+    exp_027      unknown      0.1549 mm
+    exp_061      unknown      0.1519 mm
+    exp_050      unknown      0.1496 mm
+    exp_054      unknown      0.1496 mm
+    exp_057      unknown      0.1484 mm
+
+  Kruskal-Wallis (specimen fit uniform): H=32.63, p=0.9989
+  No significant difference
+
+  CV of mean fit distances: 2.5%
+  Low bias — any reference is practically equivalent
+
+======================================================================
+
+All outputs in /data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-redo-no-smoothing/report/
+  convergence.png
+  atlas_pca.png
+  atlas_pca_no_outliers.png
+  pairwise_rowmeans.png
+  specimen_fit.png
+  summary_stats.txt
+--- Running apes_cs_pd_analysis.py ---
+Processing 62 refs  (62 specimens, 1891 pairs)...
+  10/62  (12s)
+  20/62  (23s)
+  30/62  (36s)
+  40/62  (48s)
+  50/62  (60s)
+  60/62  (72s)
+Done in 74.0s
+Figure 1: CS spread
+  saved cs_spread.png
+Figure 2: PD spread
+  saved pd_spread.png
+Figure 3: cross-ref correlation heatmaps
+  saved cs_corr_heatmap.png
+  saved pd_corr_heatmap.png
+Figure 4: CS vs PD mean correlation per ref
+  saved cs_pd_mean_corr.png
+======================================================================
+CENTROID SIZE AND PROCRUSTES DISTANCE — SPREAD AND CORRELATION
+Great apes: 62 refs, 62 specimens, 1891 pairs
+======================================================================
+
+--- Centroid Size ---
+  Per-specimen CV across 62 refs:
+    min    : 0.6297%
+    mean   : 0.6628%
+    median : 0.6616%
+    max    : 0.7009%
+
+  Most variable specimens (highest CV):
+    NZO.mrk                    CV=0.7009%  mean CS=160.711
+    B6129PF1.mrk               CV=0.6948%  mean CS=158.373
+    SPRET.mrk                  CV=0.6942%  mean CS=144.794
+    LG.mrk                     CV=0.6930%  mean CS=164.871
+    SM.mrk                     CV=0.6928%  mean CS=145.223
+
+  Cross-ref Pearson r (CS vectors):
+    min=0.999368  mean=0.999854  max=0.999971
+
+  Lowest mean CS correlation (most idiosyncratic):
+    exp_054                    mean r=0.999585
+    exp_061                    mean r=0.999599
+    exp_050                    mean r=0.999629
+    exp_027                    mean r=0.999662
+    exp_057                    mean r=0.999762
+
+--- Pairwise Procrustes Distances ---
+  Per-pair CV across 62 refs:
+    min    : 1.4120%
+    mean   : 2.5761%
+    median : 2.4570%
+    max    : 5.5662%
+
+  Most variable pairs (highest CV):
+    AKR_J.mrk — SPRET.mrk             CV=5.5662%
+    BUB.mrk — SPRET.mrk             CV=5.5509%
+    DBA_2J.mrk — SPRET.mrk             CV=5.5240%
+    AKR_J.mrk — NZO.mrk               CV=5.5203%
+    NOR.mrk — SPRET.mrk             CV=5.0647%
+
+  Cross-ref Pearson r (PD vectors):
+    min=0.821225  mean=0.959694  max=0.983141
+
+  Lowest mean PD correlation (most idiosyncratic):
+    exp_054                    mean r=0.905231
+    exp_050                    mean r=0.926497
+    exp_027                    mean r=0.934067
+    exp_058                    mean r=0.934931
+    exp_018                    mean r=0.941002
+======================================================================
+
+All outputs in /data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-redo-no-smoothing/report/
+Total time: 79.4s
+--- Running apes_rv_analysis.py ---
+Processing 62 references...
+  10/62  (11s)
+  20/62  (22s)
+  30/62  (33s)
+  40/62  (43s)
+  50/62  (54s)
+  60/62  (64s)
+GPA done in 65.9s
+Computing RV matrix...
+Figure 1: RV heatmap
+  saved rv_heatmap.png
+Figure 2: PCA of RV distance matrix
+  saved rv_pca.png  (PC1=21.5%, PC2=4.2%)
+  saved rv_pca_no_outliers.png  (PC1=10.0%, PC2=4.7%)
+Figure 3: RV centrality
+  saved rv_centrality.png
+======================================================================
+RV COEFFICIENT ANALYSIS — MORPHOSPACE SIMILARITY (GREAT APES)
+======================================================================
+
+RV coefficient (all pairs, n=1891):
+  min    : 0.883801
+  median : 0.964874
+  mean   : 0.960106
+  max    : 0.975781
+  SD     : 0.013203
+  CV     : 1.38%
+
+Most central morphospaces (highest mean RV):
+  SKIVE                (?)  mean RV = 0.966352
+  SJL_J                (?)  mean RV = 0.965979
+  FVB_NJ               (?)  mean RV = 0.965751
+  129X1_SVJ            (?)  mean RV = 0.965639
+  CBA_CAJ              (?)  mean RV = 0.965627
+  PWK                  (?)  mean RV = 0.965441
+  SWR                  (?)  mean RV = 0.965288
+  B6129SF1             (?)  mean RV = 0.965265
+  DBA_2J               (?)  mean RV = 0.965138
+  C3H_HEOUJ            (?)  mean RV = 0.965100
+
+Most idiosyncratic morphospaces (lowest mean RV):
+  SF                   (?)  mean RV = 0.926831
+  WSB                  (?)  mean RV = 0.941079
+  PERC                 (?)  mean RV = 0.941255
+  CAST_EIJ             (?)  mean RV = 0.943203
+  C3H_HEJ              (?)  mean RV = 0.944430
+  SPRET                (?)  mean RV = 0.948796
+  SM                   (?)  mean RV = 0.948922
+  PL                   (?)  mean RV = 0.953405
+  X129P3               (?)  mean RV = 0.954456
+  TALLYHO_JNGJ         (?)  mean RV = 0.956766
+
+PC1 variance explained: 21.5%  (full 62-ref PCA)
+PC2 variance explained: 4.2%
+
+Outliers excluded in second PCA: C3HeB, X129P3, PL, SPRET, SM, C3H_HEJ, CAST_EIJ, PERC, WSB, SF
+PC1 variance explained: 10.0%  (52-ref PCA)
+PC2 variance explained: 4.7%
+======================================================================
+
+All outputs in /data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-redo-no-smoothing/report/
+Total time: 69.4s
+All reports done: Thu May 14 08:47:11 AM PDT 2026
+Output in /data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-redo-no-smoothing/report/
