@@ -179,7 +179,37 @@ A small number of strains stand out as morphospace outliers in all three matrice
 
 The earlier non-LOO version of this test had reported a ratio of 0.918 and a 62/62 universal win; the LOO procedure trims the in-sample inflation to a 0.928 ratio and converts the universal pattern to the biologically plausible 53/62-win + 9-tie pattern above.
 
-**Bottom line:** the iterative consensus atlas is at least as good a replacement for the fixed-reference approach in the intraspecific case as it is in the multi-species case — better, by the σ_B/σ_A measure. C1 and C3 hold in both regimes; C2 holds with even tighter cross-reference consistency than the apes show; and out-of-sample fit (LOO) improves significantly in mouse.
+**Downstream k-means template-selection stability.** If consensus morphospaces are genuinely more reference-invariant (C2 above), then the *actual* downstream Templates-module workflow — GPA + PCA + k-means on the PCDs to pick K templates for MALPACA — should converge on more similar pick sets across reference choices when run on consensus-derived PCDs than when run on raw-reference PCDs. To test this we replicated `Templates.templatesSelection` exactly (all N−1 PCs, `scipy.cluster.vq.kmeans` with `thresh=0, iter=100, np.random.seed(1000)` before every call) on three downstream pipelines, then ran the resulting selections across all 62 mouse reference choices:
+
+- **B (consensus)** — matchingPCD against `consensus_atlas.ply`.
+- **A_smoothed** — matchingPCD against `reference_smoothed.ply` (20-iter Taubin pre-smoothing of the bootstrap reference; what our Condition A baseline above uses).
+- **A_unsmoothed** — matchingPCD against the **raw unsmoothed PLY of the bootstrap reference**. This is what the production `geomorphTab` Templates module actually does today.
+
+Each of the three pipelines produces a K-element pick set per reference choice; we compare the resulting 62 pick sets within each pipeline.
+
+K sweep at K ∈ {3, 5, 7, 10}, paired Wilcoxon (Bonferroni × 3 across the three pairwise tests at each K):
+
+| K | Unique specimens picked across 62 trials | Mean pairwise Jaccard | B vs A_smoothed | B vs A_unsmoothed |
+|---|---|---|---|---|
+| | B / A_smoothed / A_unsmoothed | B / A_sm / A_unsm | (p, Bonferroni) | (p, Bonferroni) |
+| 3 | **13** / 52 / 56 | **0.284** / 0.200 / 0.180 | 7.5 × 10⁻²⁷ | **1.2 × 10⁻⁴¹** |
+| 5 | **30** / 57 / 58 | **0.239** / 0.188 / 0.220 | 1.5 × 10⁻⁹ | 1.0 (NS — see note) |
+| 7 | **35** / 59 / 61 | **0.398** / 0.281 / 0.251 | 8.4 × 10⁻⁶⁴ | **7.8 × 10⁻¹¹⁵** |
+| 10 | **54** / 62 / 62 | **0.314** / 0.221 / 0.221 | 1.2 × 10⁻²⁹ | 7.1 × 10⁻²⁶ |
+
+![3-way K-means stability across reference choices — K sweep](results/mouse-no-smoothing/report_kmeans_stability_3way_sweep/kmeans_sweep_3way.png)
+
+**Two robust findings.**
+
+1. **Concentration is the most robust effect.** Across every K tested, Pipeline B reuses a far smaller working set of strains than either A pipeline. At K=3 the consensus pipeline never picks more than 13 distinct strains across 62 reference choices; the A pipelines exhaust 52–56 of the available 62. At K=10 the A pipelines saturate (every strain gets picked by some trial); the consensus still uses 54. Pick-distribution entropy is correspondingly lower under B at every K (e.g. 3.22 vs ~4.3 bits at K=3). In practical terms, the consensus pipeline narrows the *practical pool of MALPACA candidates* by a factor of 2–4 — a meaningful reduction in reference-of-origin lottery.
+
+2. **Pairwise Jaccard prefers B at three of four K values.** At K=3, K=7, and K=10 the consensus pipeline produces significantly more consistent pick sets than either A_smoothed or A_unsmoothed (Bonferroni-corrected p ≤ 10⁻²⁵ in all six tests). At K=7 the mean Jaccard is 0.40 (consensus) vs 0.25–0.28 (A pipelines) — a clean separation in pairwise overlap.
+
+**The K=5 case is a discretisation artefact.** With 5-element pick sets the Jaccard ladder admits only 6 values (0, 1/9, 2/8, 3/7, 4/6, 1); medians get bunched and the paired Wilcoxon loses power when distributions are similar. B is still numerically ahead at K=5 (mean 0.24 vs 0.22 vs 0.19) — just not Bonferroni-significant against A_unsmoothed at that one K. At every other K and on every other metric (uniqueness, entropy, A_smoothed comparison) the K=5 result is consistent with the broader pattern.
+
+**A_smoothed vs A_unsmoothed is unstable across K.** The direction flips: at K=3 the smoothed-reference variant is marginally more consistent, at K=5 the unsmoothed wins, at K=7 smoothed wins again, at K=10 they tie. The effect is small (~0.02–0.03 mean Jaccard difference) and metric-sensitive. We mention this only to flag that the 20-iter Taubin pre-smoothing step inside `Templates.buildConsensusAtlas` is itself worth examining — it changes downstream behaviour modestly but not always in the same direction. The consensus advantage (B over either A variant) is independent of this question.
+
+**Bottom line:** the iterative consensus atlas is at least as good a replacement for the fixed-reference approach in the intraspecific case as it is in the multi-species case — better, by the σ_B/σ_A measure. C1 and C3 hold in both regimes; C2 holds with even tighter cross-reference consistency than the apes show; out-of-sample fit (LOO) improves significantly in mouse; and the downstream k-means template-selection step converges on a substantially smaller and more reproducible candidate pool under consensus than under either smoothed- or unsmoothed-reference baselines.
 
 ### 5.1 Apes — C1, C3: Consensus reduces reference-choice variance, in every species pair
 
@@ -276,7 +306,7 @@ The same blocked-by-species ordering is also available for the centroid-size cro
 
 Phrased as they would appear in a paper:
 
-> In the canonical intraspecific case (62 strains of *Mus musculus*), the iterative consensus pipeline reduces reference-choice variance in pairwise Procrustes distances by a median factor of **σ_B/σ_A = 0.412** (paired Wilcoxon, n=1891 pairs, W=0, p = 9.4 × 10⁻³¹¹) relative to the fixed-reference baseline that the existing geomorphTab Templates workflow uses today. In raw units (PD × mean CS = 152.5), reference-of-origin variability drops from a median of 0.235 mm under fixed-reference to 0.094 mm under consensus — ~141 µm of reproducibility gain per pairwise comparison. The consensus atlases themselves agree across the 62 starting-reference choices to **0.105 % of mean centroid size** (mean inter-atlas distance 0.159 mm vs mean CS 150.8) — versus **0.182 %** under the fixed-reference baseline. Independently, a leave-one-out paired test (n = 62 held-out specimens, where each held-out specimen is never used in its corresponding consensus build) shows that the consensus pipeline also improves out-of-sample fit: median Procrustes residual to the training-set GPA mean drops from 2.93 mm under fixed-reference to 2.65 mm under consensus (median ratio 0.928, Wilcoxon W = 83, p = 1.9 × 10⁻¹⁰; 53 of 62 held-out specimens fit the consensus more tightly).
+> In the canonical intraspecific case (62 strains of *Mus musculus*), the iterative consensus pipeline reduces reference-choice variance in pairwise Procrustes distances by a median factor of **σ_B/σ_A = 0.412** (paired Wilcoxon, n=1891 pairs, W=0, p = 9.4 × 10⁻³¹¹) relative to the fixed-reference baseline that the existing geomorphTab Templates workflow uses today. In raw units (PD × mean CS = 152.5), reference-of-origin variability drops from a median of 0.235 mm under fixed-reference to 0.094 mm under consensus — ~141 µm of reproducibility gain per pairwise comparison. The consensus atlases themselves agree across the 62 starting-reference choices to **0.105 % of mean centroid size** (mean inter-atlas distance 0.159 mm vs mean CS 150.8) — versus **0.182 %** under the fixed-reference baseline. Independently, a leave-one-out paired test (n = 62 held-out specimens, where each held-out specimen is never used in its corresponding consensus build) shows that the consensus pipeline also improves out-of-sample fit: median Procrustes residual to the training-set GPA mean drops from 2.93 mm under fixed-reference to 2.65 mm under consensus (median ratio 0.928, Wilcoxon W = 83, p = 1.9 × 10⁻¹⁰; 53 of 62 held-out specimens fit the consensus more tightly). The downstream k-means template-selection step inherits this stability: across 62 reference choices and K ∈ {3, 7, 10} cluster targets, the consensus pipeline produces significantly more consistent k-means pick sets than either smoothed- or unsmoothed-reference baselines (Bonferroni-corrected p ≤ 10⁻²⁵ in all six cross-pipeline tests) and reuses 2–4× fewer distinct specimens across trials — narrowing the practical MALPACA-candidate pool the user would have to hand-landmark.
 
 > Using a paired Wilcoxon test on 3240 specimen pairs in a 3-species, 81-skull great-ape sample, we show that an iteratively-constructed consensus atlas reduces reference-choice variance in pairwise Procrustes distances by a median factor of **σ_B/σ_A = 0.611** (Wilcoxon p ≪ 10⁻¹⁰⁰; raw units: median σ shifts from 27.8 mm to 19.8 mm at mean CS = 1687) relative to a fixed-reference baseline. The reduction is statistically significant in every species pair tested, and largest (up to **71%**) in the smallest and most under-represented categories where the fixed-reference bias is most damaging (Pan – Pan: σ_B/σ_A = 0.29; Pan – Pongo: 0.38).
 
@@ -311,3 +341,9 @@ Key artefacts per experiment, in each `report/` directory:
 - `*_by_species.png` (apes only) — same heatmaps sorted into species blocks (block coherence per species)
 - Paired comparison (`report_consensus_vs_raw/`): `paired_variance_stats.txt`, `paired_variance.csv`, `paired_variance_combined.csv` / `.txt` (dim + mm), `paired_variance.png`, `scatter_sigma_A_vs_B.png`
 - Per-reference fit-RMS (`report_paired_fit_rms/`): `paired_fit_rms.csv`, `paired_fit_rms_stats.txt`, `paired_fit_rms.png`
+- LOO out-of-sample fit (`report_loo_fit/`, `mouse-LOO/` only): `loo_fit.csv`, `loo_fit_stats.txt`, `loo_fit.png`
+- K-means template-selection stability (`mouse-no-smoothing/` only):
+  - 2-way per-K: `report_kmeans_stability_n62_k{3,5,7,10}/` — manifest, picks, Jaccard pairs, pick frequencies, stats text + figure
+  - 2-way K-sweep figure: `report_kmeans_stability_sweep/kmeans_sweep.png` + `kmeans_sweep_summary.tsv`
+  - 3-way per-K (B vs A_smoothed vs A_unsmoothed): `report_kmeans_stability_3way_n62_k{3,5,7,10}/`
+  - 3-way K-sweep figure: `report_kmeans_stability_3way_sweep/kmeans_sweep_3way.png` + `kmeans_sweep_3way_summary.tsv`

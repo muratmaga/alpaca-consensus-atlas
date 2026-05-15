@@ -1,0 +1,31 @@
+3-way k-means stability test
+==============================================================================
+K (templates per run)           : 10
+N trial bootstrap-references    : 62  (seed 42)
+K-means seed (every call)       : 1000
+K-means iter (scipy)            : 100
+
+Per-pipeline summary:
+  pipeline            med J    mean J   uniq/62    entropy
+  B_consensus        0.1765    0.3137     54/62      4.952
+  A_smoothed         0.1111    0.2206     62/62      5.332
+  A_unsmoothed       0.1111    0.2210     62/62      5.299
+
+Pairwise Wilcoxon (Bonferroni correction: × 3 comparisons):
+  B_consensus      vs A_smoothed        med 0.176 vs 0.111  mean 0.314 vs 0.221  B_consensus>A_smoothed: 982/1891  tied: 300
+      Wilcoxon two-sided  p = 4.15e-30   (Bonferroni × 3 = 1.25e-29)
+      Wilcoxon greater    p = 2.08e-30
+  B_consensus      vs A_unsmoothed      med 0.176 vs 0.111  mean 0.314 vs 0.221  B_consensus>A_unsmoothed: 958/1891  tied: 280
+      Wilcoxon two-sided  p = 2.35e-26   (Bonferroni × 3 = 7.05e-26)
+      Wilcoxon greater    p = 1.18e-26
+  A_smoothed       vs A_unsmoothed      med 0.111 vs 0.111  mean 0.221 vs 0.221  A_smoothed>A_unsmoothed: 753/1891  tied: 387
+      Wilcoxon two-sided  p = 0.699   (Bonferroni × 3 = 1)
+      Wilcoxon greater    p = 0.349
+
+Interpretation:
+  Lower 'uniq' / 'entropy' and higher 'med/mean J' = more consistent picks
+  across reference choices. B_consensus should win on all three counts if
+  the consensus pipeline genuinely produces more reference-invariant
+  downstream morphospaces.
+  A_smoothed vs A_unsmoothed quantifies how much the pre-smoothing step
+  alone changes the geomorphTab production behaviour.
