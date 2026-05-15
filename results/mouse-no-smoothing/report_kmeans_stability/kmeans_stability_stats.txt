@@ -1,0 +1,25 @@
+K-means stability test — Pipeline B (consensus) vs Pipeline A (raw)
+======================================================================
+K (templates per run)        : 5
+n trial bootstrap-references : 20  (seed 42)
+k-means seed (every call)    : 1000
+k-means iter (scipy)         : 100
+
+Jaccard similarity across the 190 trial pairs:
+  median  J(consensus_B): 0.1111   mean: 0.2227
+  median  J(raw_A)      : 0.1111   mean: 0.1922
+  trial-pairs with J_B > J_A: 83 / 190  (ties: 46)
+  paired Wilcoxon (alt='greater' — consensus more consistent):
+      W = 5984   p = 0.0631
+  paired Wilcoxon (two-sided):    W = 4456   p = 0.126
+
+Per-specimen pick frequency (out of 20 trials):
+  Pipeline B (consensus): 22 unique specimens ever picked   entropy = 4.057 bits
+  Pipeline A (raw)      : 32 unique specimens ever picked   entropy = 4.375 bits
+  Lower entropy / fewer unique = more consistent.
+
+Interpretation:
+  If consensus morphospaces are more reference-invariant (C2),
+  the same k-means+PCA pipeline run on consensus PCDs should converge
+  on more similar pick sets across reference choices — i.e. higher
+  Jaccard, fewer unique specimens ever selected, lower pick entropy.
