@@ -1,0 +1,20 @@
+Per-reference paired fit-RMS test  (EXP_ROOT=/home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-no-smoothing)
+======================================================================
+N references                   : 62
+n with RMS_B < RMS_A           : 62 / 62
+
+metric                           median A     median B   median ratio
+dimensionless RMS residual        0.01967      0.01802         0.9177
+mm (× mean CS)                     2.9954       2.7412         0.9177
+
+Wilcoxon signed-rank (one-sided, alt='less'  — consensus tightens fit) : W=0  p=3.79e-12
+Wilcoxon signed-rank (one-sided, alt='greater'— fixed tightens fit)    : W=0  p=1
+Wilcoxon signed-rank (two-sided)                                       : W=0  p=7.58e-12
+
+Interpretation:
+  ratio < 1 → the consensus atlas yields a tighter sample (lower
+              per-specimen Procrustes residual to the GPA mean) than
+              the smoothed-reference template, holding the reference
+              choice constant.
+  Each datapoint is one reference choice; the pairing is exact since
+              the specimen set is the same in A and B.

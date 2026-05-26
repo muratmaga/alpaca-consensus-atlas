@@ -96,16 +96,25 @@ fig, axes = plt.subplots(1, 2, figsize=(14, 6))
 
 ax = axes[0]
 conv_arrays = []
-step_labels = None
+step_from, step_to = None, None
 for ref in refs:
     steps  = exp_data[ref]["convergence"]
     values = [s["rms_mm"] for s in steps]
-    if step_labels is None:
-        step_labels = [s["to"] for s in steps]
+    if step_from is None:
+        step_from = [s["from"] for s in steps]
+        step_to   = [s["to"]   for s in steps]
     conv_arrays.append(values)
     ax.plot(range(len(values)), values, alpha=0.3, linewidth=0.9, color=sp_color(ref))
 
 conv_arr = np.array(conv_arrays)
+
+# Compact transition labels: "raw→smoothed", "smoothed→iter00", ...
+def _short(name):
+    return {"original": "raw",
+            "reference_smoothed": "smoothed",
+            "consensus_atlas": "final"}.get(name, name)
+step_labels = [f"{_short(a)} → {_short(b)}" for a, b in zip(step_from, step_to)]
+
 ax.plot(range(conv_arr.shape[1]), conv_arr.mean(axis=0),
         color="black", linewidth=2.2, label="mean", zorder=5)
 ax.fill_between(range(conv_arr.shape[1]),
@@ -116,8 +125,7 @@ ax.set_xticks(range(len(step_labels)))
 ax.set_xticklabels(step_labels, rotation=35, ha="right", fontsize=8)
 ax.set_ylabel("RMS displacement (mm)")
 ax.set_title(f"Atlas convergence — all {N} references (mouse strains)")
-ax.legend(handles=species_legend + ax.get_legend_handles_labels()[0][:2],
-          fontsize=8, loc="upper right")
+ax.legend(fontsize=8, loc="upper right")
 ax.grid(True, alpha=0.3)
 
 ax = axes[1]
@@ -126,6 +134,7 @@ bp = ax.boxplot(iter_data, patch_artist=True, notch=False)
 for patch in bp["boxes"]:
     patch.set_facecolor("lightsteelblue")
     patch.set_alpha(0.8)
+ax.set_xticks(range(1, len(step_labels) + 1))
 ax.set_xticklabels(step_labels, rotation=35, ha="right", fontsize=8)
 ax.set_ylabel("RMS displacement (mm)")
 ax.set_title("Convergence step distribution")

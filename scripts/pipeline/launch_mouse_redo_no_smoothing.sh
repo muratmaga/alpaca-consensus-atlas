@@ -1,7 +1,7 @@
 #!/bin/bash
 # Mouse-redo with FINAL smoothing disabled (smoothingIterations=0).
 # Initial reference smoothing (smoothReferenceIterations=20 default) remains on.
-# Output: /data/hps/.../ALPACA/mouse-redo-no-smoothing/
+# Output: /data/hps/.../ALPACA/mouse-consensus-pipeline/
 
 set -euo pipefail
 
@@ -10,7 +10,7 @@ APES_DIR="${ALPACA_DIR}/apes"   # shared scripts live here
 
 N_REFS=62
 MODELS_DIR="${ALPACA_DIR}/Mouse_Models/Models"
-EXP_ROOT="${ALPACA_DIR}/mouse-redo-no-smoothing"
+EXP_ROOT="${ALPACA_DIR}/mouse-consensus-pipeline"
 REFS_FILE="${MODELS_DIR}/mouse_references.json"
 FLAGS_DIR="${EXP_ROOT}/flags"
 LOG_DIR="${EXP_ROOT}/slurm_logs"

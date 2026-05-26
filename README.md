@@ -41,7 +41,7 @@ Final_Set/
     ├── apes-full-no-smoothing/     ← apes-redo-no-smoothing on HPC      (81 spec, Cond B + Cond A_smoothed)
     ├── apes-fem-no-smoothing/      ← apes-redo-fem-no-smoothing on HPC  (21 spec, Cond B only)
     ├── apes-mix-no-smoothing/      ← apes-redo-mix-no-smoothing on HPC  (30 spec, Cond B only)
-    ├── mouse-no-smoothing/         ← mouse-redo-no-smoothing on HPC     (62 strains, Cond B / A_smoothed / A_unsmoothed)
+    ├── mouse-consensus-pipeline/         ← mouse-consensus-pipeline on HPC     (62 strains, Cond B / A_smoothed / A_unsmoothed)
     ├── mouse-fixed-reference/      ← mouse-fixed-reference on HPC       (62 strains, Cond A_smoothed baseline tree)
     └── mouse-LOO/                  ← mouse-LOO on HPC                   (62 leave-one-out consensus builds)
 ```
@@ -66,15 +66,15 @@ results/<run>/
 │   ├── atlas_pairwise.json                 (some runs)    NxN inter-atlas distance matrix
 │   ├── pcd/                                [git-ignored]  62/81 PCDs vs consensus_atlas.ply       (Condition B)
 │   ├── pcd_raw/                            [git-ignored]  same, vs reference_smoothed.ply         (Condition A_smoothed)
-│   │                                                      In mouse-no-smoothing, this is a symlink
+│   │                                                      In mouse-consensus-pipeline, this is a symlink
 │   │                                                      to ../mouse-fixed-reference/exp_NNN/pcd/
 │   └── pcd_unsmoothed/                     [git-ignored]  same, vs the raw unsmoothed bootstrap PLY (Condition A_unsmoothed,
-│                                                          mouse-no-smoothing only — matches the actual geomorphTab behaviour)
+│                                                          mouse-consensus-pipeline only — matches the actual geomorphTab behaviour)
 │
 ├── atlas_pairwise_downsampled.json         NxN aligned-mesh distance matrix (all references)
 ├── flags/                                  HPC done-flags (small — keep for run traceability)
 ├── slurm_logs/                             per-task SLURM stdout/stderr
-├── slurm_logs_unsmoothed/                  per-task logs for the pcd_unsmoothed PCD rerun (mouse-no-smoothing only)
+├── slurm_logs_unsmoothed/                  per-task logs for the pcd_unsmoothed PCD rerun (mouse-consensus-pipeline only)
 └── report*/                                analysis outputs (see table below)
 ```
 
@@ -83,12 +83,12 @@ results/<run>/
 | Directory | Produced by | Contents | Present in |
 |---|---|---|---|
 | `report/` | `apes_report.py` / `mouse_report.py` + `*_rv_analysis.py` + `*_cs_pd_analysis.py` + `apes_heatmaps_by_species.py` (apes only) | `convergence.png`, `atlas_pca[_no_outliers].png`, `pairwise_rowmeans.png`, `specimen_fit.png`, `summary_stats.txt`, `rv_heatmap.png`, `rv_pca.png`, `rv_centrality.png`, `rv_summary.txt`, `cs_corr_heatmap.png`, `pd_corr_heatmap.png`, `cs_spread.png`, `pd_spread.png`, `cs_pd_mean_corr.png`, `cs_pd_summary.txt`, plus `*_by_species.png` (apes only) | all 5 runs |
-| `report_consensus_vs_raw/` | `apes_compare_consensus_vs_raw.py` | Paired Wilcoxon σ_consensus vs σ_fixed (C1/C3 evidence): `paired_variance.csv`, `paired_variance_stats.txt`, `paired_variance_combined.csv` (dim + mm), `paired_variance_combined.txt`, `paired_variance.png`, `scatter_sigma_A_vs_B.png` | `mouse-no-smoothing`, `apes-full-no-smoothing` |
-| `report_paired_fit_rms/` | `apes_paired_fit_rms.py` | Per-reference fit-RMS paired test: `paired_fit_rms.csv`, `paired_fit_rms_stats.txt`, `paired_fit_rms.png` | `mouse-no-smoothing`, `apes-full-no-smoothing` |
+| `report_consensus_vs_raw/` | `apes_compare_consensus_vs_raw.py` | Paired Wilcoxon σ_consensus vs σ_fixed (C1/C3 evidence): `paired_variance.csv`, `paired_variance_stats.txt`, `paired_variance_combined.csv` (dim + mm), `paired_variance_combined.txt`, `paired_variance.png`, `scatter_sigma_A_vs_B.png` | `mouse-consensus-pipeline`, `apes-full-no-smoothing` |
+| `report_paired_fit_rms/` | `apes_paired_fit_rms.py` | Per-reference fit-RMS paired test: `paired_fit_rms.csv`, `paired_fit_rms_stats.txt`, `paired_fit_rms.png` | `mouse-consensus-pipeline`, `apes-full-no-smoothing` |
 | `report_loo_fit/` | `mouse_loo_paired_fit.py` | LOO out-of-sample fit (Procrustes-distance from held-out PCD to training GPA mean): `loo_fit.csv`, `loo_fit_stats.txt`, `loo_fit.png` | `mouse-LOO` |
-| `report_kmeans_stability/` | `mouse_kmeans_stability.py` (original 20-trial K=5 run) | Manifest, `kmeans_picks.csv`, `pick_frequency.csv`, `jaccard_pairs.csv`, `kmeans_stability_stats.txt`, `kmeans_stability.png` | `mouse-no-smoothing` |
-| `report_kmeans_stability_n<N>_k<K>/` | `mouse_kmeans_stability.py` with `N_TRIALS=<N> K_TEMPLATES=<K>` | Same five files as above, tagged per (N, K). Currently populated: `n62_k3`, `n62_k5`, `n62_k7`, `n62_k10`. | `mouse-no-smoothing` |
-| `report_kmeans_stability_sweep/` | `mouse_kmeans_sweep_figure.py` | Combined K-sweep figure `kmeans_sweep.png` + `kmeans_sweep_summary.tsv` | `mouse-no-smoothing` |
+| `report_kmeans_stability/` | `mouse_kmeans_stability.py` (original 20-trial K=5 run) | Manifest, `kmeans_picks.csv`, `pick_frequency.csv`, `jaccard_pairs.csv`, `kmeans_stability_stats.txt`, `kmeans_stability.png` | `mouse-consensus-pipeline` |
+| `report_kmeans_stability_n<N>_k<K>/` | `mouse_kmeans_stability.py` with `N_TRIALS=<N> K_TEMPLATES=<K>` | Same five files as above, tagged per (N, K). Currently populated: `n62_k3`, `n62_k5`, `n62_k7`, `n62_k10`. | `mouse-consensus-pipeline` |
+| `report_kmeans_stability_sweep/` | `mouse_kmeans_sweep_figure.py` | Combined K-sweep figure `kmeans_sweep.png` + `kmeans_sweep_summary.tsv` | `mouse-consensus-pipeline` |
 
 ### Why PCDs and PLYs are git-ignored
 
@@ -96,6 +96,30 @@ results/<run>/
 - PCD `*.mrk.json` directories (`pcd/`, `pcd_raw/`, `pcd_unsmoothed/`) are derived data (~6 GB across the project) — regenerable by re-running `apes_run_pcd.py` against the PLYs.
 
 The `report*/` directories are kept in git so the figures and summary stats — the actual deliverable — travel with the repo.
+
+---
+
+## Getting the model data (`scripts/download/`)
+
+Because PLY meshes are git-ignored, a fresh clone of this repo will have empty `models/mouse/Models/` and `models/apes/Models_ds/` directories. Three small shell scripts under `scripts/download/` fetch the PLYs from public sources.
+
+| Script | Source | Target | Size |
+|---|---|---|---|
+| `fetch_mouse_models.sh` | https://github.com/SlicerMorph/Mouse_Models (public, no LFS) | `models/mouse/Models/` (62 PLYs) | ~210 MB |
+| `fetch_apes_models.sh` | https://app.box.com/s/uwfohnl5ia5lxdoaicmzx1ez146q6tzw (public Box share, single `Models_ds.zip`) | `models/apes/Models_ds/` (81 PLYs) | ~1.08 GB |
+| `fetch_all.sh` | both of the above | both targets | ~1.3 GB total |
+
+All three scripts are **idempotent**: they verify expected filenames against `mouse_references.json` / `apes_references.json` and skip the download if the target is already complete. Otherwise they do the fetch, unpack, and verify the resulting filename set.
+
+Usage from a fresh clone:
+```bash
+cd Final_Set
+bash scripts/download/fetch_all.sh
+```
+
+Requirements: `bash`, `curl`, `unzip`, `git`, and `python3` (only stdlib `json` / `os` are used). No Box account, no auth tokens — the Box archive is served anonymously via the legacy `box_download_shared_file` endpoint.
+
+The mouse fetch uses `git clone --depth 1` to a tempdir and copies `Models/*.ply` into place. The apes fetch streams `Models_ds.zip` to a tempdir, unpacks, and moves PLYs (flattening any subdirectory wrapping in the zip).
 
 ---
 
@@ -148,10 +172,10 @@ All runs in this archive disable the final Taubin post-smoothing (`SMOOTHING_ITE
 | **`launch_apes_redo_fem_no_smoothing.sh`** | FEM subset 21-spec (cpu-cdbrm, smoothing=0) | `apes-redo-fem-no-smoothing/` |
 | **`launch_apes_redo_mix_no_smoothing.sh`** | MIX subset 30-spec (cpu-cdbrm, smoothing=0) | `apes-redo-mix-no-smoothing/` |
 | `launch_apes_condition_a_no_smoothing.sh` | Apes Condition A PCD-only rerun (uses existing `reference_smoothed.ply`; writes `apes-redo-no-smoothing/exp_*/pcd_raw/`) | `apes-redo-no-smoothing/` |
-| **`launch_mouse_redo_no_smoothing.sh`** | Mouse 62-strain consensus (smoothing=0) | `mouse-redo-no-smoothing/` |
+| **`launch_mouse_redo_no_smoothing.sh`** | Mouse 62-strain consensus (smoothing=0) | `mouse-consensus-pipeline/` |
 | `launch_mouse_fixed_reference.sh` | Mouse fixed-reference baseline (Condition A_smoothed) | `mouse-fixed-reference/` |
 | `launch_mouse_loo.sh` | Mouse leave-one-out (62 LOO atlases + 2×62 PCD arrays) on cpu-core | `mouse-LOO/` |
-| `launch_mouse_pcd_unsmoothed.sh` | Mouse Condition A_unsmoothed PCD rerun (raw PLY as matchingPCD template) | `mouse-redo-no-smoothing/` (adds `exp_*/pcd_unsmoothed/`) |
+| `launch_mouse_pcd_unsmoothed.sh` | Mouse Condition A_unsmoothed PCD rerun (raw PLY as matchingPCD template) | `mouse-consensus-pipeline/` (adds `exp_*/pcd_unsmoothed/`) |
 | `launch_apes_pipeline.sh`, `launch_apes_pcd_raw.sh`, `launch_mouse_redo.sh` | Earlier (with-smoothing) launchers — superseded but kept for traceability | various |
 
 Launchers in **bold** are the canonical no-smoothing runs that produced the headline results.
@@ -233,7 +257,7 @@ Populated by pulling from HPC after each job finishes. The HPC EXP_ROOTs are:
 | `results/apes-full-no-smoothing/` | `amaga@hpc:/data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-no-smoothing/` |
 | `results/apes-fem-no-smoothing/` | `amaga@hpc:/data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-fem-no-smoothing/` |
 | `results/apes-mix-no-smoothing/` | `amaga@hpc:/data/hps/home/amaga/magalab/user/amaga/ALPACA/apes-redo-mix-no-smoothing/` |
-| `results/mouse-no-smoothing/` | `amaga@hpc:/data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-redo-no-smoothing/` |
+| `results/mouse-consensus-pipeline/` | `amaga@hpc:/data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-consensus-pipeline/` |
 | `results/mouse-fixed-reference/` | `amaga@hpc:/data/hps/home/amaga/magalab/user/amaga/ALPACA/mouse-fixed-reference/` |
 
 Pull command (rsync — resume-safe, never scp):

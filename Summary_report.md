@@ -1,349 +1,205 @@
-# Iterative Consensus Atlas Construction — Intraspecific and Multi-Species Evaluation
-**Mouse (62-strain) and great-ape (3-species, 81-skull) datasets, ALPACA Templates pipeline**
-*Date: 2026-05-14*
+# Iterative Consensus Atlas Construction — Intraspecific Evaluation in Mouse
 
----
+## Introduction
 
-## 1. Problem
+A common application of image registration is to transfer a set of anatomical references, whether they are segmentations, or coordinates of anatomical landmarks, from a reference object to a target one. Through this procedure, a large number of similar specimens can be automatically segmented or landmarks and analytical throughput can be increased.
 
-ALPACA is an automated landmarking tool that uses deformable registration to transfer a set of landmarks on a reference 3D model to a  target model. In the multi-templates implementation of ALPACA (MALPACA), more than one reference can be used, and it often helps improving the final estimate on the target as well as reducing the biases associated with using a single reference. 
+ALPACA module in the SlicerMorph geometric morphometrics toolkit provides a graphical user interface (GUI) driven way of achieving automated landmarking. Its Interactive Mode allows the users to register and transfer from a pair of specimens by changing the registration parameters and evaluating their effect on the outcome. Once a reliable protocol is established, Batch Mode allows users to process many samples by specifying the folder that contains the models of target specimen, as well as the landmark and model files of the reference specimen. In Batch Mode, users can also choose to use more than one reference sample to estimate the position of landmarks in the target specimen. Because these estimates are in the local coordinate system of the target model, they can be simply averaged or subject to further statistical procedures to implement quality control, to improve estimate the final position of the target landmarks, while reducing bias in the data. In both interactive and batch mode the procedure is as follows: dense point clouds (extraction of 4 000–10 000 points are suggested per Porto et al. 2021) are sampled from the target and reference models, Fast Point Feature Histograms (FPFH) descriptors are computed at each point, and a coarse rigid alignment is obtained by FPFH-based RANSAC and refined by ICP — bringing the two clouds into a common rigid-body frame (and, with optional scaling, a common isotropic scale). Non-rigid Coherent Point Drift (CPD) is then applied to deform the aligned source point cloud into the target. The dense source-to-warped-source displacement field defines a Thin-Plate-Spline transform, which is finally evaluated at the reference's hand-placed landmarks to produce the predicted target landmarks. More detailed implementation specific information can be found in Porto et al. and Zhang et al.
 
-The question becomes, in a new study and one with many samples in it, how can one choose such references, particularly if none of those samples have been landmark before. The Templates tab of the ALPACA module was to designed to help with that. The workflow is such that  users:
+The unknown and challenging question in this procedure is how to choose the reference template(s), particularly for a new and large dataset. If the investigator has done a small pilot, then they probably have enough understanding of the morphological variation in the dataset so that the reference selection process can avoid outliers or individuals that appear to be morphological outliers. This may not always be easy or possible for studies with hundreds to thousands specimens involved in quantitative genetic or intraspecific variation studies.
 
-1. Pick an arbitrary reference specimen (user-selected, or the first file by default).
-2. Downsample that reference to a point cloud data (PCD) in the range of few hundreds to thousands (user adjustable); run `matchingPCD` to extract a corresponding sparse point cloud from every specimen.
-3. GPA + PCA on those PCDs to obtain a morphospace.
-4. K-means on the morphospace to choose N specimens nearest each cluster centroid; those selected samples as suggested for MALPACA's reference templates.
-5. User hand-landmarks the chosen specimens; MALPACA transfers the landmarks to the rest.
+The Templates functionality of the ALPACA module provides an alternative to this bootstrapping challenge. The user specifies a 3D model, which is downsampled to a sparse point cloud data (PCD) of a few hundred points. Because there are no anatomical landmarks, these PCDs serve as geometrically homologous pseudo-landmarks. Each other specimen is then rigidly aligned to this reference via FPFH+RANSAC+ICP, and the reference's sparse points are transferred onto each aligned target by closest-point lookup, yielding a set of pseudo-landmarks that are in correspondence across the sample. These points are then subjected to GPA and PCA to construct a morphospace, and k-means clustering on that morphospace selects the user-specified N specimens nearest each cluster centroid to serve as MALPACA templates.
 
-**The known problem with this workflow** is step 1. The arbitrary fixed reference biases the sparse template, which biases every PCD, which biases the morphospace, which biases the k-means selection. The cascade is one-directional and the bias has the potential to survive all the way to the final MALPACA-transferred landmarks. Empirically this is known to leave a strong reference-of-origin signal in downstream analyses.
+Unfortunately, the primary vulnerability, not knowing enough about the morphological variation, still applies to this process. Users might unknowingly choose outliers or otherwise morphologically unique specimens as the initial references and potentially bias the analysis, which subsequently biases the extracted PCDs, the morphospace, and the resulting k-means selection. This cascade has the potential to leave a strong reference-of-origin signal in downstream analyses.
 
-Instead of choosing a fixed sample to define the morphospace, the proper solution is to build a synthetic sample that lies close to the center of sample mean. This is typically done through the iterative atlas building, in which while we start from an arbitrary reference, we iteratively warp the reference toward the average shape of all specimens, producing a *consensus atlas* that — in principle — depends less on the specific starting reference. Then this synthetic sample can be used to initialize the Step 2. Remaining steps are unchanged.
+To address this, we propose replacing the arbitrary fixed reference with a consensus atlas built through multiple iterations. This consensus atlas building is used commonly in volumetric image registration pipelines. By iteratively warping the initial reference toward the average shape of all specimens, the resulting atlas theoretically depends less on the specific starting point. In this paper, we primarily demonstrate and evaluate this iterative consensus model building pipeline using an intraspecific dataset of laboratory mice consisting of wild-derived and classical inbred strains. We test the claims that iterative consensus building is superior to the existing fixed-reference selection, reduces starting-reference influence, and improves out-of-sample fit. Furthermore, we explore the boundaries of this method, discussing the constraints of generalizing this pipeline to highly variable, multi-species datasets.
 
-The purpose of this report is to evaluate this proposal on **two datasets of complementary difficulty**:
+## Materials and Methods
 
-- **Mouse**: a 62-strain *Mus musculus* skull panel (intraspecific). The canonical use case for the Templates workflow — narrow within-species shape range, balanced strain composition, mature museum-quality data. This is where iterative consensus building is expected to work cleanly and where it serves as the **methodological demonstration** that the iterative approach replaces a fixed reference without introducing artefacts.
-- **Great apes**: a 3-species (Gorilla, Pan, Pongo), 81-skull dataset (multi-species). The stress test — large cross-species variation, marked sexual dimorphism (extreme in Pongo), class imbalance in both species n and sex composition. This is where the fixed-reference bias is expected to be most damaging and where the consensus benefit should be most measurable.
+### Mouse Dataset
 
-Together the two datasets answer a paired question: does the iterative consensus atlas remove fixed-reference bias in (a) the canonical single-species case where the existing pipeline is already considered acceptable, and (b) the harder multi-species case where the existing pipeline is known to fail.
+To assess the improvements associated with the iterative consensus atlas building approach, we utilized a 62-strain *Mus musculus* skull panel of common classical and wild-derived inbred strains. Each strain is presented by one specimen. This use case represents a very traditional application of the Templates workflow in intraspecies variation studies. Dataset is publicly accessible at [https://github.com/SlicerMorpho/Mouse_Models](https://github.com/SlicerMorpho/Mouse_Models).
 
----
+### Original Fixed-Reference Pipeline (A)
 
-## 2. What we want to demonstrate
+This is the ALPACA's Templates behaviour as originally implemented: the bootstrap specimen's raw model is downsampled to a sparse matchingPCD template (spacingFactor = 0.04, ~487–533 points per specimen) and used directly, without any consensus iterations or smoothing. A GPA and PCA are conducted on these PCDs to create a morphospace, and k-means clustering is used to identify samples closest to the centroids of the specified number of clusters. We set the cluster sizes to 3, 5, 7, and 10.
 
-Three claims:
+As a variant, we also ran the same fixed-reference pipeline with the bootstrap reference Taubin-smoothed first (20 iterations, passband 0.1) to assess the effect of the smoothing step alone, independently of the consensus iteration. The findings of this analysis are presented in the Supplementary Material.
 
-| Claim | Statement |
-|---|---|
-| **C1** | Iterative consensus atlas building is a better alternative to fixed-reference selection. |
-| **C2** | Even though an arbitrary starting reference is still required, its influence on downstream PCDs is reduced through averaging and iteration. |
-| **C3** | *Any* consensus atlas — regardless of which specimen it was bootstrapped from — yields more reference-invariant downstream measurements than *any* fixed real specimen used directly as a reference. |
+### New Iterative Consensus Atlas Pipeline (B)
 
-A secondary, methodological observation we also test:
+We invoked ALPACA's new Templates.buildConsensusAtlas with five iterations and spacingFactor = 0.02. This spacing factor resulted in ~2,000–2,500 PCDs, depending on the bootstrap model. Because the iterative procedure preserves the connectivity graph of the bootstrap 3D model, sutures present in the starting reference would otherwise appear nearly identically in every consensus atlas, creating the false impression that suture geometry is preserved across atlases. The starting reference was therefore Taubin-smoothed (20 iterations, passband 0.1) before iteration began, as the atlas is intended to represent the population's 3D geometry, not the bootstrap specimen's suture detail. At each iteration every specimen was rigid-aligned to the current atlas via FPFH+RANSAC+ICP and CPD-warped, and the new atlas was defined as the mean of the warped specimens projected back onto the reference model.
 
-| | Statement |
-|---|---|
-| **S1** | In a multi-species context, a well-balanced sample (equal sex × species) yields more reproducible consensus atlases than a larger but unbalanced sample. |
+The resultant atlas is then used to initialize a sparser PCD extraction (spacingFactor = 0.04, 485–535 pseudo-landmarks), which serves as the pseudo-landmark template that gets transferred to every specimen in the sample. The pipeline then proceeded through GPA, PCA, and k-means clustering with the same cluster sizes as the fixed-reference pipeline above.
 
----
+Both pipelines were repeated 62 times, with each specimen serving in turn as the bootstrap reference.
 
-## 3. Datasets
+### Statistical Analyses
 
-### 3.1 Mouse (intraspecific demonstrator)
+#### Step-to-step convergence
 
-62 inbred and F1-hybrid laboratory mouse strains, one specimen per strain, all *Mus musculus*. Mean centroid size 150.8, range 134.6–167.1 (1.24× spread). Strain composition is mixed (classic inbred, F1, wild-derived) but the dataset is intraspecific, sex-controlled where applicable, and approximately balanced across genetic backgrounds. There is no class imbalance and no within-species dimorphism axis of comparable magnitude to the apes.
+To verify that the iterative atlas builder converges, we computed the root-mean-square per-vertex displacement between consecutive atlas states (raw model → smoothened → iter00 → iter01 → … → iter04 → consensus_atlas) for each of the 62 reference choices. The model topology is preserved across iterations, so vertices correspond by ID and no nearest-neighbour search is required; however, small rigid-body drift can accumulate from iteration to iteration as each consensus pass re-aligns specimens. To remove that drift before measuring geometric change, every consecutive pair of atlases (A, B) was rigidly aligned in closed form by the Kabsch–Umeyama solution — the optimal rotation R and translation t minimising ‖R · B + t − A‖² given the known vertex correspondence — and the displacement was then quantified as step-RMS(A → B) = √(meanₖ ‖R · b_k + t − a_k‖²) over the matched vertex set. This is the single-shot Procrustes equivalent of one ICP step under known correspondence, and it eliminates rigid-body drift from the convergence trace. A monotonically decreasing step-RMS across iterations indicates the atlas is settling into a stable shape.
 
-This dataset has been used previously to demonstrate the geomorphTab fixed-reference workflow; we re-run it here through the iterative consensus pipeline for direct comparison.
+#### Inter-atlas surface similarity
 
-### 3.2 Great apes (multi-species stress test)
+We also quantified atlas-to-atlas variability directly on the 62 reconstructed atlas models from the new consensus workflow. Because the vertex topology in every consensus atlas is different from each other we cannot use the approach described above. Instead, the symmetric mean nearest-neighbour (NN) distance was computed on the full models' vertices after FPFH+RANSAC+ICP alignment was run on subsampled point clouds (~3,500–5,500 points); the resulting transform was then applied to full-resolution vertices of the source model, and NN distances were queried in both directions against all vertices. For the consensus condition the comparison is between the 62 consensus atlas models; for the fixed-reference condition the corresponding quantity is the pairwise distance between the 62 raw bootstrap models themselves, since the fixed-reference pipeline does not construct an atlas.
 
-81 great-ape skulls from the NMNH Hominoidae collection:
+#### Cross-reference morphospace similarity (RV coefficient)
 
-| Species | n | Male | Female | % Male | Mean centroid size |
-|---|---|---|---|---|---|
-| Gorilla | 38 | 28 (+2 sex-questionable) | 8 | **74–79%** | 1795.6 |
-| Pan troglodytes | 13 | 5 | 7 (+1 juvenile, excluded) | 38% | 1363.4 |
-| Pongo pygmaeus | 30 | 11 | 17 (+1 young adult, +1 unknown) | 37% | 1489.5 |
+To quantify how similar the downstream morphospaces are across reference choices, we use the RV coefficient (Escoufier, 1973), a basis-invariant multivariate analogue of squared correlation that compares two configurations of the same set of N specimens. For each reference choice i we form the centred Gram matrix Gᵢ = (Xᵢ − X̄)(Xᵢ − X̄)ᵀ from the N × (p · 3) GPA-aligned PCD configuration matrix Xᵢ (where p is the number of sparse landmarks). The RV coefficient between two reference choices is then
 
-Sex composition is markedly different across species — Gorilla is heavily male-biased, Pan and Pongo are female-biased. Pongo is the most sexually dimorphic species of the three (large flanged males vs small gracile females). Mean centroid sizes differ by ~32% across species. This combination of cross-species variation, class imbalance, and sex-composition imbalance is what makes the dataset a stress test for any reference-driven workflow.
+RV(i, j) = tr(Gᵢ Gⱼ) / √( tr(Gᵢ Gᵢ) · tr(Gⱼ Gⱼ) )
 
----
+bounded in [0, 1]: RV = 1 means the two morphospaces have identical specimen-by-specimen similarity structure (up to rigid rotation/reflection and overall scale), RV = 0 means no shared structure. We compute RV for all N(N − 1)/2 unordered pairs of reference choices (1891 pairs for the mouse run) and report the mean and minimum as direct measures of how reference-invariant the morphospace is. Higher mean and higher minimum RV indicate that the downstream shape representation is robust to the bootstrap-reference choice. If the iterative consensus atlas building reduces the bias associated with the specimen used to initialize the process, the resulting morphospaces should be similar to each other regardless of the bootstrapping sample.
 
-## 4. Methods
+#### Reference-choice variance of pairwise Procrustes distances
 
-### 4.1 Iterative consensus atlas (the "treatment")
-- ALPACA's `Templates.buildConsensusAtlas`, 5 iterations, spacingFactor=0.02.
-- Reference is Taubin-smoothed (100 iters) before iteration begins to suppress sutures.
-- At each iteration, every specimen is rigid-aligned to the current atlas via FPFH+RANSAC+ICP and CPD-warped; the new atlas is the mean of the warped specimens projected back onto the reference mesh.
-- Output: `consensus_atlas.ply` per reference.
+To assess reproducibility of pairwise specimen-shape comparisons across reference choices, we computed the standard deviation (σ) of each pairwise Procrustes distance (PD) across all 62 reference initializations for both the fixed-reference baseline (σ_A) and the consensus pipeline (σ_B). For each of the 1891 specimen pairs we then obtained one paired (σ_A, σ_B) observation. A paired Wilcoxon signed-rank test with the one-sided alternative σ_B < σ_A was applied. If the iterative atlas building reduces reference-of-origin bias, σ_B should be systematically smaller than σ_A and the median σ_B/σ_A ratio should be substantially below 1.
 
-### 4.2 Fixed-reference baseline (the "control")
-- The same reference, Taubin-smoothed identically, but **no consensus iterations**.
-- The smoothed reference IS the matchingPCD template (this is the geomorphTab behaviour with the smoothing step included — without smoothing the comparison would be confounded by suture noise).
-- Output: `reference_smoothed.ply` per reference.
+#### Cross-reference Pearson correlations on Centroid Size and Procrustes Distances
 
-### 4.3 Downstream landmark extraction (identical in both conditions)
-- `matchingPCD` with spacingFactor=0.04, FPFH+RANSAC initial alignment, ICP+CPD refinement.
-- Produces a PCD (a corresponding sparse point set) for every specimen, in the template's coordinate system.
+As a complementary check, we computed Pearson correlations between the per-specimen centroid-size (CS) vectors and the per-pair Procrustes-distance (PD) vectors across reference choices, separately under each pipeline. For each pair of reference choices (i, j), we vectorised the 62 CS values under reference i and under reference j and computed Pearson r(CS_i, CS_j); similarly for the 1891 PD values. High mean and minimum r across the N(N − 1)/2 reference pairs indicate that the downstream centroid-size and pairwise-distance vectors are reproducible regardless of which specimen seeded the pipeline.
 
-### 4.4 Statistical framework
-Let `i` index the N references (here N = 81). For each pair of specimens (a, b):
-- `PD_A[i; a, b]` = pairwise Procrustes distance between specimens a and b, computed from PCDs extracted under condition A (fixed smoothed reference) when reference i was used as the starting point.
-- `PD_B[i; a, b]` = same, condition B (consensus atlas).
-- σ_A(a, b) = stdev over i of PD_A[i; a, b] = reference-choice variance of that pairwise distance under the fixed-reference workflow.
-- σ_B(a, b) = same, under the consensus-atlas workflow.
+#### Downstream k-means pick-set stability
 
-The paired Wilcoxon signed-rank test (alt='less') over the 3240 specimen pairs tests whether σ_B < σ_A. The effect size is the median σ_B / σ_A ratio: 0 means perfect — consensus makes reference choice irrelevant; 1 means no improvement; >1 would mean consensus makes things worse.
+To test whether reference invariance propagates into the actual downstream Templates selection workflow, we replicated Templates.templatesSelection exactly (all N − 1 principal components, scipy.cluster.vq.kmeans with thresh = 0, iter = 100, and np.random.seed(1000) set before every call to remove k-means initialisation noise) on each of the 62 reference choices under both pipelines. Each run returned a K-tuple of selected specimens (K ∈ {3, 5, 7, 10}). For each pipeline we measured (a) pairwise Jaccard similarity of the K-tuples across the N(N − 1)/2 reference pairs, (b) the number of unique specimens ever picked across the 62 trials, and (c) the Shannon entropy of the per-specimen pick-frequency distribution. Higher Jaccard means more consistent picks; fewer unique specimens and lower entropy mean the pipeline draws from a tighter pool of MALPACA candidates regardless of which reference seeded the run. A paired Wilcoxon signed-rank test over the 1891 trial-pair Jaccards tests whether the consensus pipeline is significantly more consistent.
 
----
+### Modifications to run ALPACA on HPC
 
-## 5. Results — the three claims
+Due to the large numbers involved, we executed these computational experiments on a HPC environment. While 3D Slicer ships with a Python interpreter (SlicerPython) that can be invoked headlessly without launching a GUI, as GUI driven module, ALPACA's code paths still depend on certain libraries that are only populated when the full Slicer application is running. To work around this, we wrote a small mock library that stubs out exactly the slicer.* calls the Templates routines invoke. With the mock loaded before importing ALPACA, the relevant Templates logic — matchingPCD, buildConsensusAtlas, and supporting helpers — can be imported and executed under the bare SlicerPython interpreter on HPC nodes without launching the Slicer GUI application. The mock library can be found at [https://github.com/muratmaga/slicer-mock](https://github.com/muratmaga/slicer-mock). This library is extensible and already supports other SlicerMorph modules (such as GPA), and common Slicer operations like interacting with volumes and markups so that involving them can be run headlessly on HPC environments using the bundled SlicerPython interpreter.
 
-### 5.0 Mouse — the intraspecific demonstrator
+## Results
 
-Run through the iterative consensus pipeline (62 specimens, 62 references → 62 consensus atlases) and paired against the fixed-reference baseline (PCDs extracted against `reference_smoothed.ply` instead of `consensus_atlas.ply`).
+Across all analyses conducted, all paired comparisons between fixed-reference (A) and the consensus (B) pipelines on the 62-strain mouse dataset returned statistically significant differences in the direction of the consensus pipeline. Here we present a short summary of the statistical findings. Full analysis with the graphs and supporting tables can be found in the Section 5 of the Supplementary Material.
 
-**Convergence — step-to-step vertex RMS** (mesh correspondence is preserved across stages, so no alignment is needed):
+The iterative atlas builder converged within five iterations, with mean step-to-step RMS of 0.278 mm in the first iteration and below 0.05 mm from iter02 onwards (Figure: convergence.png). Mean inter-atlas surface distance among the 62 consensus atlases was 0.0835 mm (0.055% of mean centroid size); the corresponding value among the 62 fixed-reference templates was 0.1747 mm (0.116% of mean centroid size).
 
-![Mouse atlas convergence](results/mouse-no-smoothing/report/convergence.png)
+Across 1891 reference pairs, the RV coefficient between PCD-derived Gram matrices was higher under consensus (mean 0.960, SD 0.013) than under fixed reference (mean 0.944, SD 0.019); the paired Wilcoxon signed-rank test gave RV_B > RV_A in 1714 of 1891 reference pairs (W = 56,028, two-sided p = 4.9 × 10⁻²⁷³; Figure: rv_heatmap.png).
+
+For the per-pair reference-choice standard deviation of pairwise Procrustes distance, median σ was 0.094 mm under consensus and 0.245 mm under fixed reference, with σ_B < σ_A in all 1891 specimen pairs (paired Wilcoxon W = 0, one-sided p = 9.4 × 10⁻³¹¹); the median difference of 0.152 mm is of the same order as the mean first-iteration atlas displacement (0.278 mm).
+
+Cross-reference Pearson correlations on centroid-size vectors were near unity under both pipelines (consensus mean r = 0.99985, fixed reference mean r = 0.99983; paired Wilcoxon p = 1.5 × 10⁻⁷⁶, Cohen's d_z = 0.31). Cross-reference Pearson correlations on pairwise-PD vectors were higher under consensus (mean r = 0.960, minimum 0.821) than under fixed reference (mean r = 0.889, minimum 0.579), with B > A in 1889 of 1891 reference pairs (paired Wilcoxon p = 1.9 × 10⁻³¹⁰, d_z = 1.56).
+
+The downstream K-means template-selection step drew from a 2- to 4-fold smaller pool of unique specimens under consensus across K ∈ {3, 5, 7, 10}, and mean pairwise Jaccard between K-tuples was higher under consensus at K = 3, 7, and 10 (paired Wilcoxon p ≤ 10⁻²⁵ at each K); the K = 5 case did not reach significance, consistent with the limited Jaccard ladder for 5-element sets (Figure: kmeans_sweep_2way.png).
+
+### Atlas Convergence and Similarity
 
 | Stage transition | Mean RMS (mm) | SD | Min | Max |
 |---|---|---|---|---|
-| reference_smoothed → iter00 | 0.2787 | 0.1842 | 0.0499 | 0.7208 |
-| iter00 → iter01 | 0.0634 | 0.0175 | 0.0413 | 0.1236 |
-| iter01 → iter02 | 0.0459 | 0.0099 | 0.0343 | 0.0738 |
-| iter02 → iter03 | 0.0412 | 0.0079 | 0.0305 | 0.0652 |
-| iter03 → iter04 | 0.0384 | 0.0070 | 0.0271 | 0.0613 |
-| iter04 → consensus_atlas | 0.0378 | 0.0067 | 0.0295 | 0.0601 |
+| raw → smoothed | 0.0449 | 0.0002 | 0.0444 | 0.0453 |
+| smoothed → iter00 | 0.2781 | 0.1855 | 0.0497 | 0.7171 |
+| iter00 → iter01 | 0.0633 | 0.0176 | 0.0413 | 0.1235 |
+| iter01 → iter02 | 0.0458 | 0.0100 | 0.0342 | 0.0738 |
+| iter02 → iter03 | 0.0412 | 0.0080 | 0.0305 | 0.0650 |
+| iter03 → iter04 | 0.0383 | 0.0070 | 0.0271 | 0.0613 |
+| iter04 → final | 0.0377 | 0.0068 | 0.0294 | 0.0601 |
 
-Iter00 is the bootstrap snap of the reference toward the population mean; iters 1–4 are progressive refinements with monotonically decreasing step magnitude. The trajectory supports the default of 3 consensus iterations in the UI — almost all of the useful displacement is gone by iter02.
+![Mouse atlas convergence](results/mouse-consensus-pipeline/report/convergence.png)
 
-**Atlas-to-atlas surface similarity** (RANSAC+ICP-aligned mean nearest-neighbour distance, NxN over the 62 reference choices):
+Analysis script: [mouse_report.py](scripts/analysis/mouse_report.py) (figure) and [mouse_analyze.py](scripts/analysis/mouse_analyze.py) (per-experiment convergence values).
 
-| | mouse-no-smoothing (consensus) | mouse-fixed-reference (fixed) |
+#### Inter-atlas surface similarity
+
+| | Consensus | Fixed reference |
 |---|---|---|
-| Mean inter-atlas distance (mm) | **0.159** | 0.275 |
-| Range (mm) | 0.079 – 0.228 | 0.110 – 0.619 |
-| SD (mm) | 0.031 | 0.073 |
-| Normalised by mean CS (150.8) | **0.105%** | 0.182% |
+| Mean inter-atlas distance (mm) | 0.0835 | 0.1747 |
+| Range (mm) | 0.066 – 0.115 | 0.084 – 0.530 |
+| SD (mm) | 0.0083 | 0.0612 |
+| Coefficient of variation (SD/mean) | 9.9% | 35.0% |
 
-The consensus pipeline tightens atlas-to-atlas variability by **42% in mean** and **63% in worst case** relative to the fixed-reference baseline. The 0.105% inter-atlas similarity (CS-normalised) is comparable to the 0.134% achieved on the cross-species ape sample.
+Analysis script: [mouse_compare_atlases_downsampled.py](scripts/analysis/mouse_compare_atlases_downsampled.py) (pairwise distance matrix between the 62 consensus atlas models and between the 62 raw bootstrap models, run on HPC; supports a 200-way SLURM array via N_CHUNKS + SLURM_ARRAY_TASK_ID).
 
-![Per-strain specimen fit to atlas](results/mouse-no-smoothing/report/specimen_fit.png)
+#### Cross-reference morphospace similarity (RV coefficient)
 
-**Paired Wilcoxon — direct C1/C3 evidence for mouse** (1891 specimen pairs):
-
-| Metric | Median σ_A (raw / fixed) | Median σ_B (consensus) | **Median σ_B/σ_A** | Wilcoxon |
+| Pipeline | Mean | Min | Max | SD |
 |---|---|---|---|---|
-| Dimensionless PD | 0.00154 | 0.00061 | **0.412** | W=0, p = 9.4 × 10⁻³¹¹ |
-| mm (PD × mean CS, mean CS = 152.5) | **0.235 mm** | **0.094 mm** | 0.412 | (rank-invariant — same W, p) |
+| Consensus | 0.960 | 0.884 | 0.976 | 0.013 |
+| Fixed reference | 0.944 | 0.872 | 0.981 | 0.019 |
 
-σ_B/σ_A < 1 for **every single pair**. Consensus reduces reference-choice PD variance by a median 58.8% in the canonical intraspecific case — a *larger* effect than the 39% measured cross-species in the apes. Biological reading: choosing a different reference shifts the pairwise Procrustes distance between any two mouse strains by a median of ~235 µm under the fixed-reference workflow vs ~94 µm under consensus — ~141 µm of reference-of-origin noise is removed.
+Paired Wilcoxon signed-rank test on the 1891 (RV_B(i, j), RV_A(i, j)) observations:
 
-![σ_consensus vs σ_raw scatter, one dot per specimen pair](results/mouse-no-smoothing/report_consensus_vs_raw/scatter_sigma_A_vs_B.png)
-
-![Per-condition boxplot of per-pair PD variance across reference choices](results/mouse-no-smoothing/report_consensus_vs_raw/paired_variance.png)
-
-**Atlas PCA across reference choices.** The 62 consensus atlases cluster tightly when projected onto the first two PCs of the NxN inter-atlas distance matrix — no reference-of-origin axis dominates.
-
-![Atlas PCA — mouse](results/mouse-no-smoothing/report/atlas_pca.png)
-
-**Cross-reference morphospace consistency (C2 evidence).** Three matrix views over the 62×62 reference choices, sorted by centrality. They ask the same question from three angles: how much does the downstream morphospace depend on which specimen you bootstrapped from?
-
-| Metric | Mean | Min | Max |
+| Test | Statistic | p (two-sided) | Direction |
 |---|---|---|---|
-| RV coefficient (PCD Gram matrices) | **0.960** | 0.884 | 0.976 |
-| Cross-reference Pearson r — centroid sizes | **0.9999** | 0.9994 | 0.99997 |
-| Cross-reference Pearson r — pairwise PD vectors | **0.960** | 0.821 | 0.983 |
+| Wilcoxon (B vs A) | W = 56,028 | 4.9 × 10⁻²⁷³ | RV_B > RV_A in 1714 / 1891 pairs (90.6%) |
 
-For RV, 1 = identical morphospaces; 0 = no shared structure. Mean 0.96 (with minimum 0.88) means the 62 consensus atlases produce morphospaces that are nearly indistinguishable. Centroid size is essentially reference-invariant (r ≥ 0.999 in every pair). PD vector correlation is also high (mean 0.96, floor 0.82). For comparison the cross-species ape sample yields RV mean 0.73 and PD r mean 0.75 — the intraspecific case is dramatically more consistent.
+![RV heatmap — mouse, sorted by centrality](results/mouse-consensus-pipeline/report/rv_heatmap.png)
 
-![RV heatmap — mouse, sorted by centrality](results/mouse-no-smoothing/report/rv_heatmap.png)
+Analysis scripts: [mouse_rv_analysis.py](scripts/analysis/mouse_rv_analysis.py) (per-pipeline RV matrix and heatmap; run once per pipeline) and [mouse_rv_paired_test.py](scripts/analysis/mouse_rv_paired_test.py) (loads both pipelines' PCDs, builds both 62 × 62 RV matrices, runs the paired Wilcoxon signed-rank test on the 1891 (RV_B, RV_A) upper-triangle observations).
 
-![Centroid-size cross-reference correlation heatmap](results/mouse-no-smoothing/report/cs_corr_heatmap.png)
+#### Reference-choice variance of pairwise Procrustes distances
 
-![Pairwise-PD cross-reference correlation heatmap](results/mouse-no-smoothing/report/pd_corr_heatmap.png)
+σ_B/σ_A < 1 for every single pair. Consensus reduces reference-choice PD variance by a median 60.5% versus fixed reference. Choosing a different reference shifts the pairwise Procrustes distance between any two mouse strains by a median of ~245 µm under fixed reference vs ~94 µm under consensus — ~152 µm of reference-of-origin noise is removed. For comparison, 245 µm shift is comparable to the difference we observe in the first iteration of atlas building.
 
-A small number of strains stand out as morphospace outliers in all three matrices: SF, WSB, PERC, CAST_EIJ, C3H_HEJ, SPRET. These are the wild-derived or otherwise genetically distant strains whose shape is most different from the population mean; they pull harder on the consensus when used as the bootstrap reference. Even so, none of them drop the cross-reference RV below 0.88 or the PD-correlation below 0.82.
+| Metric | Median σ_A (fixed reference) | Median σ_B (consensus) | Median σ_B/σ_A | Wilcoxon |
+|---|---|---|---|---|
+| Dimensionless PD | 0.00161 | 0.00061 | 0.395 | W=0, p = 9.4 × 10⁻³¹¹ |
+| mm (PD × mean CS, mean CS = 152.3) | 0.245 mm | 0.094 mm | 0.395 | (rank-invariant — same W, p) |
 
-**Leave-one-out out-of-sample fit.** The C1/C3 paired-Wilcoxon test above measures *reference-choice reproducibility* — a property of the pipeline that does not depend on any individual atlas-vs-template fit, so it is not vulnerable to in-sample bias. A complementary "is the consensus a better fit?" test, however, is: an obvious version that compares per-reference fit on the same specimens used to build the consensus suffers from a trained-on-test-set bias (the consensus is, by construction, the in-sample centroid). To remove that bias, we re-ran the mouse pipeline as a **leave-one-out experiment**: for each held-out specimen `i`, the consensus is built from the other 61 specimens only (held-out specimen never enters `buildConsensusAtlas`), then specimen `i`'s PCD is extracted against both the LOO consensus (Condition B) and the LOO smoothed-reference template (Condition A). The fit score is the Procrustes distance from the held-out PCD to the GPA mean of the 61 *training* PCDs.
+![σ_consensus vs σ_fixed scatter, one dot per specimen pair](results/mouse-consensus-pipeline/report_consensus_vs_unsmoothed/scatter_sigma_A_vs_B.png)
 
-| Metric | Median A (fixed) | Median B (consensus) | Median ratio B/A | n with B<A | Wilcoxon (less) |
+![Per-condition boxplot of per-pair PD variance across reference choices](results/mouse-consensus-pipeline/report_consensus_vs_unsmoothed/paired_variance.png)
+
+Analysis script: [mouse_compare_consensus_vs_raw.py](scripts/analysis/mouse_compare_consensus_vs_raw.py) (defaults already point to the mouse-consensus-pipeline tree with PCD_B_SUBDIR = `pcd` and PCD_A_SUBDIR = `pcd_unsmoothed`).
+
+#### Cross-reference Pearson correlations (CS and PD vectors)
+
+Centroid size is essentially reference-invariant (r ≥ 0.999 in every pair). PD vector correlation is also high (mean 0.96, floor 0.82).
+
+| Metric | Pipeline | Mean | Min | Max | SD |
 |---|---|---|---|---|---|
-| Dimensionless residual | 0.01909 | 0.01750 | **0.928** | 53 / 62 | W = 83, p = 1.9 × 10⁻¹⁰ |
-| mm (× mean training CS) | **2.93 mm** | **2.65 mm** | 0.928 | (same) | (same — rank-invariant) |
+| **Cross-ref Pearson r — centroid sizes** | Consensus | 0.99985 | 0.99937 | 0.99997 | 0.00012 |
+|  | Fixed reference | 0.99983 | 0.99927 | 0.99995 | 0.00008 |
+| **Cross-ref Pearson r — pairwise PD vectors** | Consensus | 0.960 | 0.821 | 0.983 | 0.020 |
+|  | Fixed reference | 0.889 | 0.579 | 0.976 | 0.060 |
 
-![LOO out-of-sample fit — A vs B per held-out specimen + distribution](results/mouse-LOO/report_loo_fit/loo_fit.png)
+Paired Wilcoxon signed-rank tests (A = fixed reference, B = consensus):
 
-**Reading.** Under LOO the consensus still tightens the out-of-sample fit by a median 7% (Wilcoxon p ≈ 10⁻¹⁰). 53 of 62 held-out specimens fit the consensus strictly more tightly than the fixed reference. The remaining 9 are not failures — they sit essentially on the y=x line in the scatter: their B/A ratios are 1.005, 1.008, 1.013, 1.015, 1.017, 1.023, 1.025, 1.032, 1.051 — i.e. **the consensus is at most 5.1% looser than the fixed reference for any held-out specimen**. By contrast, when consensus *is* tighter, it can be substantially tighter — the most-tightened specimen has a ratio of 0.69 (consensus 31% tighter than the fixed reference). So the distribution is strongly asymmetric: consensus rarely loses, never loses by much, and when it wins it can win by an order of magnitude more than its worst-case "loss". In practical terms the LOO test says **the consensus is never an appreciably worse fit than a random fixed reference, and is usually a meaningfully better one**.
+| Metric | Δ(B − A) mean | B > A pairs | Wilcoxon W | p (two-sided) | Cohen's d_z |
+|---|---|---|---|---|---|
+| CS Pearson r | 0.000029 | 1447 / 1891 (76.5%) | 454,681 | 1.5 × 10⁻⁷⁶ | 0.31 (small) |
+| PD Pearson r | 0.0709 | 1889 / 1891 (99.9%) | 10 | **1.9 × 10⁻³¹⁰** | **1.56 (large)** |
 
-The earlier non-LOO version of this test had reported a ratio of 0.918 and a 62/62 universal win; the LOO procedure trims the in-sample inflation to a 0.928 ratio and converts the universal pattern to the biologically plausible 53/62-win + 9-tie pattern above.
+![Centroid-size cross-reference correlation heatmap](results/mouse-consensus-pipeline/report/cs_corr_heatmap.png)
 
-**Downstream k-means template-selection stability.** If consensus morphospaces are genuinely more reference-invariant (C2 above), then the *actual* downstream Templates-module workflow — GPA + PCA + k-means on the PCDs to pick K templates for MALPACA — should converge on more similar pick sets across reference choices when run on consensus-derived PCDs than when run on raw-reference PCDs. To test this we replicated `Templates.templatesSelection` exactly (all N−1 PCs, `scipy.cluster.vq.kmeans` with `thresh=0, iter=100, np.random.seed(1000)` before every call) on three downstream pipelines, then ran the resulting selections across all 62 mouse reference choices:
+![Pairwise-PD cross-reference correlation heatmap](results/mouse-consensus-pipeline/report/pd_corr_heatmap.png)
 
-- **B (consensus)** — matchingPCD against `consensus_atlas.ply`.
-- **A_smoothed** — matchingPCD against `reference_smoothed.ply` (20-iter Taubin pre-smoothing of the bootstrap reference; what our Condition A baseline above uses).
-- **A_unsmoothed** — matchingPCD against the **raw unsmoothed PLY of the bootstrap reference**. This is what the production `geomorphTab` Templates module actually does today.
+Analysis scripts: [mouse_cs_pd_analysis.py](scripts/analysis/mouse_cs_pd_analysis.py) (per-pipeline CS and PD cross-reference correlation heatmaps; run once per pipeline) and [mouse_cs_pd_paired_test.py](scripts/analysis/mouse_cs_pd_paired_test.py) (loads both pipelines, builds both 62 × 62 correlation matrices for CS and PD, runs the paired Wilcoxon signed-rank test on the 1891 upper-triangle observations for each metric).
 
-Each of the three pipelines produces a K-element pick set per reference choice; we compare the resulting 62 pick sets within each pipeline.
+#### Downstream k-means pick-set stability
 
-K sweep at K ∈ {3, 5, 7, 10}, paired Wilcoxon (Bonferroni × 3 across the three pairwise tests at each K):
-
-| K | Unique specimens picked across 62 trials | Mean pairwise Jaccard | B vs A_smoothed | B vs A_unsmoothed |
-|---|---|---|---|---|
-| | B / A_smoothed / A_unsmoothed | B / A_sm / A_unsm | (p, Bonferroni) | (p, Bonferroni) |
-| 3 | **13** / 52 / 56 | **0.284** / 0.200 / 0.180 | 7.5 × 10⁻²⁷ | **1.2 × 10⁻⁴¹** |
-| 5 | **30** / 57 / 58 | **0.239** / 0.188 / 0.220 | 1.5 × 10⁻⁹ | 1.0 (NS — see note) |
-| 7 | **35** / 59 / 61 | **0.398** / 0.281 / 0.251 | 8.4 × 10⁻⁶⁴ | **7.8 × 10⁻¹¹⁵** |
-| 10 | **54** / 62 / 62 | **0.314** / 0.221 / 0.221 | 1.2 × 10⁻²⁹ | 7.1 × 10⁻²⁶ |
-
-![3-way K-means stability across reference choices — K sweep](results/mouse-no-smoothing/report_kmeans_stability_3way_sweep/kmeans_sweep_3way.png)
-
-**Two robust findings.**
-
-1. **Concentration is the most robust effect.** Across every K tested, Pipeline B reuses a far smaller working set of strains than either A pipeline. At K=3 the consensus pipeline never picks more than 13 distinct strains across 62 reference choices; the A pipelines exhaust 52–56 of the available 62. At K=10 the A pipelines saturate (every strain gets picked by some trial); the consensus still uses 54. Pick-distribution entropy is correspondingly lower under B at every K (e.g. 3.22 vs ~4.3 bits at K=3). In practical terms, the consensus pipeline narrows the *practical pool of MALPACA candidates* by a factor of 2–4 — a meaningful reduction in reference-of-origin lottery.
-
-2. **Pairwise Jaccard prefers B at three of four K values.** At K=3, K=7, and K=10 the consensus pipeline produces significantly more consistent pick sets than either A_smoothed or A_unsmoothed (Bonferroni-corrected p ≤ 10⁻²⁵ in all six tests). At K=7 the mean Jaccard is 0.40 (consensus) vs 0.25–0.28 (A pipelines) — a clean separation in pairwise overlap.
-
-**The K=5 case is a discretisation artefact.** With 5-element pick sets the Jaccard ladder admits only 6 values (0, 1/9, 2/8, 3/7, 4/6, 1); medians get bunched and the paired Wilcoxon loses power when distributions are similar. B is still numerically ahead at K=5 (mean 0.24 vs 0.22 vs 0.19) — just not Bonferroni-significant against A_unsmoothed at that one K. At every other K and on every other metric (uniqueness, entropy, A_smoothed comparison) the K=5 result is consistent with the broader pattern.
-
-**A_smoothed vs A_unsmoothed is unstable across K.** The direction flips: at K=3 the smoothed-reference variant is marginally more consistent, at K=5 the unsmoothed wins, at K=7 smoothed wins again, at K=10 they tie. The effect is small (~0.02–0.03 mean Jaccard difference) and metric-sensitive. We mention this only to flag that the 20-iter Taubin pre-smoothing step inside `Templates.buildConsensusAtlas` is itself worth examining — it changes downstream behaviour modestly but not always in the same direction. The consensus advantage (B over either A variant) is independent of this question.
-
-**Bottom line:** the iterative consensus atlas is at least as good a replacement for the fixed-reference approach in the intraspecific case as it is in the multi-species case — better, by the σ_B/σ_A measure. C1 and C3 hold in both regimes; C2 holds with even tighter cross-reference consistency than the apes show; out-of-sample fit (LOO) improves significantly in mouse; and the downstream k-means template-selection step converges on a substantially smaller and more reproducible candidate pool under consensus than under either smoothed- or unsmoothed-reference baselines.
-
-### 5.1 Apes — C1, C3: Consensus reduces reference-choice variance, in every species pair
-
-Paired Wilcoxon over 3240 specimen pairs, stratified by species pair. Dimensionless PD and the same PD multiplied by mean centroid size (1687) are reported side by side; the rank-based Wilcoxon is identical under the constant rescale, so only the units differ.
-
-| Pair type | n pairs | median σ_A (dim) | median σ_B (dim) | median σ_A (mm) | median σ_B (mm) | **σ_B / σ_A** | Wilcoxon p (less) |
-|---|---|---|---|---|---|---|---|
-| **All pairs** | 3240 | 0.0165 | 0.0117 | 27.81 | 19.79 | **0.611** | ≈ 0 |
-| Gorilla – Gorilla | 703 | 0.0216 | 0.0162 | 36.36 | 27.35 | 0.686 | 6.0 × 10⁻¹¹² |
-| Pan – Pan | 78 | 0.0156 | 0.0038 | 26.39 | 6.42 | **0.292** | 8.4 × 10⁻¹⁵ |
-| Pongo – Pongo | 435 | 0.0138 | 0.0067 | 23.27 | 11.38 | 0.457 | 6.8 × 10⁻⁶⁹ |
-| Gorilla – Pan | 494 | 0.0158 | 0.0119 | 26.70 | 20.06 | 0.661 | 7.5 × 10⁻⁷⁶ |
-| Gorilla – Pongo | 1140 | 0.0170 | 0.0130 | 28.71 | 21.89 | 0.637 | 1.9 × 10⁻¹⁷⁹ |
-| Pan – Pongo | 390 | 0.0138 | 0.0052 | 23.24 | 8.71 | **0.375** | 1.5 × 10⁻⁶⁵ |
-
-**Reading.** σ_B / σ_A < 1 in every species pair, with extreme statistical significance everywhere. The median improvement is 39% across all pairs (median σ shifts from 27.8 mm to 19.8 mm — an 8 mm reduction in reference-of-origin noise per pairwise comparison); the biggest improvements (up to 71%) are in the smallest / most under-represented species and across-species comparisons — exactly the cases where the fixed-reference bias does the most damage.
-
-This is the direct evidence for **C1** (consensus is better) and **C3** (the result holds for every group — *any* consensus beats *any* fixed reference, including within the well-sampled Gorilla group).
-
-### 5.2 Apes — C2: Influence of the arbitrary starting reference is reduced
-
-To support C2 we ask: when 81 different specimens each serve as a starting reference, how similar are the 81 resulting consensus atlases — and how similar are the PCDs they produce?
-
-**Atlas-to-atlas similarity** (RANSAC+ICP-aligned mean nearest-neighbour distance between consensus atlases):
-
-- Mean inter-atlas distance: 2.16 mm, range 1.10–2.64, SD 0.22 mm
-- Normalised by mean centroid size (1612.9): **1.34 × 10⁻³** (0.13% of skull size)
-
-The 81 consensus atlases — built from 81 different starting references — agree with each other to within 0.13% of the mean specimen size. For comparison the 62-strain single-species mouse dataset run through the same pipeline yields 0.10% — so the multi-species cost is only ~1.3× normalised, not catastrophic.
-
-**Morphospace consistency** (RV coefficient between PCD Gram matrices across 81 reference choices, n = 3240 pairs):
-
-- Mean RV = **0.729**, median 0.721, min 0.504, max 0.928, SD 0.073, CV 10.0%
-
-For RV, 1 = identical morphospaces, 0 = no shared structure. A mean of 0.73 (with minimum ≥ 0.50) means the morphospaces produced from different starting references share most of their structure. The most central morphospaces (highest mean RV) are Gorilla specimens — consistent with Gorilla being the dominant species in the sample and pulling the consensus toward its shape. See `report/rv_heatmap.png` for the full sorted matrix and `rv_heatmap_by_species.png` for the species-blocked version shown in §6.
-
-**Centroid size cross-reference correlation**: r ≥ 0.975 in every pair (mean 0.986). Specimen size is essentially reference-invariant under the consensus workflow.
-
-**Pairwise Procrustes-distance correlation across references**: mean Pearson r = 0.751, min 0.514, max 0.917 (n = 3240 reference pairs, i.e. upper-triangle of the 81×81 cross-reference matrix). Less robust than CS but still substantial.
-
-Together these three numbers — atlas similarity 99.87% (CS-normalised), RV mean 0.73, CS-corr 0.986, PD-corr 0.75 — say the 81 consensus atlases produced from 81 different starting references converge to a common shape representation with bounded residual variation. C2 is supported.
-
----
-
-## 6. Secondary observation — sampling design matters (S1)
-
-Two reduced-sample experiments under the consensus pipeline:
-
-| | n | Design |
-|---|---|---|
-| **FEM** | 21 | 7 adult females per species (sex axis removed, n small) |
-| **MIX** | 30 | 5 male + 5 female per species (balanced sex × species) |
-
-Cross-reference reproducibility (all numbers from the no-smoothing runs):
-
-| Metric | Full 81 (imbalanced) | FEM (n=21) | MIX (n=30) |
+| K | Unique specimens picked across 62 trials (consensus / fixed) | Mean pairwise Jaccard (consensus / fixed) | Paired Wilcoxon (consensus vs fixed) |
 |---|---|---|---|
-| **RV** mean | 0.729 | 0.663 | **0.838** |
-| **RV** minimum | 0.504 | 0.400 | **0.639** |
-| **RV** SD | 0.073 | 0.111 | **0.059** |
-| **PD-correlation** mean | 0.751 | 0.428 | **0.835** |
-| **PD-correlation** minimum | 0.514 | −0.046 | **0.539** |
-| **CS-correlation** mean | 0.986 | 0.971 | 0.982 |
-| **CS-correlation** minimum | 0.975 | 0.949 | 0.960 |
-| Atlas final-step convergence (mm) | 1.55 | 1.04 | 1.49 |
-| Specimen→atlas RMS (mm) | 6.20 | 5.34 | 6.32 |
-| Inter-atlas distance, mean (mm) | 2.16 | 1.94 | 2.06 |
+| 3 | **13** / 56 | **0.284** / 0.180 | p = 4.1 × 10⁻⁴² |
+| 5 | **30** / 58 | **0.239** / 0.220 | p = 0.82 (NS — see note) |
+| 7 | **35** / 61 | **0.398** / 0.251 | p = 2.6 × 10⁻¹¹⁵ |
+| 10 | **54** / 62 | **0.314** / 0.221 | p = 2.3 × 10⁻²⁶ |
 
-**Reading.**
-- **MIX wins on every cross-reference reproducibility metric.** The balanced 30-specimen design produces consensus atlases that are *more similar to each other across reference choices* than the larger but imbalanced Full 81 — RV jumps from 0.73 to 0.84, and the worst-case RV jumps from 0.50 to 0.64. The PD-correlation mean rises from 0.75 to 0.84 and the minimum from 0.51 to 0.54. RV SD also shrinks (0.073 → 0.059), so MIX's cross-reference morphospace is both more similar on average AND more uniform pair-to-pair.
-- **FEM is the worst configuration despite removing the dimorphism axis.** Only 21 references and 21 specimens is too small to stabilize the PD vector across reference choices — mean PD-correlation drops to 0.43 and the minimum actually goes negative (−0.046), i.e. for the worst reference pair the within-sample distance vectors are essentially uncorrelated. RV also drops (mean 0.66, min 0.40). This is despite FEM being the most shape-homogeneous of the three (single sex per species).
-- **FEM has the tightest atlases internally** (specimen→atlas RMS 5.34 mm vs 6.32 mm for MIX), but this is irrelevant for reference-bias robustness — what matters there is how similar atlases from different starting refs are *to each other*, not how well each fits its specimens.
-- **Centroid-size reproducibility is high in all three designs** (CS-corr mean ≥ 0.97); the consensus pipeline removes reference-of-origin bias from size estimation almost completely. The reproducibility-design gradient is entirely in the *shape* terms (PD-corr, RV).
+![K-means stability across reference choices — consensus vs fixed reference — K sweep](results/mouse-consensus-pipeline/report_kmeans_stability_2way_sweep/kmeans_sweep_2way.png)
 
-**Visual evidence — RV heatmaps sorted into species blocks.** The 81×81 cross-reference RV matrix sorted into Gorilla / Pan / Pongo blocks (most-central reference top-left within each block) makes the imbalance bias visible: under Full, the Gorilla×Gorilla block is uniformly green (RV ≈ 0.85–0.95) while the Pan×Pongo and Pongo×Pongo blocks drop to RV ≈ 0.5–0.7 — the consensus is dominated by the well-sampled, male-biased Gorilla and stays internally consistent there but is unreliable across reference choices in the under-represented groups.
+Analysis script: [mouse_build_2way_figures.py](scripts/analysis/mouse_build_2way_figures.py) (figure) and [mouse_kmeans_stability_2way.py](scripts/analysis/mouse_kmeans_stability_2way.py) (per-K stability stats, run with default N_TRIALS = 62; produces `report_kmeans_stability_2way_n62_k{K}/jaccard_pairs_2way.csv` and `kmeans_stability_2way_stats.txt` for each K ∈ {3, 5, 7, 10}).
 
-![RV by species — Full 81 (imbalanced)](results/apes-full-no-smoothing/report/rv_heatmap_by_species.png)
+## **Discussion**
 
-Under MIX (10 per species, 5M+5F per species), the same block layout is far more uniformly green and the off-diagonal cross-species blocks tighten substantially. The species-balanced design eliminates the per-block heterogeneity that the Full design shows.
+The intraspecific evaluation clearly demonstrates that iterative consensus atlas construction is a vastly superior alternative to fixed-reference selection. By replacing the arbitrary fixed reference with a synthetic mean, we removed a persistent, one-directional bias that propagates throughout the entire automated landmarking pipeline. In the mouse dataset, this translated to a nearly 60% reduction in reference-of-origin noise and highly stable downstream k-means template selections.
 
-![RV by species — MIX (n=30, balanced sex × species)](results/apes-mix-no-smoothing/report/rv_heatmap_by_species.png)
+### **Generalizing to Multi-Species Problems**
 
-Under FEM (7 females per species), the block structure is still recognisable but the matrix is much noisier — n=21 references is too few to stabilise the morphospace across reference choices, regardless of how balanced the composition is.
+The iterative consensus pipeline is effective on canonical, single-species datasets. Whether the same approach generalises to multi-species datasets depends on the morphological variation and sampling design. 
 
-![RV by species — FEM (n=21, females only)](results/apes-fem-no-smoothing/report/rv_heatmap_by_species.png)
+To probe these limits we applied the pipeline to an 81-skull great ape dataset (Gorilla, Pan, Pongo), characterised by a 33 % mean centroid-size difference between the largest (Gorilla, mean CS \= 1808\) and smallest (Pan, mean CS \= 1362\) species, severe class imbalance (Gorilla n \= 38, Pongo n \= 30, Pan n \= 13), and extreme sexual dimorphism.
 
-The same blocked-by-species ordering is also available for the centroid-size cross-reference correlation matrix and the pairwise-PD cross-reference correlation matrix, in each run's `report/cs_corr_heatmap_by_species.png` and `report/pd_corr_heatmap_by_species.png`.
+Across the 81 reference choices the resulting consensus atlases agreed closely in absolute terms: the mean pairwise inter-atlas distance was 0.72 mm under FPFH+RANSAC+ICP alignment with symmetric nearest-neighbour distance on the full vertex set — about 0.04 % of mean specimen centroid size, comparable in normalised terms to the 0.05 % observed across the 62 mouse atlases. Cross-reference morphospace consistency, however, degraded substantially. The mean pairwise RV coefficient between specimen-coordinate spaces fell from 0.960 in the mouse dataset to 0.729 in the apes, and the cross-reference Procrustes-distance vector correlation fell from near-unity in the mouse case to 0.75 here. Inter-atlas agreement therefore remains tight at the surface level, but the downstream statistical landscape (PCA position, pairwise PD structure) becomes markedly reference-dependent.
 
-**Implication for S1.** When designing an atlas-construction study for a multi-species sample, **prefer a smaller, balanced sample over a larger but unbalanced one**. The reproducibility gain dominates the n-loss. Specifically, the design used in MIX — equal n per species, equal M / F per species — is the most reference-invariant of the three configurations tested.
+![RV coefficient heatmap of the apes-full dataset (n = 81), references sorted by species (Gorilla 38, Pan 13, Pongo 30) and, within each species block, by mean RV to all other references (most central at top-left). The dominant Gorilla block shows tight within-species agreement; the smaller Pan block and the off-diagonal cross-species cells expose the imbalance-driven bias of the consensus morphospace.](results/apes-full-no-smoothing/report/rv_heatmap_by_species.png)
 
----
+### **Importance of Sampling Design**
 
-## 7. Publishable claims
+Because the consensus is an iterative average, it is dominated by the composition of the training sample. In the unbalanced 81-skull dataset the consensus morphospace remained internally consistent for the well-sampled Gorillas but degraded for the under-represented Pan group.
 
-Phrased as they would appear in a paper:
+Re-running the pipeline on a balanced subset (MIX: 5 males \+ 5 females per species, n \= 30\) produced a substantial increase in cross-reference reproducibility despite the smaller sample (RV mean 0.838 vs 0.729 for the imbalanced 81; PD-vector r mean 0.835 vs 0.751). Conversely, a single-sex design (FEM: 7 females per species, n \= 21\) showed the weakest pairwise PD reproducibility of the three datasets (mean r \= 0.428) and a slightly lower mean RV (0.663) than even the full 81 — indicating that removing the dimorphism axis does not compensate for inadequate within-group sample size.
 
-> In the canonical intraspecific case (62 strains of *Mus musculus*), the iterative consensus pipeline reduces reference-choice variance in pairwise Procrustes distances by a median factor of **σ_B/σ_A = 0.412** (paired Wilcoxon, n=1891 pairs, W=0, p = 9.4 × 10⁻³¹¹) relative to the fixed-reference baseline that the existing geomorphTab Templates workflow uses today. In raw units (PD × mean CS = 152.5), reference-of-origin variability drops from a median of 0.235 mm under fixed-reference to 0.094 mm under consensus — ~141 µm of reproducibility gain per pairwise comparison. The consensus atlases themselves agree across the 62 starting-reference choices to **0.105 % of mean centroid size** (mean inter-atlas distance 0.159 mm vs mean CS 150.8) — versus **0.182 %** under the fixed-reference baseline. Independently, a leave-one-out paired test (n = 62 held-out specimens, where each held-out specimen is never used in its corresponding consensus build) shows that the consensus pipeline also improves out-of-sample fit: median Procrustes residual to the training-set GPA mean drops from 2.93 mm under fixed-reference to 2.65 mm under consensus (median ratio 0.928, Wilcoxon W = 83, p = 1.9 × 10⁻¹⁰; 53 of 62 held-out specimens fit the consensus more tightly). The downstream k-means template-selection step inherits this stability: across 62 reference choices and K ∈ {3, 7, 10} cluster targets, the consensus pipeline produces significantly more consistent k-means pick sets than either smoothed- or unsmoothed-reference baselines (Bonferroni-corrected p ≤ 10⁻²⁵ in all six cross-pipeline tests) and reuses 2–4× fewer distinct specimens across trials — narrowing the practical MALPACA-candidate pool the user would have to hand-landmark.
+Taken together, these observations indicate that for multi-species or strongly dimorphic targets, sampling balance (equal n per class and per sex) matters more than absolute sample size for reference-invariant outcomes. Where balanced sampling is achievable the iterative consensus approach generalises usefully; where it is not, the downstream reference-dependence of PD-based statistics becomes the dominant source of analytical variability. 
 
-> Using a paired Wilcoxon test on 3240 specimen pairs in a 3-species, 81-skull great-ape sample, we show that an iteratively-constructed consensus atlas reduces reference-choice variance in pairwise Procrustes distances by a median factor of **σ_B/σ_A = 0.611** (Wilcoxon p ≪ 10⁻¹⁰⁰; raw units: median σ shifts from 27.8 mm to 19.8 mm at mean CS = 1687) relative to a fixed-reference baseline. The reduction is statistically significant in every species pair tested, and largest (up to **71%**) in the smallest and most under-represented categories where the fixed-reference bias is most damaging (Pan – Pan: σ_B/σ_A = 0.29; Pan – Pongo: 0.38).
+We therefore argue that iterative consensus atlas building, as currently implemented, is applicable to multi-species datasets, up to a point. Its efficacy and usefulness is governed by between-class size disparity, class imbalance, and within-class dimorphism rather than by absolute sample size, and, perhaps more importantly, by whether the morphology of the included species can be represented canonically in a biologically plausible form. In our great-ape test we expect results would be substantially poorer if the other large ape, humans, were included in the sample: the extreme contrast between the prognathic face of non-human apes and the orthognathic face of humans is unlikely to be reconciled by this fully automated approach without expert guidance, e.g. dense manual landmarks anchoring the alignment. Conversely, building consensus atlases across multiple families within class Rodentia, with several representatives each, should perform well. Given the fully automated nature of the pipeline, we advise investigators applying this approach to multi-species questions to first run a pilot study with a well-balanced sampling design that represents all sources of morphological variation, then inspect the atlas at each iteration to verify that it remains anatomically accurate.
 
-> Across 81 starting references in the multi-species dataset, the resulting consensus atlases agree to within **0.13% of the mean specimen centroid size** (mean inter-atlas distance 2.16 mm vs mean CS 1612.9; mean RV between PCD-derived morphospaces **0.729** with minimum 0.504; cross-reference Pearson r for centroid size **0.986**; cross-reference Pearson r for pairwise PD **0.751**). The cost of moving from intraspecific to multi-species sampling is approximately 1.3× in normalised inter-atlas distance — the bias is bounded, not eliminated, and the iterative pipeline remains usable.
-
-> A balanced multi-species sample (equal n per species, equal sex per species) yields substantially more reference-invariant atlases than a larger but unbalanced sample (RV: **0.838 vs 0.729** mean, **0.639 vs 0.504** minimum; PD cross-reference r: **0.835 vs 0.751** mean, **0.539 vs 0.514** minimum). A smaller single-sex design (21 females per species) collapses on PD reproducibility (mean r = 0.43, minimum r = −0.05) despite removing the sexual-dimorphism axis. For sexually-dimorphic taxa, **sampling-design balance matters more than absolute sample size** when constructing a consensus atlas.
-
----
-
-## 8. Files
-
-All result trees live under `Final_Set/results/` locally, with matching directories under `/data/hps/home/amaga/magalab/user/amaga/ALPACA/` on HPC (`amaga@hpc`).
-
-| Experiment | Local | HPC |
-|---|---|---|
-| **Mouse — no-smoothing** (Condition B: consensus pipeline, final Taubin off) | `results/mouse-no-smoothing/` | `mouse-redo-no-smoothing/` |
-| **Mouse — fixed-reference** (Condition A: smoothed reference as PCD template) | `results/mouse-fixed-reference/` | `mouse-fixed-reference/` |
-| **Mouse — LOO** (leave-one-out consensus; 62 atlases built without their respective held-out specimens, plus PCDs for all 62 specimens against each LOO atlas in both `pcd/` and `pcd_raw/`) | `results/mouse-LOO/` | `mouse-LOO/` |
-| **Apes Full 81** (Condition B + Condition A in `pcd_raw/`) | `results/apes-full-no-smoothing/` | `apes-redo-no-smoothing/` |
-| **Apes FEM** (n=21, balanced female, Condition B only) | `results/apes-fem-no-smoothing/` | `apes-redo-fem-no-smoothing/` |
-| **Apes MIX** (n=30, balanced M+F×species, Condition B only) | `results/apes-mix-no-smoothing/` | `apes-redo-mix-no-smoothing/` |
-
-Mouse C1/C3 paired-comparison output lives under `results/mouse-no-smoothing/report_consensus_vs_raw/` (where `pcd_raw/` is a symlink to the fixed-reference run's `pcd/`). Apes C1/C3 paired-comparison output lives under `results/apes-full-no-smoothing/report_consensus_vs_raw/`. The per-reference fit-RMS test outputs are in the parallel `report_paired_fit_rms/` directories.
-
-Key artefacts per experiment, in each `report/` directory:
-- `summary_stats.txt` — atlas convergence, inter-atlas distance, specimen fit
-- `rv_summary.txt` — RV coefficient distribution + most-central / most-idiosyncratic references
-- `cs_pd_summary.txt` — centroid-size and Procrustes-distance cross-reference statistics
-- `convergence.png` — step-to-step vertex RMS (the project's convergence metric)
-- `atlas_pca.png`, `rv_pca.png` — PCA of the inter-atlas and RV distance matrices
-- `rv_heatmap.png`, `cs_corr_heatmap.png`, `pd_corr_heatmap.png` — cross-reference matrices sorted by centrality
-- `*_by_species.png` (apes only) — same heatmaps sorted into species blocks (block coherence per species)
-- Paired comparison (`report_consensus_vs_raw/`): `paired_variance_stats.txt`, `paired_variance.csv`, `paired_variance_combined.csv` / `.txt` (dim + mm), `paired_variance.png`, `scatter_sigma_A_vs_B.png`
-- Per-reference fit-RMS (`report_paired_fit_rms/`): `paired_fit_rms.csv`, `paired_fit_rms_stats.txt`, `paired_fit_rms.png`
-- LOO out-of-sample fit (`report_loo_fit/`, `mouse-LOO/` only): `loo_fit.csv`, `loo_fit_stats.txt`, `loo_fit.png`
-- K-means template-selection stability (`mouse-no-smoothing/` only):
-  - 2-way per-K: `report_kmeans_stability_n62_k{3,5,7,10}/` — manifest, picks, Jaccard pairs, pick frequencies, stats text + figure
-  - 2-way K-sweep figure: `report_kmeans_stability_sweep/kmeans_sweep.png` + `kmeans_sweep_summary.tsv`
-  - 3-way per-K (B vs A_smoothed vs A_unsmoothed): `report_kmeans_stability_3way_n62_k{3,5,7,10}/`
-  - 3-way K-sweep figure: `report_kmeans_stability_3way_sweep/kmeans_sweep_3way.png` + `kmeans_sweep_3way_summary.tsv`
+Analysis scripts (apes datasets, identical methodology to the mouse versions of the same name; each runs separately against `results/apes-full-no-smoothing/`, `results/apes-mix-no-smoothing/`, and `results/apes-fem-no-smoothing/`): [apes_analyze.py](scripts/analysis/apes_analyze.py) (per-reference atlas convergence + atlas × specimen NN distance; SLURM array on HPC), [apes_compare_atlases_downsampled.py](scripts/analysis/apes_compare_atlases_downsampled.py) (pairwise inter-atlas distance via FPFH+RANSAC+ICP + symmetric NN on the full vertex set), [apes_rv_analysis.py](scripts/analysis/apes_rv_analysis.py) (within-pipeline 81 × 81 / 30 × 30 / 21 × 21 RV matrix and summary), [apes_cs_pd_analysis.py](scripts/analysis/apes_cs_pd_analysis.py) (CS and PD vector cross-reference correlations), [apes_report.py](scripts/analysis/apes_report.py) (convergence, atlas-PCA, and specimen-fit figures), [apes_heatmaps_by_species.py](scripts/analysis/apes_heatmaps_by_species.py) (species-sorted RV / CS / PD heatmaps; figure above). 

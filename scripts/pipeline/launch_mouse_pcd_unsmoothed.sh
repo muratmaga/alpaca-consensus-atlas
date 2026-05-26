@@ -2,7 +2,7 @@
 # Mouse: extract PCDs against the RAW unsmoothed specimen PLY as the
 # matchingPCD template (the actual geomorphTab Templates behaviour).
 #
-# Writes to mouse-redo-no-smoothing/exp_NNN/pcd_unsmoothed/, leaving the
+# Writes to mouse-consensus-pipeline/exp_NNN/pcd_unsmoothed/, leaving the
 # existing exp_NNN/pcd/ (consensus_atlas template) and exp_NNN/pcd_raw/
 # (= mouse-fixed-reference/pcd, = reference_smoothed template) untouched.
 #
@@ -15,7 +15,7 @@ APES_DIR="${ALPACA_DIR}/apes"
 
 N_REFS=62
 MODELS_DIR="${ALPACA_DIR}/Mouse_Models/Models"
-EXP_ROOT="${ALPACA_DIR}/mouse-redo-no-smoothing"
+EXP_ROOT="${ALPACA_DIR}/mouse-consensus-pipeline"
 FLAGS_DIR="${EXP_ROOT}/flags"
 LOG_DIR="${EXP_ROOT}/slurm_logs_unsmoothed"
 
@@ -60,4 +60,4 @@ PCD_ID=$(sbatch --parsable \
     apes_submit_pcd.slurm)
 echo "Submitted PCD array: ${PCD_ID}"
 echo "Pull when done: rsync -av amaga@hpc:${EXP_ROOT}/ \\"
-echo "    /home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-no-smoothing/"
+echo "    /home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-consensus-pipeline/"

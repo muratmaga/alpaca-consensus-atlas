@@ -96,9 +96,19 @@ for p in atlas_paths:
 _log(f"Loaded {N} model nodes")
 
 
+# ── Full-mesh vertex extraction (vtk → numpy) ─────────────────────────────────
+def full_vertices(model_node):
+    """Return all vertices of a model node as an (N, 3) float64 numpy array."""
+    from vtk.util.numpy_support import vtk_to_numpy
+    pd = model_node.GetPolyData()
+    return vtk_to_numpy(pd.GetPoints().GetData()).astype("float64", copy=True)
+
+
 # ── Pairwise alignment ────────────────────────────────────────────────────────
 def aligned_mean_nn(src_node, tgt_node):
-    """Run ALPACA's FPFH+RANSAC+ICP between two atlases and return symmetric mean NN dist."""
+    """Run ALPACA's FPFH+RANSAC+ICP between two atlases and return symmetric mean
+    NN distance computed on the FULL meshes (subsamples are used only for FPFH
+    feature alignment; the resulting transform is then applied to all vertices)."""
     # Subsample both meshes and compute FPFH features (scalingOption=False — atlases are unit-correct).
     src_pts, tgt_pts, src_fpfh, tgt_fpfh, voxel_size, _ = logic.runSubsample(
         sourceModel=src_node,
@@ -117,34 +127,70 @@ def aligned_mean_nn(src_node, tgt_node):
         scalingOption=False,
         parameters=PARAMS,
     )
-    aligned = logic.transform_numpy_points(src_pts, transform)
-    # Symmetric mean nearest-neighbour distance
+    # Apply the transform to the FULL source mesh (not the subsample) and compute
+    # symmetric mean NN distance between the full transformed source and the full target.
+    src_full = full_vertices(src_node)
+    tgt_full = full_vertices(tgt_node)
+    aligned_full = logic.transform_numpy_points(src_full, transform)
     from scipy.spatial import cKDTree
-    d_st = float(cKDTree(tgt_pts).query(aligned)[0].mean())
-    d_ts = float(cKDTree(aligned).query(tgt_pts)[0].mean())
+    d_st = float(cKDTree(tgt_full).query(aligned_full)[0].mean())
+    d_ts = float(cKDTree(aligned_full).query(tgt_full)[0].mean())
     return round((d_st + d_ts) / 2, 6)
 
 
-matrix = [[0.0] * N for _ in range(N)]
-total_pairs = N * (N - 1) // 2
-done = 0
-t_start = time.time()
+all_pairs = [(i, j) for i in range(N) for j in range(i + 1, N)]
+total_pairs = len(all_pairs)
 
-for i in range(N):
-    for j in range(i + 1, N):
+# Array-mode chunking: if SLURM_ARRAY_TASK_ID is set, compute only this chunk's pairs
+# and write a partial JSON. A separate merge step assembles the full N×N matrix.
+TASK_ID   = os.environ.get("SLURM_ARRAY_TASK_ID")
+N_CHUNKS  = int(os.environ.get("N_CHUNKS", "1"))
+if TASK_ID is not None and N_CHUNKS > 1:
+    tid = int(TASK_ID)
+    # Even chunking: pairs assigned to chunk k are those at indices [k-1::N_CHUNKS]
+    my_pairs = all_pairs[tid - 1 :: N_CHUNKS]
+    _log(f"chunk mode: task {tid}/{N_CHUNKS}, {len(my_pairs)} pairs")
+    chunk_out = []
+    t_start = time.time()
+    for k, (i, j) in enumerate(my_pairs):
         try:
             d = aligned_mean_nn(nodes[j], nodes[i])
         except Exception as exc:
             _log(f"  WARN: pair {labels[i]}/{labels[j]} failed ({exc}) — using NaN")
             d = float("nan")
-        matrix[i][j] = d
-        matrix[j][i] = d
-        done += 1
-        if done % 25 == 0:
-            elapsed = time.time() - t_start
-            rate    = done / elapsed
-            eta     = (total_pairs - done) / rate
-            _log(f"  {done}/{total_pairs} pairs  ({rate:.2f}/s)  eta {eta/60:.1f} min")
+        chunk_out.append([i, j, d])
+        if (k + 1) % 5 == 0:
+            rate = (k + 1) / (time.time() - t_start)
+            _log(f"  {k+1}/{len(my_pairs)} pairs  ({rate:.2f}/s)")
+    chunks_dir = os.path.join(EXP_ROOT, "_compare_chunks")
+    os.makedirs(chunks_dir, exist_ok=True)
+    chunk_path = os.path.join(chunks_dir, f"chunk_{tid:04d}.json")
+    with open(chunk_path, "w") as f:
+        json.dump({"labels": labels, "pairs": chunk_out}, f)
+    _log(f"Saved chunk → {chunk_path}")
+    os.makedirs(FLAGS_DIR, exist_ok=True)
+    open(os.path.join(FLAGS_DIR, f"compare_chunk_{tid:04d}.done"), "w").close()
+    _log("DONE (chunk)")
+    sys.exit(0)
+
+# Serial mode (default): compute all pairs in one job
+matrix = [[0.0] * N for _ in range(N)]
+done = 0
+t_start = time.time()
+for i, j in all_pairs:
+    try:
+        d = aligned_mean_nn(nodes[j], nodes[i])
+    except Exception as exc:
+        _log(f"  WARN: pair {labels[i]}/{labels[j]} failed ({exc}) — using NaN")
+        d = float("nan")
+    matrix[i][j] = d
+    matrix[j][i] = d
+    done += 1
+    if done % 25 == 0:
+        elapsed = time.time() - t_start
+        rate    = done / elapsed
+        eta     = (total_pairs - done) / rate
+        _log(f"  {done}/{total_pairs} pairs  ({rate:.2f}/s)  eta {eta/60:.1f} min")
 
 # ── Write output ──────────────────────────────────────────────────────────────
 result = {
@@ -153,7 +199,8 @@ result = {
     "params":   PARAMS,
     "matrix":   matrix,
 }
-out_path = os.path.join(EXP_ROOT, "atlas_pairwise_downsampled.json")
+out_path = os.environ.get("OUT_FILE",
+                          os.path.join(EXP_ROOT, "atlas_pairwise_downsampled.json"))
 with open(out_path, "w") as f:
     json.dump(result, f, indent=2)
 _log(f"Saved → {out_path}")

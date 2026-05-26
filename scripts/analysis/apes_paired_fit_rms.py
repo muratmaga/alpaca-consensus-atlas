@@ -29,8 +29,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 
-EXP_ROOT = os.environ.get("EXP_ROOT", "/tmp/gpa_results")
-REPORT   = os.path.join(EXP_ROOT, "report_paired_fit_rms")
+EXP_ROOT      = os.environ.get("EXP_ROOT",      "/tmp/gpa_results")
+PCD_B_SUBDIR  = os.environ.get("PCD_B_SUBDIR",  "pcd")           # consensus-atlas template
+PCD_A_SUBDIR  = os.environ.get("PCD_A_SUBDIR",  "pcd_raw")       # fixed-reference template
+REPORT_SUBDIR = os.environ.get("REPORT_SUBDIR", "report_paired_fit_rms")
+REPORT        = os.path.join(EXP_ROOT, REPORT_SUBDIR)
 os.makedirs(REPORT, exist_ok=True)
 
 
@@ -79,14 +82,14 @@ def fit_rms(aligned, mean_shape):
 # ── Loop refs ────────────────────────────────────────────────────────────────
 refs = sorted(d for d in os.listdir(EXP_ROOT)
               if d.startswith("exp_")
-              and os.path.isdir(os.path.join(EXP_ROOT, d, "pcd"))
-              and os.path.isdir(os.path.join(EXP_ROOT, d, "pcd_raw")))
+              and os.path.isdir(os.path.join(EXP_ROOT, d, PCD_B_SUBDIR))
+              and os.path.isdir(os.path.join(EXP_ROOT, d, PCD_A_SUBDIR)))
 print(f"refs with both pcd/ and pcd_raw/: {len(refs)}")
 
 rows = []
 for ri, ref in enumerate(refs):
-    cfgs_b, fns_b = load_pcd(os.path.join(EXP_ROOT, ref, "pcd"))
-    cfgs_a, fns_a = load_pcd(os.path.join(EXP_ROOT, ref, "pcd_raw"))
+    cfgs_b, fns_b = load_pcd(os.path.join(EXP_ROOT, ref, PCD_B_SUBDIR))
+    cfgs_a, fns_a = load_pcd(os.path.join(EXP_ROOT, ref, PCD_A_SUBDIR))
     if fns_a != fns_b:
         print(f"WARN {ref}: specimens differ between conditions — skipping")
         continue

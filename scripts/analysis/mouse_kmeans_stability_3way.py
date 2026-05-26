@@ -38,7 +38,7 @@ Outputs to EXP_ROOT/report_kmeans_stability_3way_n<N>_k<K>/:
   kmeans_stability_3way.png              — 3-column boxplot + per-specimen bars
 
 Env vars:
-  EXP_ROOT      (default: mouse-no-smoothing local path)
+  EXP_ROOT      (default: mouse-consensus-pipeline local path)
   N_TRIALS      (default: 62)
   K_TEMPLATES   (default: 5)
   TRIAL_SEED    (default: 42)
@@ -54,7 +54,7 @@ from scipy.stats import wilcoxon
 
 EXP_ROOT = os.environ.get(
     "EXP_ROOT",
-    "/home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-no-smoothing",
+    "/home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-consensus-pipeline",
 )
 N_TRIALS    = int(os.environ.get("N_TRIALS", "62"))
 K           = int(os.environ.get("K_TEMPLATES", "5"))

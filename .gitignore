@@ -10,6 +10,30 @@ pcd_unsmoothed/
 # Symlink farms created on HPC during LOO atlas builds.
 models_loo/
 
+# Round-robin LOO results (78 GB, mostly per-experiment logs and metadata).
+# Mirrored to a Box share; not for GitHub.
+results/mouse-LOO-RR/
+
+# Bulk model archive (1 GB). Mirrored to a Box share.
+models/apes/Models_ds/Models_ds.zip
+
+# Pre-aligned PLY cache (705 MB) produced by align_apes_specimens.py.
+# The PLYs are already ignored by *.ply above; this also catches the
+# per-dataset _manifest.json files.
+models/apes/apes_aligned/
+
+# HPC SLURM stdout/stderr — large and regeneratable from the same job.
+slurm_logs/
+slurm_logs_*/
+
+# Per-experiment progress flag directories (".done" markers).
+flags/
+flags_*/
+
+# Intermediate per-chunk JSONs from chunked-array compare jobs;
+# the merged atlas_pairwise_downsampled.json is the persisted artifact.
+_compare_chunks/
+
 # Backups left by ad-hoc fixes
 *.bak
 

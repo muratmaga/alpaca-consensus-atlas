@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 
 EXP_ROOT = os.environ.get(
     "EXP_ROOT",
-    "/home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-no-smoothing",
+    "/home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-consensus-pipeline",
 )
 N_TRIALS = int(os.environ.get("N_TRIALS", "62"))
 K_VALUES = [int(x) for x in os.environ.get("K_VALUES", "3,5,7,10").split(",")]

@@ -12,11 +12,11 @@ Design:
     bootstrap-reference choices we will compare across.
   - For each chosen reference i:
       • Pipeline B (consensus): take the 62 PCDs from
-            mouse-no-smoothing/exp_<i>/pcd/                  (consensus_atlas
+            mouse-consensus-pipeline/exp_<i>/pcd/                  (consensus_atlas
                                                                as matchingPCD
                                                                template)
       • Pipeline A (raw/fixed-ref): take the 62 PCDs from
-            mouse-no-smoothing/exp_<i>/pcd_raw/              (symlink to
+            mouse-consensus-pipeline/exp_<i>/pcd_raw/              (symlink to
                                                                mouse-fixed-reference/
                                                                exp_<i>/pcd/, i.e.
                                                                reference_smoothed.ply
@@ -58,7 +58,7 @@ from scipy.stats import wilcoxon
 
 EXP_ROOT       = os.environ.get(
     "EXP_ROOT",
-    "/home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-no-smoothing",
+    "/home/maga/Desktop/gpa-experiments/Final_Set/results/mouse-consensus-pipeline",
 )
 
 N_TRIALS       = int(os.environ.get("N_TRIALS", "20"))

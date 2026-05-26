@@ -1,0 +1,24 @@
+2-way k-means stability test
+==============================================================================
+K (templates per run)           : 3
+N trial bootstrap-references    : 62  (seed 42)
+K-means seed (every call)       : 1000
+K-means iter (scipy)            : 100
+
+Per-pipeline summary:
+  pipeline                  med J    mean J   uniq/56    entropy
+  A_fixed_reference        0.2000    0.1804     56/56      4.431
+  B_consensus              0.2000    0.2838     13/56      3.220
+
+Paired Wilcoxon (B = Consensus vs A = Fixed reference):
+  median Jaccard  : A = 0.200   B = 0.200
+  mean Jaccard    : A = 0.180   B = 0.284
+  pairs where B > A : 778 / 1891
+  pairs where A > B : 418 / 1891
+  pairs equal       : 695 / 1891
+  Wilcoxon two-sided   p = 4.07e-42   (statistic = 197409)
+  Wilcoxon greater B>A p = 2.04e-42   (statistic = 518397)
+
+Interpretation:
+  Lower 'uniq' / 'entropy' and higher 'med/mean J' = more consistent picks
+  across reference choices.

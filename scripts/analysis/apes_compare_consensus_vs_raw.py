@@ -31,9 +31,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 
-EXP_ROOT    = os.environ.get("EXP_ROOT",    "/tmp/gpa_results")
-SPECIES_CSV = os.environ.get("SPECIES_CSV", "/home2/maga/box/PI_Maga/SI_great_ape/Models/species_map.csv")
-REPORT      = os.path.join(EXP_ROOT, "report_consensus_vs_raw")
+EXP_ROOT      = os.environ.get("EXP_ROOT",      "/tmp/gpa_results")
+SPECIES_CSV   = os.environ.get("SPECIES_CSV",   "/home2/maga/box/PI_Maga/SI_great_ape/Models/species_map.csv")
+PCD_B_SUBDIR  = os.environ.get("PCD_B_SUBDIR",  "pcd")           # consensus-atlas template (Condition B)
+PCD_A_SUBDIR  = os.environ.get("PCD_A_SUBDIR",  "pcd_raw")       # fixed-reference template (Condition A)
+REPORT_SUBDIR = os.environ.get("REPORT_SUBDIR", "report_consensus_vs_raw")
+REPORT        = os.path.join(EXP_ROOT, REPORT_SUBDIR)
 os.makedirs(REPORT, exist_ok=True)
 
 SPECIES_SHORT = {"Gorilla": "Gor", "Pan_troglodytes": "Pan", "Pongo_pygmaeus": "Pongo"}
@@ -80,21 +83,22 @@ def pairwise_pd(aligned):
 sp = {row["filename"]: row["species"]
       for row in csv.DictReader(open(SPECIES_CSV))}
 
-# ── Discover refs with both pcd/ and pcd_raw/ present ─────────────────────────
+# ── Discover refs with both PCD subdirs present ───────────────────────────────
 refs = sorted(d for d in os.listdir(EXP_ROOT)
               if d.startswith("exp_")
-              and os.path.isdir(os.path.join(EXP_ROOT, d, "pcd"))
-              and os.path.isdir(os.path.join(EXP_ROOT, d, "pcd_raw")))
-print(f"Refs with both PCD sets: {len(refs)}")
+              and os.path.isdir(os.path.join(EXP_ROOT, d, PCD_B_SUBDIR))
+              and os.path.isdir(os.path.join(EXP_ROOT, d, PCD_A_SUBDIR)))
+print(f"Refs with both PCD sets ({PCD_B_SUBDIR}/, {PCD_A_SUBDIR}/): {len(refs)}")
+print(f"Output dir: {REPORT}")
 
 # Build PD matrices: shape (N_refs, N_pairs) for condition A and B.
 PD_A, PD_B = [], []
 specimen_fns = None
 for ri, ref in enumerate(refs):
-    cfgs_b, fns_b = load_pcd(os.path.join(EXP_ROOT, ref, "pcd"))
-    cfgs_a, fns_a = load_pcd(os.path.join(EXP_ROOT, ref, "pcd_raw"))
+    cfgs_b, fns_b = load_pcd(os.path.join(EXP_ROOT, ref, PCD_B_SUBDIR))
+    cfgs_a, fns_a = load_pcd(os.path.join(EXP_ROOT, ref, PCD_A_SUBDIR))
     if fns_b != fns_a:
-        print(f"WARN ref {ref}: pcd / pcd_raw specimens differ — skipping")
+        print(f"WARN ref {ref}: {PCD_B_SUBDIR}/ vs {PCD_A_SUBDIR}/ specimens differ — skipping")
         continue
     if specimen_fns is None:
         specimen_fns = fns_b
