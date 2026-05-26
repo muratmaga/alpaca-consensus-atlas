@@ -71,18 +71,16 @@ Due to the large numbers involved, we executed these computational experiments o
 ## Results
 
 Across all analyses conducted, all paired comparisons between fixed-reference (A) and the consensus (B) pipelines on the 62-strain mouse dataset returned statistically significant differences in the direction of the consensus pipeline. Here we present a short summary of the statistical findings. Full analysis with the graphs and supporting tables can be found in the Section 5 of the Supplementary Material.
-
-The iterative atlas builder converged within five iterations, with mean step-to-step RMS of 0.278 mm in the first iteration and below 0.05 mm from iter02 onwards ([Figure 1](results/mouse-consensus-pipeline/report/convergence.png)). Mean inter-atlas surface distance among the 62 consensus atlases was 0.0835 mm (0.055% of mean centroid size); the corresponding value among the 62 fixed-reference templates was 0.1747 mm (0.116% of mean centroid size).
-
-Across 1891 reference pairs, the RV coefficient between PCD-derived Gram matrices was higher under consensus (mean 0.960, SD 0.013) than under fixed reference (mean 0.944, SD 0.019); the paired Wilcoxon signed-rank test gave RV_B > RV_A in 1714 of 1891 reference pairs (W = 56,028, two-sided p = 4.9 × 10⁻²⁷³; [Figure 2](results/mouse-consensus-pipeline/report/rv_heatmap.png)).
-
-For the per-pair reference-choice standard deviation of pairwise Procrustes distance, median σ was 0.094 mm under consensus and 0.245 mm under fixed reference, with σ_B < σ_A in all 1891 specimen pairs (paired Wilcoxon W = 0, one-sided p = 9.4 × 10⁻³¹¹); the median difference of 0.152 mm is of the same order as the mean first-iteration atlas displacement (0.278 mm).
-
-Cross-reference Pearson correlations on centroid-size vectors were near unity under both pipelines (consensus mean r = 0.99985, fixed reference mean r = 0.99983; paired Wilcoxon p = 1.5 × 10⁻⁷⁶, Cohen's d_z = 0.31). Cross-reference Pearson correlations on pairwise-PD vectors were higher under consensus (mean r = 0.960, minimum 0.821) than under fixed reference (mean r = 0.889, minimum 0.579), with B > A in 1889 of 1891 reference pairs (paired Wilcoxon p = 1.9 × 10⁻³¹⁰, d_z = 1.56).
-
-The downstream K-means template-selection step drew from a 2- to 4-fold smaller pool of unique specimens under consensus across K ∈ {3, 5, 7, 10}, and mean pairwise Jaccard between K-tuples was higher under consensus at K = 3, 7, and 10 (paired Wilcoxon p ≤ 10⁻²⁵ at each K); the K = 5 case did not reach significance, consistent with the limited Jaccard ladder for 5-element sets ([Figure 7](results/mouse-consensus-pipeline/report_kmeans_stability_2way_sweep/kmeans_sweep_2way.png)).
-
 ### Atlas Convergence and Similarity
+
+
+The iterative atlas builder converged within five iterations, with mean step-to-step RMS of 0.278 mm in the first iteration and below 0.05 mm from iter02 onwards ([Figure 1](results/mouse-consensus-pipeline/report/convergence.png)). 
+
+![Mouse atlas convergence](results/mouse-consensus-pipeline/report/convergence.png)
+**Figure 1. Mouse atlas convergence.** Step-to-step vertex RMS along the bootstrap → smoothed → iter00–04 → final chain, one curve per reference.
+
+Analysis script: [mouse_report.py](scripts/analysis/mouse_report.py) (figure) and [mouse_analyze.py](scripts/analysis/mouse_analyze.py) (per-experiment convergence values).
+
 
 | Stage transition | Mean RMS (mm) | SD | Min | Max |
 |---|---|---|---|---|
@@ -94,13 +92,8 @@ The downstream K-means template-selection step drew from a 2- to 4-fold smaller 
 | iter03 → iter04 | 0.0383 | 0.0070 | 0.0271 | 0.0613 |
 | iter04 → final | 0.0377 | 0.0068 | 0.0294 | 0.0601 |
 
-![Mouse atlas convergence](results/mouse-consensus-pipeline/report/convergence.png)
-
-**Figure 1. Mouse atlas convergence.** Step-to-step vertex RMS along the bootstrap → smoothed → iter00–04 → final chain, one curve per reference.
-
-Analysis script: [mouse_report.py](scripts/analysis/mouse_report.py) (figure) and [mouse_analyze.py](scripts/analysis/mouse_analyze.py) (per-experiment convergence values).
-
 #### Inter-atlas surface similarity
+Mean inter-atlas surface distance among the 62 consensus atlases was 0.0835 mm (0.055% of mean centroid size); the corresponding value among the 62 fixed-reference templates was 0.1747 mm (0.116% of mean centroid size).
 
 | | Consensus | Fixed reference |
 |---|---|---|
@@ -113,9 +106,11 @@ Analysis script: [mouse_compare_atlases_downsampled.py](scripts/analysis/mouse_c
 
 #### Cross-reference morphospace similarity (RV coefficient)
 
+Across 1891 reference pairs, the RV coefficient between PCD-derived Gram matrices was higher under consensus (mean 0.960, SD 0.013) than under fixed reference (mean 0.944, SD 0.019); the paired Wilcoxon signed-rank test gave RV_B > RV_A in 1714 of 1891 reference pairs (W = 56,028, two-sided p = 4.9 × 10⁻²⁷³; [Figure 2](results/mouse-consensus-pipeline/report/rv_heatmap.png)).
+
 | Pipeline | Mean | Min | Max | SD |
 |---|---|---|---|---|
-| Consensus | 0.960 | 0.884 | 0.976 | 0.013 |
+| Consensus | 0.960 | 0.884 | 0.976 | 0.013 |a
 | Fixed reference | 0.944 | 0.872 | 0.981 | 0.019 |
 
 Paired Wilcoxon signed-rank test on the 1891 (RV_B(i, j), RV_A(i, j)) observations:
@@ -131,6 +126,8 @@ Paired Wilcoxon signed-rank test on the 1891 (RV_B(i, j), RV_A(i, j)) observatio
 Analysis scripts: [mouse_rv_analysis.py](scripts/analysis/mouse_rv_analysis.py) (per-pipeline RV matrix and heatmap; run once per pipeline) and [mouse_rv_paired_test.py](scripts/analysis/mouse_rv_paired_test.py) (loads both pipelines' PCDs, builds both 62 × 62 RV matrices, runs the paired Wilcoxon signed-rank test on the 1891 (RV_B, RV_A) upper-triangle observations).
 
 #### Reference-choice variance of pairwise Procrustes distances
+
+For the per-pair reference-choice standard deviation of pairwise Procrustes distance, median σ was 0.094 mm under consensus and 0.245 mm under fixed reference, with σ_B < σ_A in all 1891 specimen pairs (paired Wilcoxon W = 0, one-sided p = 9.4 × 10⁻³¹¹); the median difference of 0.152 mm is of the same order as the mean first-iteration atlas displacement (0.278 mm).
 
 σ_B/σ_A < 1 for every single pair. Consensus reduces reference-choice PD variance by a median 60.5% versus fixed reference. Choosing a different reference shifts the pairwise Procrustes distance between any two mouse strains by a median of ~245 µm under fixed reference vs ~94 µm under consensus — ~152 µm of reference-of-origin noise is removed. For comparison, 245 µm shift is comparable to the difference we observe in the first iteration of atlas building.
 
@@ -150,6 +147,8 @@ Analysis scripts: [mouse_rv_analysis.py](scripts/analysis/mouse_rv_analysis.py) 
 Analysis script: [mouse_compare_consensus_vs_raw.py](scripts/analysis/mouse_compare_consensus_vs_raw.py) (defaults already point to the mouse-consensus-pipeline tree with PCD_B_SUBDIR = `pcd` and PCD_A_SUBDIR = `pcd_unsmoothed`).
 
 #### Cross-reference Pearson correlations (CS and PD vectors)
+
+Cross-reference Pearson correlations on centroid-size vectors were near unity under both pipelines (consensus mean r = 0.99985, fixed reference mean r = 0.99983; paired Wilcoxon p = 1.5 × 10⁻⁷⁶, Cohen's d_z = 0.31). Cross-reference Pearson correlations on pairwise-PD vectors were higher under consensus (mean r = 0.960, minimum 0.821) than under fixed reference (mean r = 0.889, minimum 0.579), with B > A in 1889 of 1891 reference pairs (paired Wilcoxon p = 1.9 × 10⁻³¹⁰, d_z = 1.56).
 
 Centroid size is essentially reference-invariant (r ≥ 0.999 in every pair). PD vector correlation is also high (mean 0.96, floor 0.82).
 
@@ -178,6 +177,8 @@ Paired Wilcoxon signed-rank tests (A = fixed reference, B = consensus):
 Analysis scripts: [mouse_cs_pd_analysis.py](scripts/analysis/mouse_cs_pd_analysis.py) (per-pipeline CS and PD cross-reference correlation heatmaps; run once per pipeline) and [mouse_cs_pd_paired_test.py](scripts/analysis/mouse_cs_pd_paired_test.py) (loads both pipelines, builds both 62 × 62 correlation matrices for CS and PD, runs the paired Wilcoxon signed-rank test on the 1891 upper-triangle observations for each metric).
 
 #### Downstream k-means pick-set stability
+
+The downstream K-means template-selection step drew from a 2- to 4-fold smaller pool of unique specimens under consensus across K ∈ {3, 5, 7, 10}, and mean pairwise Jaccard between K-tuples was higher under consensus at K = 3, 7, and 10 (paired Wilcoxon p ≤ 10⁻²⁵ at each K); the K = 5 case did not reach significance, consistent with the limited Jaccard ladder for 5-element sets ([Figure 7](results/mouse-consensus-pipeline/report_kmeans_stability_2way_sweep/kmeans_sweep_2way.png)).
 
 | K | Unique specimens picked across 62 trials (consensus / fixed) | Mean pairwise Jaccard (consensus / fixed) | Paired Wilcoxon (consensus vs fixed) |
 |---|---|---|---|
