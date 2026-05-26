@@ -72,15 +72,15 @@ Due to the large numbers involved, we executed these computational experiments o
 
 Across all analyses conducted, all paired comparisons between fixed-reference (A) and the consensus (B) pipelines on the 62-strain mouse dataset returned statistically significant differences in the direction of the consensus pipeline. Here we present a short summary of the statistical findings. Full analysis with the graphs and supporting tables can be found in the Section 5 of the Supplementary Material.
 
-The iterative atlas builder converged within five iterations, with mean step-to-step RMS of 0.278 mm in the first iteration and below 0.05 mm from iter02 onwards (Figure: convergence.png). Mean inter-atlas surface distance among the 62 consensus atlases was 0.0835 mm (0.055% of mean centroid size); the corresponding value among the 62 fixed-reference templates was 0.1747 mm (0.116% of mean centroid size).
+The iterative atlas builder converged within five iterations, with mean step-to-step RMS of 0.278 mm in the first iteration and below 0.05 mm from iter02 onwards ([Figure 1](results/mouse-consensus-pipeline/report/convergence.png)). Mean inter-atlas surface distance among the 62 consensus atlases was 0.0835 mm (0.055% of mean centroid size); the corresponding value among the 62 fixed-reference templates was 0.1747 mm (0.116% of mean centroid size).
 
-Across 1891 reference pairs, the RV coefficient between PCD-derived Gram matrices was higher under consensus (mean 0.960, SD 0.013) than under fixed reference (mean 0.944, SD 0.019); the paired Wilcoxon signed-rank test gave RV_B > RV_A in 1714 of 1891 reference pairs (W = 56,028, two-sided p = 4.9 × 10⁻²⁷³; Figure: rv_heatmap.png).
+Across 1891 reference pairs, the RV coefficient between PCD-derived Gram matrices was higher under consensus (mean 0.960, SD 0.013) than under fixed reference (mean 0.944, SD 0.019); the paired Wilcoxon signed-rank test gave RV_B > RV_A in 1714 of 1891 reference pairs (W = 56,028, two-sided p = 4.9 × 10⁻²⁷³; [Figure 2](results/mouse-consensus-pipeline/report/rv_heatmap.png)).
 
 For the per-pair reference-choice standard deviation of pairwise Procrustes distance, median σ was 0.094 mm under consensus and 0.245 mm under fixed reference, with σ_B < σ_A in all 1891 specimen pairs (paired Wilcoxon W = 0, one-sided p = 9.4 × 10⁻³¹¹); the median difference of 0.152 mm is of the same order as the mean first-iteration atlas displacement (0.278 mm).
 
 Cross-reference Pearson correlations on centroid-size vectors were near unity under both pipelines (consensus mean r = 0.99985, fixed reference mean r = 0.99983; paired Wilcoxon p = 1.5 × 10⁻⁷⁶, Cohen's d_z = 0.31). Cross-reference Pearson correlations on pairwise-PD vectors were higher under consensus (mean r = 0.960, minimum 0.821) than under fixed reference (mean r = 0.889, minimum 0.579), with B > A in 1889 of 1891 reference pairs (paired Wilcoxon p = 1.9 × 10⁻³¹⁰, d_z = 1.56).
 
-The downstream K-means template-selection step drew from a 2- to 4-fold smaller pool of unique specimens under consensus across K ∈ {3, 5, 7, 10}, and mean pairwise Jaccard between K-tuples was higher under consensus at K = 3, 7, and 10 (paired Wilcoxon p ≤ 10⁻²⁵ at each K); the K = 5 case did not reach significance, consistent with the limited Jaccard ladder for 5-element sets (Figure: kmeans_sweep_2way.png).
+The downstream K-means template-selection step drew from a 2- to 4-fold smaller pool of unique specimens under consensus across K ∈ {3, 5, 7, 10}, and mean pairwise Jaccard between K-tuples was higher under consensus at K = 3, 7, and 10 (paired Wilcoxon p ≤ 10⁻²⁵ at each K); the K = 5 case did not reach significance, consistent with the limited Jaccard ladder for 5-element sets ([Figure 7](results/mouse-consensus-pipeline/report_kmeans_stability_2way_sweep/kmeans_sweep_2way.png)).
 
 ### Atlas Convergence and Similarity
 
@@ -95,6 +95,8 @@ The downstream K-means template-selection step drew from a 2- to 4-fold smaller 
 | iter04 → final | 0.0377 | 0.0068 | 0.0294 | 0.0601 |
 
 ![Mouse atlas convergence](results/mouse-consensus-pipeline/report/convergence.png)
+
+**Figure 1. Mouse atlas convergence.** Step-to-step vertex RMS along the bootstrap → smoothed → iter00–04 → final chain, one curve per reference.
 
 Analysis script: [mouse_report.py](scripts/analysis/mouse_report.py) (figure) and [mouse_analyze.py](scripts/analysis/mouse_analyze.py) (per-experiment convergence values).
 
@@ -124,6 +126,8 @@ Paired Wilcoxon signed-rank test on the 1891 (RV_B(i, j), RV_A(i, j)) observatio
 
 ![RV heatmap — mouse, sorted by centrality](results/mouse-consensus-pipeline/report/rv_heatmap.png)
 
+**Figure 2. RV coefficient heatmap (mouse).** Pairwise RV between PCD-derived Gram matrices across the 62 consensus references, ordered by mean centrality (most central top-left).
+
 Analysis scripts: [mouse_rv_analysis.py](scripts/analysis/mouse_rv_analysis.py) (per-pipeline RV matrix and heatmap; run once per pipeline) and [mouse_rv_paired_test.py](scripts/analysis/mouse_rv_paired_test.py) (loads both pipelines' PCDs, builds both 62 × 62 RV matrices, runs the paired Wilcoxon signed-rank test on the 1891 (RV_B, RV_A) upper-triangle observations).
 
 #### Reference-choice variance of pairwise Procrustes distances
@@ -137,7 +141,11 @@ Analysis scripts: [mouse_rv_analysis.py](scripts/analysis/mouse_rv_analysis.py) 
 
 ![σ_consensus vs σ_fixed scatter, one dot per specimen pair](results/mouse-consensus-pipeline/report_consensus_vs_unsmoothed/scatter_sigma_A_vs_B.png)
 
+**Figure 3. Per-pair PD reference-choice variance, consensus vs fixed reference.** Scatter of σ_B (consensus) against σ_A (fixed reference) over all 1891 specimen pairs; the y = x line marks parity.
+
 ![Per-condition boxplot of per-pair PD variance across reference choices](results/mouse-consensus-pipeline/report_consensus_vs_unsmoothed/paired_variance.png)
+
+**Figure 4. Distribution of per-pair PD variance, by pipeline.** Boxplot of σ_A and σ_B across all 1891 specimen pairs.
 
 Analysis script: [mouse_compare_consensus_vs_raw.py](scripts/analysis/mouse_compare_consensus_vs_raw.py) (defaults already point to the mouse-consensus-pipeline tree with PCD_B_SUBDIR = `pcd` and PCD_A_SUBDIR = `pcd_unsmoothed`).
 
@@ -161,7 +169,11 @@ Paired Wilcoxon signed-rank tests (A = fixed reference, B = consensus):
 
 ![Centroid-size cross-reference correlation heatmap](results/mouse-consensus-pipeline/report/cs_corr_heatmap.png)
 
+**Figure 5. Centroid-size cross-reference correlation (mouse).** Pairwise Pearson r between per-specimen CS vectors produced under each of the 62 reference choices.
+
 ![Pairwise-PD cross-reference correlation heatmap](results/mouse-consensus-pipeline/report/pd_corr_heatmap.png)
+
+**Figure 6. Pairwise-PD cross-reference correlation (mouse).** Pairwise Pearson r between PD vectors produced under each of the 62 reference choices.
 
 Analysis scripts: [mouse_cs_pd_analysis.py](scripts/analysis/mouse_cs_pd_analysis.py) (per-pipeline CS and PD cross-reference correlation heatmaps; run once per pipeline) and [mouse_cs_pd_paired_test.py](scripts/analysis/mouse_cs_pd_paired_test.py) (loads both pipelines, builds both 62 × 62 correlation matrices for CS and PD, runs the paired Wilcoxon signed-rank test on the 1891 upper-triangle observations for each metric).
 
@@ -175,6 +187,8 @@ Analysis scripts: [mouse_cs_pd_analysis.py](scripts/analysis/mouse_cs_pd_analysi
 | 10 | **54** / 62 | **0.314** / 0.221 | p = 2.3 × 10⁻²⁶ |
 
 ![K-means stability across reference choices — consensus vs fixed reference — K sweep](results/mouse-consensus-pipeline/report_kmeans_stability_2way_sweep/kmeans_sweep_2way.png)
+
+**Figure 7. Downstream K-means pick-set stability (mouse, 2-way K sweep).** Unique-specimen pool size and mean pairwise Jaccard between K-tuples for K ∈ {3, 5, 7, 10} under consensus vs fixed reference.
 
 Analysis script: [mouse_build_2way_figures.py](scripts/analysis/mouse_build_2way_figures.py) (figure) and [mouse_kmeans_stability_2way.py](scripts/analysis/mouse_kmeans_stability_2way.py) (per-K stability stats, run with default N_TRIALS = 62; produces `report_kmeans_stability_2way_n62_k{K}/jaccard_pairs_2way.csv` and `kmeans_stability_2way_stats.txt` for each K ∈ {3, 5, 7, 10}).
 
@@ -190,7 +204,9 @@ To probe these limits we applied the pipeline to an 81-skull great ape dataset (
 
 Across the 81 reference choices the resulting consensus atlases agreed closely in absolute terms: the mean pairwise inter-atlas distance was 0.72 mm under FPFH+RANSAC+ICP alignment with symmetric nearest-neighbour distance on the full vertex set — about 0.04 % of mean specimen centroid size, comparable in normalised terms to the 0.05 % observed across the 62 mouse atlases. Cross-reference morphospace consistency, however, degraded substantially. The mean pairwise RV coefficient between specimen-coordinate spaces fell from 0.960 in the mouse dataset to 0.729 in the apes, and the cross-reference Procrustes-distance vector correlation fell from near-unity in the mouse case to 0.75 here. Inter-atlas agreement therefore remains tight at the surface level, but the downstream statistical landscape (PCA position, pairwise PD structure) becomes markedly reference-dependent.
 
-![RV coefficient heatmap of the apes-full dataset (n = 81), references sorted by species (Gorilla 38, Pan 13, Pongo 30) and, within each species block, by mean RV to all other references (most central at top-left). The dominant Gorilla block shows tight within-species agreement; the smaller Pan block and the off-diagonal cross-species cells expose the imbalance-driven bias of the consensus morphospace.](results/apes-full-no-smoothing/report/rv_heatmap_by_species.png)
+![Apes-full RV heatmap by species](results/apes-full-no-smoothing/report/rv_heatmap_by_species.png)
+
+**Figure 8. RV heatmap of the apes-full dataset, sorted by species.** References sorted by species (Gorilla 38, Pan 13, Pongo 30) and, within each species block, by mean RV to all other references (most central at top-left). The dominant Gorilla block shows tight within-species agreement; the smaller Pan block and the off-diagonal cross-species cells expose the imbalance-driven bias of the consensus morphospace.
 
 ### **Importance of Sampling Design**
 

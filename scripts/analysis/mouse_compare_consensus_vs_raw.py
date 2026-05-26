@@ -194,21 +194,21 @@ with open(os.path.join(REPORT, "paired_variance_stats.txt"), "w") as fh:
 
 # ── Plots ─────────────────────────────────────────────────────────────────────
 groups = sorted(set(pair_species.tolist()))
-fig, ax = plt.subplots(figsize=(11, 6))
-data_pairs = []
-for g in groups:
+fig, ax = plt.subplots(figsize=(6, 6))
+data_pairs, positions, labels = [], [], []
+for i, g in enumerate(groups):
     m = pair_species == g
     data_pairs.append(sigma_A[m]); data_pairs.append(sigma_B[m])
-labels = []
-for g in groups:
-    labels += [f"{g}\nraw", f"{g}\nconsensus"]
-bp = ax.boxplot(data_pairs, labels=labels, showfliers=False,
-                patch_artist=True)
+    positions += [2 * i + 1.0, 2 * i + 1.5]
+    labels    += [f"{g}\nraw", f"{g}\nconsensus"]
+bp = ax.boxplot(data_pairs, positions=positions, widths=0.35,
+                labels=labels, showfliers=False, patch_artist=True)
 for i, patch in enumerate(bp["boxes"]):
     patch.set_facecolor("#FFCDD2" if i % 2 == 0 else "#BBDEFB")
+ax.set_xlim(positions[0] - 0.4, positions[-1] + 0.4)
 ax.set_ylabel("σ of pairwise PD across references")
-ax.set_title("Reference-choice PD variance per specimen pair, raw (red) vs consensus (blue)")
-ax.tick_params(axis="x", labelsize=8)
+ax.set_title("Reference-choice PD variance per specimen pair,\nraw (red) vs consensus (blue)")
+ax.tick_params(axis="x", labelsize=9)
 plt.tight_layout()
 plt.savefig(os.path.join(REPORT, "paired_variance.png"), dpi=150)
 plt.close()
