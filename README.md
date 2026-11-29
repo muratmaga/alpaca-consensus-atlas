@@ -106,7 +106,7 @@ Because PLY meshes are git-ignored, a fresh clone of this repo will have empty `
 | Script | Source | Target | Size |
 |---|---|---|---|
 | `fetch_mouse_models.sh` | https://github.com/SlicerMorph/Mouse_Models (public, no LFS) | `models/mouse/Models/` (62 PLYs) | ~210 MB |
-| `fetch_apes_models.sh` | https://app.box.com/s/uwfohnl5ia5lxdoaicmzx1ez146q6tzw (public Box share, single `Models_ds.zip`) | `models/apes/Models_ds/` (81 PLYs) | ~1.08 GB |
+| `fetch_apes_models.sh` | https://app.box.com/s/m2mj3xbpdb672ju954lb8ih0xa6lqxn2 (public Box share, single `Models_ds.zip`) | `models/apes/Models_ds/` (81 PLYs) | ~1.08 GB |
 | `fetch_all.sh` | both of the above | both targets | ~1.3 GB total |
 
 All three scripts are **idempotent**: they verify expected filenames against `mouse_references.json` / `apes_references.json` and skip the download if the target is already complete. Otherwise they do the fetch, unpack, and verify the resulting filename set.

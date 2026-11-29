@@ -2,15 +2,15 @@
 # Fetch the 81 downsampled ape skull PLY meshes from the public Box share.
 #
 # Source : Box public share, single archive Models_ds.zip (~1.08 GB)
-#          https://app.box.com/s/uwfohnl5ia5lxdoaicmzx1ez146q6tzw
+#          https://app.box.com/s/m2mj3xbpdb672ju954lb8ih0xa6lqxn2
 # Target : Final_Set/models/apes/Models_ds/  — 81 PLYs at root
 #
 # Idempotent: if every filename listed in apes_references.json already
 # exists in the target, the script exits without re-downloading.
 set -euo pipefail
 
-SHARED_NAME="uwfohnl5ia5lxdoaicmzx1ez146q6tzw"
-FILE_ID="f_2234638549843"
+SHARED_NAME="m2mj3xbpdb672ju954lb8ih0xa6lqxn2"
+FILE_ID="f_2623315470793"
 DOWNLOAD_URL="https://app.box.com/index.php?rm=box_download_shared_file&shared_name=${SHARED_NAME}&file_id=${FILE_ID}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
