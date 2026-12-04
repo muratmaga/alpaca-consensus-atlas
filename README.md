@@ -106,7 +106,7 @@ Because PLY meshes are git-ignored, a fresh clone of this repo will have empty `
 | Script | Source | Target | Size |
 |---|---|---|---|
 | `fetch_mouse_models.sh` | https://github.com/SlicerMorph/Mouse_Models (public, no LFS) | `models/mouse/Models/` (62 PLYs) | ~210 MB |
-| `fetch_apes_models.sh` | https://app.box.com/s/m2mj3xbpdb672ju954lb8ih0xa6lqxn2 (public Box share, single `Models_ds.zip`) | `models/apes/Models_ds/` (81 PLYs) | ~1.08 GB |
+| `fetch_apes_models.sh` | https://doi.org/10.5281/zenodo.24837874 (Zenodo record, single `Models_ds.zip`) | `models/apes/Models_ds/` (81 PLYs) | ~1.08 GB |
 | `fetch_all.sh` | both of the above | both targets | ~1.3 GB total |
 
 All three scripts are **idempotent**: they verify expected filenames against `mouse_references.json` / `apes_references.json` and skip the download if the target is already complete. Otherwise they do the fetch, unpack, and verify the resulting filename set.
@@ -117,7 +117,7 @@ cd Final_Set
 bash scripts/download/fetch_all.sh
 ```
 
-Requirements: `bash`, `curl`, `unzip`, `git`, and `python3` (only stdlib `json` / `os` are used). No Box account, no auth tokens — the Box archive is served anonymously via the legacy `box_download_shared_file` endpoint.
+Requirements: `bash`, `curl`, `unzip`, `git`, and `python3` (only stdlib `json` / `os` are used). No account or auth tokens are needed — the archive is downloaded directly from Zenodo.
 
 The mouse fetch uses `git clone --depth 1` to a tempdir and copies `Models/*.ply` into place. The apes fetch streams `Models_ds.zip` to a tempdir, unpacks, and moves PLYs (flattening any subdirectory wrapping in the zip).
 

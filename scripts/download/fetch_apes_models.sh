@@ -1,17 +1,15 @@
 #!/bin/bash
-# Fetch the 81 downsampled ape skull PLY meshes from the public Box share.
+# Fetch the 81 downsampled ape skull PLY meshes from Zenodo.
 #
-# Source : Box public share, single archive Models_ds.zip (~1.08 GB)
-#          https://app.box.com/s/m2mj3xbpdb672ju954lb8ih0xa6lqxn2
+# Source : Zenodo record, single archive Models_ds.zip (~1.08 GB)
+#          https://doi.org/10.5281/zenodo.24837874
 # Target : Final_Set/models/apes/Models_ds/  — 81 PLYs at root
 #
 # Idempotent: if every filename listed in apes_references.json already
 # exists in the target, the script exits without re-downloading.
 set -euo pipefail
 
-SHARED_NAME="m2mj3xbpdb672ju954lb8ih0xa6lqxn2"
-FILE_ID="f_2623315470793"
-DOWNLOAD_URL="https://app.box.com/index.php?rm=box_download_shared_file&shared_name=${SHARED_NAME}&file_id=${FILE_ID}"
+DOWNLOAD_URL="https://zenodo.org/records/24837874/files/Models_ds.zip?download=1"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FINAL_SET_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
@@ -38,7 +36,7 @@ if [ "${missing}" = "0" ]; then
     echo "Apes Models_ds already complete (81/81 PLYs present at ${TARGET_DIR}). Skipping."
     exit 0
 fi
-echo "Apes models: ${missing} PLYs missing — fetching Models_ds.zip (~1.08 GB) from Box"
+echo "Apes models: ${missing} PLYs missing — fetching Models_ds.zip (~1.08 GB) from Zenodo"
 
 TMP=$(mktemp -d -t apes_models_XXXXXX)
 trap 'rm -rf "${TMP}"' EXIT
@@ -56,7 +54,7 @@ if [ "${size}" -lt 1000000000 ]; then
 fi
 
 echo "  unzipping into ${TARGET_DIR}/"
-# Box zip might wrap content in a Models_ds/ subdir; we unzip to a staging
+# The zip might wrap content in a Models_ds/ subdir; we unzip to a staging
 # tempdir and then move PLYs flat into the target.
 stage="${TMP}/unpacked"
 mkdir -p "${stage}"
